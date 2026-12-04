@@ -187,11 +187,11 @@
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const css = getComputedStyle(document.documentElement);
-    const ink   = (css.getPropertyValue('--ink')   || '#102A3E').trim();
+    const ink = (css.getPropertyValue('--ink') || '#102A3E').trim();
     const hex2rgb = h => { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; };
     const palette = ['--amber','--teal','--amber-deep'].map(v => hex2rgb((css.getPropertyValue(v) || '#D6971E').trim()));
     const tracerColor = () => {
-      const span = 9000; // ms for one full loop through the palette — raise to slow the colour shift
+      const span = 9000; // ms for one full colour loop — raise to slow the colour shift
       const t = (performance.now() % span) / span * palette.length;
       const i = Math.floor(t), f = t - i;
       const c0 = palette[i % palette.length], c1 = palette[(i + 1) % palette.length];
@@ -200,7 +200,6 @@
     };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Lorenz system — the canonical chaotic attractor
     const pts = [];
     let x = 0.1, y = 0, z = 0;
     const sigma = 10, rho = 28, beta = 8 / 3, dt = 0.005, N = 6000;
@@ -209,7 +208,7 @@
       const dy = x * (rho - z) - y;
       const dz = x * y - beta * z;
       x += dx * dt; y += dy * dt; z += dz * dt;
-      pts.push([x, z]); // project onto the x–z plane (the butterfly)
+      pts.push([x, z]);
     }
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     for (const [px, py] of pts) {
@@ -248,13 +247,13 @@
       for (let k = trail; k > 0; k--) {
         const i = (head - k + pts.length) % pts.length, j = (i + 1) % pts.length;
         const a = project(pts[i]), b = project(pts[j]);
-        ctx.globalAlpha = 1; ctx.fillStyle = col;
+        ctx.globalAlpha = (1 - k / trail) * 0.9;
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
       }
-      ctx.globalAlpha = 1; ctx.fillStyle = amber;
+      ctx.globalAlpha = 1; ctx.fillStyle = col;
       const h = project(pts[head]);
       ctx.beginPath(); ctx.arc(h[0], h[1], 2.4, 0, Math.PI*2); ctx.fill();
-      head = (head + 1) % pts.length;
+      head = (head + 1) % pts.length; // speed — raise the 1 (try 2) to go faster
       raf = requestAnimationFrame(frame);
     }
 
@@ -270,6 +269,6 @@
     start();
   })();
   </script>
-  
+ 
 </body>
 </html>
