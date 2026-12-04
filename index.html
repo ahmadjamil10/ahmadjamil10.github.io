@@ -253,7 +253,7 @@
       ctx.globalAlpha = 1; ctx.fillStyle = col;
       const h = project(pts[head]);
       ctx.beginPath(); ctx.arc(h[0], h[1], 2.4, 0, Math.PI*2); ctx.fill();
-      head = (head + 1) % pts.length; // speed — raise the 1 (try 2) to go faster
+      head = (head + 0.3) % pts.length; // speed — raise the 1 (try 2) to go faster
       raf = requestAnimationFrame(frame);
     }
 
