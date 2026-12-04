@@ -22,7 +22,7 @@
   --body:    'Inter', system-ui, sans-serif;
   --mono:    'IBM Plex Mono', ui-monospace, monospace;
 
-  --wrap: 1080px;
+  --wrap: 1200px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
