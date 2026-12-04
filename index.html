@@ -36,23 +36,10 @@
 
   <!-- ===================== HERO ===================== -->
   <header class="hero">
-    <!-- signature: an optimization / thermal contour field -->
-    <svg class="hero-field" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-      <g transform="rotate(-20 300 300)" stroke-width="1.4">
-        <ellipse cx="300" cy="300" rx="300" ry="188" stroke="#102A3E" opacity="0.05"/>
-        <ellipse cx="300" cy="300" rx="258" ry="162" stroke="#102A3E" opacity="0.07"/>
-        <ellipse cx="300" cy="300" rx="214" ry="134" stroke="#102A3E" opacity="0.09"/>
-        <ellipse cx="300" cy="300" rx="172" ry="108" stroke="#102A3E" opacity="0.11"/>
-        <ellipse cx="300" cy="300" rx="130" ry="82"  stroke="#102A3E" opacity="0.14"/>
-        <ellipse cx="300" cy="300" rx="90"  ry="57"  stroke="#D6971E" opacity="0.55"/>
-        <ellipse cx="300" cy="300" rx="52"  ry="33"  stroke="#D6971E" opacity="0.8"/>
-        <circle  cx="300" cy="300" r="6" fill="#D6971E"/>
-      </g>
-    </svg>
-
+    <!-- signature: Lorenz strange attractor (chaos) -->
+    <canvas class="hero-field" id="attractor" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1 class="reveal">Ahmad <span class="accent">Jamil</span></h1>
-      
+      <h1 class="reveal">Ahmad <span class="accent">Jamil</span></h1> 
       <p class="eyebrow reveal">Energy Systems · Mechanical Engineering · Mathematical Modelling</p>
       <p class="hero-sub reveal">Passionate problem solver, modelling dynamic systems and developing analytical and techno-economic tools that make a tangible difference.</p>
       <div class="hero-actions reveal">
@@ -193,6 +180,84 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
+  <script>
+  (function () {
+    const canvas = document.getElementById('attractor');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const css = getComputedStyle(document.documentElement);
+    const ink   = (css.getPropertyValue('--ink')   || '#102A3E').trim();
+    const amber = (css.getPropertyValue('--amber') || '#D6971E').trim();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Lorenz system — the canonical chaotic attractor
+    const pts = [];
+    let x = 0.1, y = 0, z = 0;
+    const sigma = 10, rho = 28, beta = 8 / 3, dt = 0.005, N = 6000;
+    for (let i = 0; i < N; i++) {
+      const dx = sigma * (y - x);
+      const dy = x * (rho - z) - y;
+      const dz = x * y - beta * z;
+      x += dx * dt; y += dy * dt; z += dz * dt;
+      pts.push([x, z]); // project onto the x–z plane (the butterfly)
+    }
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const [px, py] of pts) {
+      if (px < minX) minX = px; if (px > maxX) maxX = px;
+      if (py < minY) minY = py; if (py > maxY) maxY = py;
+    }
+
+    let dpr, W, H, tx, ty, scale, off, offctx, raf, head = 0;
+    const project = p => [ (p[0]-minX)*scale + tx, H - ((p[1]-minY)*scale + ty) ];
+
+    function build() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      if (!W || !H) return;
+      canvas.width = W*dpr; canvas.height = H*dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const pad = Math.min(W, H) * 0.12;
+      scale = Math.min((W-pad*2)/(maxX-minX), (H-pad*2)/(maxY-minY));
+      tx = pad + ((W-pad*2) - (maxX-minX)*scale)/2;
+      ty = pad + ((H-pad*2) - (maxY-minY)*scale)/2;
+      off = document.createElement('canvas');
+      off.width = W*dpr; off.height = H*dpr;
+      offctx = off.getContext('2d');
+      offctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      offctx.lineWidth = 1; offctx.strokeStyle = ink; offctx.globalAlpha = 0.12;
+      offctx.beginPath();
+      pts.forEach((p, i) => { const [a,b] = project(p); i ? offctx.lineTo(a,b) : offctx.moveTo(a,b); });
+      offctx.stroke(); offctx.globalAlpha = 1;
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(off, 0, 0, W, H);
+      const trail = 140; ctx.lineWidth = 1.6; ctx.strokeStyle = amber;
+      for (let k = trail; k > 0; k--) {
+        const i = (head - k + pts.length) % pts.length, j = (i + 1) % pts.length;
+        const a = project(pts[i]), b = project(pts[j]);
+        ctx.globalAlpha = (1 - k / trail) * 0.9;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      }
+      ctx.globalAlpha = 1; ctx.fillStyle = amber;
+      const h = project(pts[head]);
+      ctx.beginPath(); ctx.arc(h[0], h[1], 2.4, 0, Math.PI*2); ctx.fill();
+      head = (head + 3) % pts.length;
+      raf = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      cancelAnimationFrame(raf); build();
+      if (!W || !H) return;
+      if (reduce) { ctx.clearRect(0,0,W,H); ctx.drawImage(off,0,0,W,H); return; }
+      raf = requestAnimationFrame(frame);
+    }
+
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(start, 150); });
+    start();
+  })();
+  </script>
 </body>
 </html>
