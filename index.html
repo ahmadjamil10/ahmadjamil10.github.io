@@ -242,18 +242,19 @@
     function frame() {
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(off, 0, 0, W, H);
+      const hi = Math.floor(head);
       const trail = 140; ctx.lineWidth = 1.6;
       const col = tracerColor(); ctx.strokeStyle = col;
       for (let k = trail; k > 0; k--) {
-        const i = (head - k + pts.length) % pts.length, j = (i + 1) % pts.length;
+        const i = (hi - k + pts.length) % pts.length, j = (i + 1) % pts.length;
         const a = project(pts[i]), b = project(pts[j]);
         ctx.globalAlpha = (1 - k / trail) * 0.9;
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
       }
       ctx.globalAlpha = 1; ctx.fillStyle = col;
-      const h = project(pts[head]);
+      const h = project(pts[hi]);
       ctx.beginPath(); ctx.arc(h[0], h[1], 2.4, 0, Math.PI*2); ctx.fill();
-      head = (head + 0.3) % pts.length; // speed — raise the 1 (try 2) to go faster
+      head = (head + 0.3) % pts.length; // speed — 0.3 = slow; raise toward 1-2 for faster
       raf = requestAnimationFrame(frame);
     }
 
