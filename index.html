@@ -180,6 +180,7 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
+  
   <script>
   (function () {
     const canvas = document.getElementById('attractor');
@@ -187,7 +188,16 @@
     const ctx = canvas.getContext('2d');
     const css = getComputedStyle(document.documentElement);
     const ink   = (css.getPropertyValue('--ink')   || '#102A3E').trim();
-    const amber = (css.getPropertyValue('--amber') || '#D6971E').trim();
+    const hex2rgb = h => { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; };
+    const palette = ['--amber','--teal','--amber-deep'].map(v => hex2rgb((css.getPropertyValue(v) || '#D6971E').trim()));
+    const tracerColor = () => {
+      const span = 9000; // ms for one full loop through the palette — raise to slow the colour shift
+      const t = (performance.now() % span) / span * palette.length;
+      const i = Math.floor(t), f = t - i;
+      const c0 = palette[i % palette.length], c1 = palette[(i + 1) % palette.length];
+      const mix = n => Math.round(c0[n] + (c1[n] - c0[n]) * f);
+      return `rgb(${mix(0)}, ${mix(1)}, ${mix(2)})`;
+    };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Lorenz system — the canonical chaotic attractor
@@ -233,17 +243,18 @@
     function frame() {
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(off, 0, 0, W, H);
-      const trail = 140; ctx.lineWidth = 1.6; ctx.strokeStyle = amber;
+      const trail = 140; ctx.lineWidth = 1.6;
+      const col = tracerColor(); ctx.strokeStyle = col;
       for (let k = trail; k > 0; k--) {
         const i = (head - k + pts.length) % pts.length, j = (i + 1) % pts.length;
         const a = project(pts[i]), b = project(pts[j]);
-        ctx.globalAlpha = (1 - k / trail) * 0.9;
+        ctx.globalAlpha = 1; ctx.fillStyle = col;
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
       }
       ctx.globalAlpha = 1; ctx.fillStyle = amber;
       const h = project(pts[head]);
       ctx.beginPath(); ctx.arc(h[0], h[1], 2.4, 0, Math.PI*2); ctx.fill();
-      head = (head + 3) % pts.length;
+      head = (head + 1) % pts.length;
       raf = requestAnimationFrame(frame);
     }
 
@@ -259,5 +270,6 @@
     start();
   })();
   </script>
+  
 </body>
 </html>
