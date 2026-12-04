@@ -22,7 +22,7 @@
   --body:    'Inter', system-ui, sans-serif;
   --mono:    'IBM Plex Mono', ui-monospace, monospace;
 
-  --wrap: 1600px;
+  --wrap: 1200px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -90,7 +90,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; padding: clamp(3.5rem, 11vw, 7rem) 0 clamp(3rem, 8vw, 5rem); }
 .hero-field {
-  position: absolute; top: 50%; right: clamp(1rem, 3vw, 1.5rem); transform: translateY(-50%);
+  position: absolute; top: 50%; right: calc(max(0px, (100% - var(--wrap)) / 2) + clamp(1rem, 3vw, 1.5rem)); transform: translateY(-50%);
   width: min(680px, 62%); height: 130%;
   pointer-events: none; opacity: 0.9; z-index: 0;
 }
