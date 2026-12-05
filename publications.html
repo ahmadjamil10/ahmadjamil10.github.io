@@ -38,6 +38,50 @@
         <canvas class="pub-attractor-canvas" id="halvorsen-attractor" aria-hidden="true"></canvas>
       </div>
     </div>
+
+<section class="section">
+      <div class="wrap reveal">
+        <div class="stats">
+          <div class="stat">
+            <div class="num"><span class="unit">14</span></div>
+            <div class="label">Total Publications</div>
+          </div>
+          <div class="stat">
+            <div class="num">3<span class="unit"> + 1</span></div>
+            <div class="label">Journal Articles</div>
+	    <span style="font-family: var(--mono); font-size: 0.7rem; color: var(--amber-deep);">Under Review</span>
+          </div>
+          <div class="stat">
+            <div class="num">5<span class="unit"> + 1</span></div>
+            <div class="label">Conference Papers</div>
+	    <span style="font-family: var(--mono); font-size: 0.7rem; color: var(--amber-deep);">Under Review</span>
+          </div>
+          <div class="stat">
+            <div class="num">3<span class="unit"> + 1</span></div>
+            <div class="label">Others</div>
+	    <span style="font-family: var(--mono); font-size: 0.7rem; color: var(--amber-deep);">Under Review</span>
+          </div>
+        </div>
+
+    <!-- 3-Box Live Google Scholar Metrics -->
+    <div class="stats stats--sm" id="gs-stats">
+    <div class="stat">
+    <div class="num" id="gs-citations">—</div>
+    <div class="label">Total Citations · Google Scholar</div>
+    </div>
+    <div class="stat">
+    <div class="num" id="gs-hindex">—</div>
+    <div class="label">h-index</div>
+    </div>
+    <div class="stat">
+    <div class="num" id="gs-i10">—</div>
+    <div class="label">i10-index</div>
+    </div>
+    </div>
+
+      </div>
+    </section>
+
   </main>
 
 <footer class="home-footer">
@@ -242,6 +286,19 @@
     start();
   })();
   </script>
+
+<script>
+(function () {
+  fetch('scholar.json?v=' + Date.now())
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      if (d.citations) document.getElementById('gs-citations').textContent = d.citations;
+      if (d.h_index) document.getElementById('gs-hindex').textContent = d.h_index;
+      if (d.i10_index) document.getElementById('gs-i10').textContent = d.i10_index;
+    })
+    .catch(() => {});
+})();
+</script>
 
 </body>
 </html>
