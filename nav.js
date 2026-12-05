@@ -7,8 +7,15 @@
     { href: 'art.html', label: 'Art & Photography' }
   ];
 
-  // Detect current filename (defaults to index.html on root '/')
-  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  // Detect current filename (strips trailing slash and optional .html)
+  const rawSegment = window.location.pathname.replace(/\/$/, '').split('/').pop() || 'index.html';
+  const currentFile = rawSegment.endsWith('.html') ? rawSegment : `${rawSegment}.html`;
+
+  // Strip .html in the address bar on live HTTP/HTTPS without altering navigation links
+  if (window.location.protocol.startsWith('http') && window.location.pathname.endsWith('.html')) {
+    const cleanPath = window.location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+    window.history.replaceState(null, '', cleanPath || '/');
+  }
 
   const linksHtml = NAV_ITEMS.map(item => {
     const isActive = currentFile === item.href;
