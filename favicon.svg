@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AJ">
-  <rect width="64" height="64" rx="14" fill="#102A3E"/>
-  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#D6971E" stroke-opacity="0.35" stroke-width="1.5"/>
-  <text x="32" y="40" text-anchor="middle" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5" fill="#EEF2F5">AJ</text>
-  <circle cx="50" cy="15" r="3.5" fill="#D6971E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#F8FAFC" />
+  <path fill="#102A3E" d="M8.8 47 L18.9 17 H26.3 L36.4 47 H29.8 L27.8 40.7 H17.4 L15.4 47 H8.8 Z M19.1 35.4 H26.1 L22.6 24.3 L19.1 35.4 Z" />
+  <path fill="#D6971E" d="M46.1 47.6 C40.5 47.6 37.2 44.4 36.8 39.1 H43.1 C43.4 41.2 44.5 42.2 46.2 42.2 C48.2 42.2 49.2 40.9 49.2 38.2 V17 H55.6 V38.3 C55.6 44.3 52.0 47.6 46.1 47.6 Z" />
 </svg>
