@@ -4,172 +4,129 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ahmad Jamil — Engineer &amp; Researcher</title>
-  <meta name="description" content="Ahmad Jamil — PhD researcher in Energy & Petroleum Engineering at the University of Stavanger. AI and data-driven methods for energy systems.">
+  <meta name="description" content="Personal portfolio of Ahmad Jamil — engineer, researcher, and problem solver.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ahmadjamil10.github.io/">
+  <meta property="og:title" content="Ahmad Jamil — Engineer &amp; Researcher">
+  <meta property="og:description" content="Personal portfolio of Ahmad Jamil — engineer, researcher, and problem solver.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home-page">
 
   <!-- ===================== NAV ===================== -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Primary">
     <div class="wrap nav-inner">
-      <div class="nav-links">
-        <a href="index.html">Home</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Toggle navigation">
+        <span>Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="primary-menu">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="publications.html">Publications</a>
         <a href="projects.html">Projects</a>
+        <a href="art.html">Art &amp; Photography</a>
       </div>
-      <span class="nav-sep"></span>
-      <div class="nav-ext">
-        <a href="https://github.com/ahmadjamil10" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.8c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.3-2.7 5.3-5.2 5.6.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-        </a>
-        <a href="https://orcid.org/0000-0002-2419-9451" aria-label="ORCID" title="ORCID">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zM7.4 18.4H5.5V7.6h1.9v10.8zM6.4 6.3c-.6 0-1.1-.5-1.1-1.1s.5-1.1 1.1-1.1 1.1.5 1.1 1.1-.5 1.1-1.1 1.1zm12.1 12.1h-1.9v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8v5.4H9v-8.4h1.8v1.1h.1c.3-.6 1.1-1.3 2.3-1.3 2.4 0 2.9 1.6 2.9 3.7v4.9z" transform="scale(0.9) translate(1.3 1.3)"/><path d="M12 2.4A9.6 9.6 0 1 0 21.6 12 9.6 9.6 0 0 0 12 2.4zM9 6.2a.86.86 0 1 1-.86.86A.85.85 0 0 1 9 6.2zm-.72 2.4h1.44v7.9H8.28zm3 0h3.06c2.9 0 4.18 2.08 4.18 3.95a3.96 3.96 0 0 1-4.16 3.95H11.3zm1.44 1.3v5.3h1.5a2.6 2.6 0 0 0 2.76-2.65 2.55 2.55 0 0 0-2.7-2.65z"/></svg>
-        </a>
-        <a href="https://scholar.google.com/citations?user=YOUR_SCHOLAR_ID" aria-label="Google Scholar" title="Google Scholar">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 8l11 6 9-4.9V17h2V8L12 2zM5 13.2v3.3c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.3l-7 3.8-7-3.8z"/></svg>
-        </a>
-        <a href="mailto:YOUR_EMAIL" aria-label="Email" title="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        </a>
+      <div class="nav-right">
+        <span class="nav-sep" aria-hidden="true"></span>
+        <div class="nav-ext">
+          <a href="https://github.com/ahmadjamil10" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.8c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.3-2.7 5.3-5.2 5.6.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          </a>
+          <a href="https://orcid.org/0000-0002-2419-9451" aria-label="ORCID" title="ORCID">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4A9.6 9.6 0 1 0 21.6 12 9.6 9.6 0 0 0 12 2.4zM9 6.2a.86.86 0 1 1-.86.86A.85.85 0 0 1 9 6.2zm-.72 2.4h1.44v7.9H8.28zm3 0h3.06c2.9 0 4.18 2.08 4.18 3.95a3.96 3.96 0 0 1-4.16 3.95H11.3zm1.44 1.3v5.3h1.5a2.6 2.6 0 0 0 2.76-2.65 2.55 2.55 0 0 0-2.7-2.65z"/></svg>
+          </a>
+          <a href="https://scholar.google.com/citations?user=YOUR_SCHOLAR_ID" aria-label="Google Scholar" title="Google Scholar">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 8l11 6 9-4.9V17h2V8L12 2zM5 13.2v3.3c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.3l-7 3.8-7-3.8z"/></svg>
+          </a>
+          <a href="https://www.researchgate.net/profile/Ahmad-Jamil-9" aria-label="ResearchGate" title="ResearchGate">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.677.564.376 1.254.564 2.072.564.819 0 1.509-.188 2.073-.564.565-.374.97-.934 1.214-1.677a3.334 3.334 0 0 0 .113-.438 7.946 7.946 0 0 0 .077-.53 9 9 0 0 0 .05-.727 31.123 31.123 0 0 0 .014-1.017 31.121 31.121 0 0 0-.013-1.016 9 9 0 0 0-.05-.727 8.365 8.365 0 0 0-.078-.53 3.193 3.193 0 0 0-.112-.437c-.243-.744-.65-1.303-1.213-1.68C21.094.19 20.405 0 19.586 0zm0 1.48c.495 0 .914.12 1.257.36.342.24.595.59.758 1.05.054.157.095.333.124.53a9.216 9.216 0 0 1 .062.677c.01.249.015.523.015.822 0 .3-.005.574-.015.823a9.216 9.216 0 0 1-.062.676 3.553 3.553 0 0 1-.124.53c-.163.46-.416.81-.758 1.05-.343.24-.762.36-1.257.36-.496 0-.915-.12-1.258-.36-.342-.24-.595-.59-.757-1.05a3.553 3.553 0 0 1-.125-.53 9.216 9.216 0 0 1-.061-.676c-.01-.249-.016-.523-.016-.823 0-.299.006-.573.016-.822a9.216 9.216 0 0 1 .061-.677c.03-.197.071-.373.125-.53.162-.46.415-.81.757-1.05.343-.24.762-.36 1.258-.36zM8.217 4.781H2.4V23.22h2.466v-7.552h3.112c.46 0 .875.08 1.245.238.37.16.693.39.968.693.275.302.49.67.646 1.102.155.432.233.92.233 1.464v4.055h2.502v-4.294c0-.765-.14-1.462-.42-2.092a4.687 4.687 0 0 0-1.158-1.564c.535-.328.983-.763 1.344-1.306.361-.542.542-1.201.542-1.977 0-.695-.135-1.318-.404-1.869a4.084 4.084 0 0 0-1.148-1.38c-.497-.376-1.093-.662-1.789-.858-.695-.196-1.47-.294-2.323-.294zm-.264 2.09c.956 0 1.707.224 2.253.672.546.448.819 1.116.819 2.004 0 .442-.08.843-.238 1.203a2.473 2.473 0 0 1-.667.907 3.047 3.047 0 0 1-1.037.573c-.406.135-.863.203-1.372.203H4.866V6.87h3.087z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/ahmad-jamil" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+          <a href="mailto:ahmadjamil472@gmail.com" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </nav>
 
-  <!-- ===================== HERO ===================== -->
-  <header class="hero">
-    <!-- signature: Lorenz strange attractor (chaos) -->
-    <canvas class="hero-field" id="attractor" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <h1 class="reveal">Ahmad <span class="accent">Jamil</span></h1> 
-      <p class="eyebrow reveal">Energy Systems · Mechanical Engineering · Mathematical Modelling</p>
-      <p class="hero-sub reveal">Passionate problem solver, modelling dynamic systems and developing analytical and techno-economic tools that make a tangible difference.</p>
-      <div class="hero-actions reveal">
-        <a href="projects.html" class="btn primary">View projects
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="mailto:YOUR_EMAIL" class="btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          Email me
-        </a>
-        <a href="https://orcid.org/0000-0002-2419-9451" class="btn">ORCID</a>
-      </div>
-    </div>
-  </header>
+  <!-- ===================== HERO (SINGLE VIEW) ===================== -->
+  <main class="home-main">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="avatar-slot reveal">
+            <img src="assets/profile.jpg" alt="Ahmad Jamil">
+          </div>
 
-  <!-- ===================== ABOUT ===================== -->
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-index">01</span>
-        <h2>About</h2>
-      </div>
-      <div class="about-grid reveal">
-        <aside class="about-side">
-          <div class="row"><span>Role</span><span>PhD Researcher</span></div>
-          <div class="row"><span>Group</span><span>Energy &amp; Petroleum Eng.</span></div>
-          <div class="row"><span>Where</span><span>Univ. of Stavanger, NO</span></div>
-          <div class="row"><span>Focus</span><span>AI for energy systems</span></div>
-        </aside>
-        <div>
-          <p>I'm a PhD researcher in the Department of Energy and Petroleum Engineering at the University of Stavanger. My work sits where data-driven modelling meets energy engineering: using machine learning, optimization, and techno-economic analysis to understand and improve how energy systems perform.</p>
-          <p>My interests span thermal energy and turbomachinery, the economics of renewables, and the modelling problems that come with the energy transition. I care about methods that are rigorous, reproducible, and actually useful to the people making decisions.</p>
+          <h1 class="reveal">Ahmad <span class="accent">Jamil</span></h1>
+          <p class="eyebrow reveal">Energy&nbsp;Systems · Mechanical&nbsp;Engineering · Mathematical&nbsp;Modelling</p>
+          <p class="hero-sub reveal">Passionate problem solver, modelling dynamic systems and developing analytical and techno-economic tools that make a tangible difference.</p>
+
+          <div class="compact-block reveal">
+            <p class="compact-label compact-label--amber">Explore</p>
+            <div class="explore-grid">
+              <a href="about.html" class="explore-card">
+                <span>About</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="publications.html" class="explore-card">
+                <span>Publications</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="projects.html" class="explore-card">
+                <span>Projects</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="art.html" class="explore-card">
+                <span>Art &amp; Photography</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="compact-block reveal">
+            <p class="compact-label compact-label--ink">Get in touch</p>
+            <p class="compact-note">Open to collaborations &amp; opportunities — if you're working on an interesting problem in engineering, modelling, or energy, I'd like to hear from you.</p>
+            <div class="icon-links">
+              <a href="mailto:ahmadjamil472@gmail.com" class="icon-box" aria-label="Email" title="Email (ahmadjamil472@gmail.com)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/ahmad-jamil" class="icon-box" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              </a>
+              <a href="https://github.com/ahmadjamil10" class="icon-box" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.8c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.3-2.7 5.3-5.2 5.6.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+              </a>
+              <a href="https://orcid.org/0000-0002-2419-9451" class="icon-box" aria-label="ORCID" title="ORCID">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4A9.6 9.6 0 1 0 21.6 12 9.6 9.6 0 0 0 12 2.4zM9 6.2a.86.86 0 1 1-.86.86A.85.85 0 0 1 9 6.2zm-.72 2.4h1.44v7.9H8.28zm3 0h3.06c2.9 0 4.18 2.08 4.18 3.95a3.96 3.96 0 0 1-4.16 3.95H11.3zm1.44 1.3v5.3h1.5a2.6 2.6 0 0 0 2.76-2.65 2.55 2.55 0 0 0-2.7-2.65z"/></svg>
+              </a>
+              <a href="https://scholar.google.com/citations?user=YOUR_SCHOLAR_ID" class="icon-box" aria-label="Google Scholar" title="Google Scholar">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 8l11 6 9-4.9V17h2V8L12 2zM5 13.2v3.3c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.3l-7 3.8-7-3.8z"/></svg>
+              </a>
+              <a href="https://www.researchgate.net/profile/Ahmad-Jamil-9" class="icon-box" aria-label="ResearchGate" title="ResearchGate">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.677.564.376 1.254.564 2.072.564.819 0 1.509-.188 2.073-.564.565-.374.97-.934 1.214-1.677a3.334 3.334 0 0 0 .113-.438 7.946 7.946 0 0 0 .077-.53 9 9 0 0 0 .05-.727 31.123 31.123 0 0 0 .014-1.017 31.121 31.121 0 0 0-.013-1.016 9 9 0 0 0-.05-.727 8.365 8.365 0 0 0-.078-.53 3.193 3.193 0 0 0-.112-.437c-.243-.744-.65-1.303-1.213-1.68C21.094.19 20.405 0 19.586 0zm0 1.48c.495 0 .914.12 1.257.36.342.24.595.59.758 1.05.054.157.095.333.124.53a9.216 9.216 0 0 1 .062.677c.01.249.015.523.015.822 0 .3-.005.574-.015.823a9.216 9.216 0 0 1-.062.676 3.553 3.553 0 0 1-.124.53c-.163.46-.416.81-.758 1.05-.343.24-.762.36-1.257.36-.496 0-.915-.12-1.258-.36-.342-.24-.595-.59-.757-1.05a3.553 3.553 0 0 1-.125-.53 9.216 9.216 0 0 1-.061-.676c-.01-.249-.016-.523-.016-.823 0-.299.006-.573.016-.822a9.216 9.216 0 0 1 .061-.677c.03-.197.071-.373.125-.53.162-.46.415-.81.757-1.05.343-.24.762-.36 1.258-.36zM8.217 4.781H2.4V23.22h2.466v-7.552h3.112c.46 0 .875.08 1.245.238.37.16.693.39.968.693.275.302.49.67.646 1.102.155.432.233.92.233 1.464v4.055h2.502v-4.294c0-.765-.14-1.462-.42-2.092a4.687 4.687 0 0 0-1.158-1.564c.535-.328.983-.763 1.344-1.306.361-.542.542-1.201.542-1.977 0-.695-.135-1.318-.404-1.869a4.084 4.084 0 0 0-1.148-1.38c-.497-.376-1.093-.662-1.789-.858-.695-.196-1.47-.294-2.323-.294zm-.264 2.09c.956 0 1.707.224 2.253.672.546.448.819 1.116.819 2.004 0 .442-.08.843-.238 1.203a2.473 2.473 0 0 1-.667.907 3.047 3.047 0 0 1-1.037.573c-.406.135-.863.203-1.372.203H4.866V6.87h3.087z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- signature: particle-swarm Lorenz strange attractor -->
+        <div class="hero-visual reveal">
+          <canvas class="hero-field" id="attractor" aria-hidden="true"></canvas>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================== STATS ===================== -->
-  <section class="section" id="stats">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-index">02</span>
-        <h2>By the numbers</h2>
-      </div>
-      <!-- Edit these numbers freely. Keep them honest — placeholders below. -->
-      <div class="stats reveal">
-        <div class="stat"><div class="num">3<span class="unit">+</span></div><div class="label">peer-reviewed works</div></div>
-        <div class="stat"><div class="num">1</div><div class="label">book chapter</div></div>
-        <div class="stat"><div class="num">5</div><div class="label">research areas</div></div>
-        <div class="stat"><div class="num">2024</div><div class="label">since</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== RESEARCH INTERESTS ===================== -->
-  <section class="section" id="interests">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-index">03</span>
-        <h2>Research interests</h2>
-      </div>
-      <div class="tags reveal">
-        <span class="tag">AI &amp; Machine Learning</span>
-        <span class="tag">Thermal Energy</span>
-        <span class="tag">Energy Economics</span>
-        <span class="tag">Renewable Energy</span>
-        <span class="tag">Optimization</span>
-        <span class="tag">Techno-Economic Analysis</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PUBLICATIONS ===================== -->
-  <section class="section" id="publications">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-index">04</span>
-        <h2>Selected publications</h2>
-      </div>
-      <div class="pub-list reveal">
-        <article class="pub">
-          <div class="year">2024</div>
-          <div>
-            <h3>[Paper title — ASME Turbo Expo 2024]</h3>
-            <div class="venue">Proceedings of ASME Turbo Expo 2024</div>
-            <div class="pub-links">
-              <a href="#">DOI ↗</a>
-              <a href="#">PDF ↗</a>
-            </div>
-          </div>
-        </article>
-        <article class="pub">
-          <div class="year">—</div>
-          <div>
-            <h3>[Chapter title]</h3>
-            <div class="venue">In <em>AI and Renewable Energy Storage</em> · CRC Press / Routledge · ISBN 9781032850184</div>
-            <div class="pub-links">
-              <a href="#">Publisher ↗</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== CONTACT ===================== -->
-  <section class="section contact" id="contact">
-    <div class="wrap">
-      <p class="eyebrow reveal">Get in touch</p>
-      <h2 class="reveal">Open to collaborations.</h2>
-      <p class="reveal">If you're working on something at the intersection of AI and energy — co-authorships, data, or an interesting problem — I'd like to hear from you.</p>
-      <div class="contact-links reveal">
-        <a href="mailto:YOUR_EMAIL" class="btn primary">Email me</a>
-        <a href="https://github.com/ahmadjamil10" class="btn">GitHub</a>
-        <a href="https://orcid.org/0000-0002-2419-9451" class="btn">ORCID</a>
-        <a href="https://scholar.google.com/citations?user=YOUR_SCHOLAR_ID" class="btn">Google Scholar</a>
-        <a href="https://www.linkedin.com/in/YOUR_LINKEDIN" class="btn">LinkedIn</a>
-      </div>
-    </div>
-  </section>
+    </header>
+  </main>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span class="copy">© <span id="year"></span> Ahmad Jamil · Stavanger, Norway</span>
-      <div class="foot-links">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="https://github.com/ahmadjamil10">GitHub</a>
-      </div>
+  <footer class="home-footer">
+    <div class="wrap">
+      <span class="copy">© <span id="year"></span> Ahmad Jamil</span>
     </div>
   </footer>
 
@@ -179,89 +136,161 @@
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const navMenu = document.getElementById('primary-menu');
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', () => {
+        const open = navMenu.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(open));
+      });
+    }
   </script>
-  
+
   <script>
   (function () {
     const canvas = document.getElementById('attractor');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const css = getComputedStyle(document.documentElement);
-    const ink = (css.getPropertyValue('--ink') || '#102A3E').trim();
-    const hex2rgb = h => { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; };
-    const palette = ['--amber','--teal','--amber-deep'].map(v => hex2rgb((css.getPropertyValue(v) || '#D6971E').trim()));
-    const tracerColor = () => {
-      const span = 9000; // ms for one full colour loop — raise to slow the colour shift
-      const t = (performance.now() % span) / span * palette.length;
-      const i = Math.floor(t), f = t - i;
-      const c0 = palette[i % palette.length], c1 = palette[(i + 1) % palette.length];
+    const hex2rgb = h => {
+      h = h.replace('#', '');
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    };
+    const palette = [
+      '#12756A', // teal
+      '#102A3E', // petrol navy
+      '#D6971E', // warm amber
+      '#E2A93B', // soft gold
+      '#102A3E', // petrol navy
+      '#2B5B78'  // steel blue
+    ].map(hex2rgb);
+    const dotColor = (offset) => {
+      const span = 14000;
+      const t = (((performance.now() / span + offset) % 1) + 1) % 1 * palette.length;
+      const i = Math.floor(t);
+      const f = t - i;
+      const c0 = palette[i % palette.length];
+      const c1 = palette[(i + 1) % palette.length];
       const mix = n => Math.round(c0[n] + (c1[n] - c0[n]) * f);
       return `rgb(${mix(0)}, ${mix(1)}, ${mix(2)})`;
     };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const pts = [];
+    const sigma = 10, rho = 28, beta = 8 / 3;
+    const pts3d = [];
     let x = 0.1, y = 0, z = 0;
-    const sigma = 10, rho = 28, beta = 8 / 3, dt = 0.005, N = 6000;
+    const dt = 0.005, N = 9000;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     for (let i = 0; i < N; i++) {
       const dx = sigma * (y - x);
       const dy = x * (rho - z) - y;
       const dz = x * y - beta * z;
       x += dx * dt; y += dy * dt; z += dz * dt;
-      pts.push([x, z]);
-    }
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const [px, py] of pts) {
-      if (px < minX) minX = px; if (px > maxX) maxX = px;
-      if (py < minY) minY = py; if (py > maxY) maxY = py;
+      pts3d.push([x, y, z]);
+      if (i > 250) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (z < minY) minY = z; if (z > maxY) maxY = z;
+      }
     }
 
-    let dpr, W, H, tx, ty, scale, off, offctx, raf, head = 0;
-    const project = p => [ (p[0]-minX)*scale + tx, H - ((p[1]-minY)*scale + ty) ];
+    const NUM_DOTS = 680;
+    const TRAIL_LEN = 26;
+    const dots = Array.from({ length: NUM_DOTS }, (_, idx) => {
+      const seedIdx = Math.floor((idx / NUM_DOTS) * (N - 300)) + 300;
+      const [sx, sy, sz] = pts3d[seedIdx];
+      return {
+        x: sx + ((idx % 7) - 3) * 0.16,
+        y: sy + ((idx % 9) - 4) * 0.16,
+        z: sz + ((idx % 5) - 2) * 0.16,
+        trail: [],
+        colorOffset: (idx / NUM_DOTS) * 0.65,
+        r: 0.95 + (idx % 3) * 0.3,
+        alpha: 0.58 + (idx % 5) * 0.08
+      };
+    });
+
+    let dpr, W, H, tx, ty, scale, raf, frameCount = 0;
+    const project = (px, pz) => [(px - minX) * scale + tx, H - ((pz - minY) * scale + ty)];
 
     function build() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = canvas.clientWidth; H = canvas.clientHeight;
       if (!W || !H) return;
-      canvas.width = W*dpr; canvas.height = H*dpr;
+      canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const pad = Math.min(W, H) * 0.12;
-      scale = Math.min((W-pad*2)/(maxX-minX), (H-pad*2)/(maxY-minY));
-      tx = pad + ((W-pad*2) - (maxX-minX)*scale)/2;
-      ty = pad + ((H-pad*2) - (maxY-minY)*scale)/2;
-      off = document.createElement('canvas');
-      off.width = W*dpr; off.height = H*dpr;
-      offctx = off.getContext('2d');
-      offctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      offctx.lineWidth = 1; offctx.strokeStyle = ink; offctx.globalAlpha = 0.12;
-      offctx.beginPath();
-      pts.forEach((p, i) => { const [a,b] = project(p); i ? offctx.lineTo(a,b) : offctx.moveTo(a,b); });
-      offctx.stroke(); offctx.globalAlpha = 1;
+      const pad = Math.min(W, H) * 0.04;
+      scale = Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY));
+      tx = pad + ((W - pad * 2) - (maxX - minX) * scale) / 2;
+      ty = pad + ((H - pad * 2) - (maxY - minY) * scale) / 2;
+    }
+
+    function stepDot(d, recordTrail) {
+      if (recordTrail) {
+        d.trail.push([d.x, d.z]);
+        if (d.trail.length > TRAIL_LEN) d.trail.shift();
+      }
+      const h = 0.00065;
+      const dx = sigma * (d.y - d.x);
+      const dy = d.x * (rho - d.z) - d.y;
+      const dz = d.x * d.y - beta * d.z;
+      d.x += dx * h;
+      d.y += dy * h;
+      d.z += dz * h;
+    }
+
+    function drawDots(advance) {
+      const recordTrail = advance && (frameCount % 3 === 0);
+      for (const d of dots) {
+        if (advance) stepDot(d, recordTrail);
+        const col = dotColor(d.colorOffset);
+
+        if (d.trail.length > 1) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = Math.max(0.7, d.r * 0.75);
+          for (let i = 0; i < d.trail.length - 1; i++) {
+            const p0 = project(d.trail[i][0], d.trail[i][1]);
+            const p1 = project(d.trail[i + 1][0], d.trail[i + 1][1]);
+            ctx.globalAlpha = ((i + 1) / d.trail.length) * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(p0[0], p0[1]);
+            ctx.lineTo(p1[0], p1[1]);
+            ctx.stroke();
+          }
+          const last = project(d.trail[d.trail.length - 1][0], d.trail[d.trail.length - 1][1]);
+          const curr = project(d.x, d.z);
+          ctx.globalAlpha = 0.16;
+          ctx.beginPath();
+          ctx.moveTo(last[0], last[1]);
+          ctx.lineTo(curr[0], curr[1]);
+          ctx.stroke();
+        }
+
+        const [px, py] = project(d.x, d.z);
+        ctx.fillStyle = col;
+        ctx.globalAlpha = d.alpha;
+        ctx.beginPath();
+        ctx.arc(px, py, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      frameCount++;
     }
 
     function frame() {
       ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(off, 0, 0, W, H);
-      const hi = Math.floor(head);
-      const trail = 140; ctx.lineWidth = 1.6;
-      const col = tracerColor(); ctx.strokeStyle = col;
-      for (let k = trail; k > 0; k--) {
-        const i = (hi - k + pts.length) % pts.length, j = (i + 1) % pts.length;
-        const a = project(pts[i]), b = project(pts[j]);
-        ctx.globalAlpha = (1 - k / trail) * 0.9;
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      }
-      ctx.globalAlpha = 1; ctx.fillStyle = col;
-      const h = project(pts[hi]);
-      ctx.beginPath(); ctx.arc(h[0], h[1], 2.4, 0, Math.PI*2); ctx.fill();
-      head = (head + 0.3) % pts.length; // speed — 0.3 = slow; raise toward 1-2 for faster
+      drawDots(true);
       raf = requestAnimationFrame(frame);
     }
 
     function start() {
       cancelAnimationFrame(raf); build();
       if (!W || !H) return;
-      if (reduce) { ctx.clearRect(0,0,W,H); ctx.drawImage(off,0,0,W,H); return; }
+      if (reduce) {
+        ctx.clearRect(0, 0, W, H);
+        drawDots(false);
+        return;
+      }
       raf = requestAnimationFrame(frame);
     }
 
