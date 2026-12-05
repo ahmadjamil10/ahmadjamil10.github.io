@@ -214,6 +214,54 @@
     .map-tooltip.visited-tip span {
       color: #5EEAD4;
     }
+
+
+/* ---------- Mobile-only collapsible sections ---------- */
+    .acc-chevron { display: none; }
+
+    @media (max-width: 760px) {
+      .acc-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .acc-chevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--amber-deep);
+        font-family: var(--mono);
+        font-size: 1rem;
+        line-height: 1;
+        flex-shrink: 0;
+        transition: transform 0.2s var(--ease), border-color 0.2s;
+      }
+      .acc-section.is-open .acc-chevron {
+        transform: rotate(45deg);
+        border-color: var(--amber);
+      }
+      .acc-section .acc-body {
+        display: none;
+        margin-top: 1rem;
+      }
+      .acc-section.is-open .acc-body {
+        display: block;
+      }
+      .acc-section .section-head,
+      .acc-section .map-head {
+        margin-bottom: 0;
+      }
+    }
+
   </style>
 </head>
 <body class="sub-page">
@@ -407,6 +455,18 @@
       padding: 2rem 1rem 0.4rem;
     }
   }
+
+/* Mobile-only: disable glow, box-shadows, and pulse animation */
+  @media (max-width: 760px) {
+    .rtree-node .tag {
+      box-shadow: none !important;
+      transition: none !important;
+    }
+    .rtree-pulse {
+      display: none !important;
+      animation: none !important;
+    }
+  }
 </style>
 
 <script>
@@ -457,15 +517,19 @@
   function drawNests() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    const defs = makeEl('defs');
-    const filter = makeEl('filter', { id: 'nest-glow', x: '-35%', y: '-35%', width: '170%', height: '170%' });
-    filter.appendChild(makeEl('feGaussianBlur', { stdDeviation: '2.6', result: 'blur' }));
-    const merge = makeEl('feMerge');
-    merge.appendChild(makeEl('feMergeNode', { in: 'blur' }));
-    merge.appendChild(makeEl('feMergeNode', { in: 'SourceGraphic' }));
-    filter.appendChild(merge);
-    defs.appendChild(filter);
-    svg.appendChild(defs);
+    const isMobile = window.innerWidth <= 760;
+
+    if (!isMobile) {
+      const defs = makeEl('defs');
+      const filter = makeEl('filter', { id: 'nest-glow', x: '-35%', y: '-35%', width: '170%', height: '170%' });
+      filter.appendChild(makeEl('feGaussianBlur', { stdDeviation: '2.6', result: 'blur' }));
+      const merge = makeEl('feMerge');
+      merge.appendChild(makeEl('feMergeNode', { in: 'blur' }));
+      merge.appendChild(makeEl('feMergeNode', { in: 'SourceGraphic' }));
+      filter.appendChild(merge);
+      defs.appendChild(filter);
+      svg.appendChild(defs);
+    }
 
     const wrapRect = wrap.getBoundingClientRect();
     if (!wrapRect.width) return;
@@ -507,14 +571,14 @@
         ? stackTop + prof.oy
         : stackTop + Math.min(stackH * 0.42, prof.oy);
 
-      // Single small glowing origin dot
+      // Single small origin dot
       svg.appendChild(makeEl('circle', {
         cx: originX,
         cy: originY,
         r: isLit ? '3.4' : '2.3',
         fill: color,
         'fill-opacity': activeBranch === null ? '0.80' : (isLit ? '0.98' : '0.16'),
-        filter: 'url(#nest-glow)'
+        filter: isMobile ? 'none' : 'url(#nest-glow)'
       }));
 
       const count = nodeCoords.length;
@@ -557,19 +621,21 @@
           stroke: color,
           'stroke-width': pathWidth,
           'stroke-opacity': pathOpacity,
-          filter: isSingleNodeActive || isLit ? 'url(#nest-glow)' : 'none'
+          filter: (!isMobile && (isSingleNodeActive || isLit)) ? 'url(#nest-glow)' : 'none'
         }));
 
-        const pulse = makeEl('path', {
-          d: dCurve,
-          class: 'rtree-pulse',
-          stroke: color,
-          'stroke-width': isSingleNodeActive ? '2.4' : '1.4',
-          'stroke-opacity': activeBranch === null ? '0.52' : (isSingleNodeActive || isLit ? '0.92' : '0.08'),
-          filter: 'url(#nest-glow)'
-        });
-        pulse.style.animationDelay = `${((bIdx * 0.7 + nIdx * 0.45) % 4.4).toFixed(2)}s`;
-        svg.appendChild(pulse);
+        if (!isMobile) {
+          const pulse = makeEl('path', {
+            d: dCurve,
+            class: 'rtree-pulse',
+            stroke: color,
+            'stroke-width': isSingleNodeActive ? '2.4' : '1.4',
+            'stroke-opacity': activeBranch === null ? '0.52' : (isSingleNodeActive || isLit ? '0.92' : '0.08'),
+            filter: 'url(#nest-glow)'
+          });
+          pulse.style.animationDelay = `${((bIdx * 0.7 + nIdx * 0.45) % 4.4).toFixed(2)}s`;
+          svg.appendChild(pulse);
+        }
 
         svg.appendChild(makeEl('circle', {
           cx: targetX,
@@ -626,129 +692,139 @@
     <section class="section">
       <div class="wrap timeline-grid">
         <!-- Career Column -->
-        <div class="timeline-col reveal">
-          <h2>Career</h2>
-          <div class="timeline">
-            <div class="tl-item">
-              <span class="tl-date">Apr 2023 – Apr 2026</span>
-              <h3>Research Fellow</h3>
-              <p class="tl-org">Department of Energy & Petroleum Engineering</p>
-              <p class="tl-org">University of Stavanger (UiS), Norway</p>
-            </div>
-
-            <div class="tl-item">
-              <span class="tl-date">Feb 2020 – Feb 2023</span>
-              <div class="tl-sub">
-                <div class="tl-sub-item">
-                  <h4>Lecturer</h4>
-                  <span class="tl-sub-date">Aug 2022 – Feb 2023</span>
-                </div>
-                <div class="tl-sub-item">
-                  <h4>Visiting Lecturer <small style="font-weight: 400; color: var(--slate);">(Temporary Position)</small></h4>
-                  <span class="tl-sub-date">Jun 2022 – Aug 2022</span>
-                </div>
-                <div class="tl-sub-item">
-                  <h4>Lab Engineer</small></h4>
-                  <h4>Academic Program Coordinator <small style="font-weight: 400; color: var(--slate);">(Temporary Position)</small></h4>
-                  <span class="tl-sub-date">Feb 2020 – Aug 2022</span>
-                </div>
+        <div class="timeline-col acc-section reveal">
+          <div class="section-head acc-toggle">
+            <h2 style="margin-bottom:0;">Career</h2>
+            <span class="acc-chevron" aria-hidden="true">+</span>
+          </div>
+          <div class="acc-body">
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-date">Apr 2023 – Apr 2026</span>
+                <h3>Research Fellow</h3>
+                <p class="tl-org">Department of Energy & Petroleum Engineering</p>
+                <p class="tl-org">University of Stavanger (UiS), Norway</p>
               </div>
-              <p class="tl-org">Department of Mechanical & Aerospace Engineering</p>
-              <p class="tl-org">Air University (AU), Pakistan</p>
-            </div>
 
-            <div class="tl-item">
-              <span class="tl-date">Jan 2019 – Nov 2020</span>
-              <h3>Head of Procurement & Co-founder</h3>
-              <p class="tl-org">Chimeric, Pakistan</p>
-            </div>
+              <div class="tl-item">
+                <span class="tl-date">Feb 2020 – Feb 2023</span>
+                <div class="tl-sub">
+                  <div class="tl-sub-item">
+                    <h4>Lecturer</h4>
+                    <span class="tl-sub-date">Aug 2022 – Feb 2023</span>
+                  </div>
+                  <div class="tl-sub-item">
+                    <h4>Visiting Lecturer <small style="font-weight: 400; color: var(--slate);">(Temporary Position)</small></h4>
+                    <span class="tl-sub-date">Jun 2022 – Aug 2022</span>
+                  </div>
+                  <div class="tl-sub-item">
+                    <h4>Lab Engineer</small></h4>
+                    <h4>Academic Program Coordinator <small style="font-weight: 400; color: var(--slate);">(Temporary Position)</small></h4>
+                    <span class="tl-sub-date">Feb 2020 – Aug 2022</span>
+                  </div>
+                </div>
+                <p class="tl-org">Department of Mechanical & Aerospace Engineering</p>
+                <p class="tl-org">Air University (AU), Pakistan</p>
+              </div>
 
-            <div class="tl-item">
-              <span class="tl-date">Mar 2019 – Jun 2019</span>
-              <h3>EID Intern</h3>
-	      <p class="tl-org">Power, Government Affairs & Policy</p>              
-	      <p class="tl-org">General Electric (GE Power), Pakistan</p>
-            </div>
+              <div class="tl-item">
+                <span class="tl-date">Jan 2019 – Nov 2020</span>
+                <h3>Head of Procurement & Co-founder</h3>
+                <p class="tl-org">Chimeric, Pakistan</p>
+              </div>
 
-            <div class="tl-item">
-              <span class="tl-date">Oct 2016 – Jan 2018</span>
-              <h3>Operations Manager & Co-founder</h3>
-              <p class="tl-org">Mussawir – The Online Art Store, Pakistan</p>
-            </div>
+              <div class="tl-item">
+                <span class="tl-date">Mar 2019 – Jun 2019</span>
+                <h3>EID Intern</h3>
+                <p class="tl-org">Power, Government Affairs & Policy</p>
+                <p class="tl-org">General Electric (GE Power), Pakistan</p>
+              </div>
 
-            <div class="tl-item">
-              <span class="tl-date">Jun 2016 – Jun 2017</span>
-              <h3>Business Incubator Trainee</h3>
-              <p class="tl-org">The Catalyst GIK Incubator, Pakistan</p>
-            </div>
+              <div class="tl-item">
+                <span class="tl-date">Oct 2016 – Jan 2018</span>
+                <h3>Operations Manager & Co-founder</h3>
+                <p class="tl-org">Mussawir – The Online Art Store, Pakistan</p>
+              </div>
 
-            <div class="tl-item">
-              <span class="tl-date">Jun 2015 – Aug 2015</span>
-              <h3>Intern</h3>
-              <p class="tl-org">Maintenance Department</p>
-              <p class="tl-org">Bulleh Shah Packaging, Pakistan</p>
+              <div class="tl-item">
+                <span class="tl-date">Jun 2016 – Jun 2017</span>
+                <h3>Business Incubator Trainee</h3>
+                <p class="tl-org">The Catalyst GIK Incubator, Pakistan</p>
+              </div>
+
+              <div class="tl-item">
+                <span class="tl-date">Jun 2015 – Aug 2015</span>
+                <h3>Intern</h3>
+                <p class="tl-org">Maintenance Department</p>
+                <p class="tl-org">Bulleh Shah Packaging, Pakistan</p>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Education Column -->
-        <div class="timeline-col reveal">
-          <h2>Education</h2>
-          <div class="timeline">
-            <div class="tl-item">
-              <span class="tl-date">2023 – Ongoing</span>
-              <h3>PhD in Energy Engineering & Geoscience</h3>
-              <p class="tl-org">University of Stavanger (UiS), Norway</p>
-              <p class="tl-desc">Collaboration: University of Mons Micro-gas Turbine Research Centre (UMARC), Belgium.</p>
-              <div class="tl-sub">
-                <div class="tl-sub-item">
-                  <span class="tl-sub-date">Research Stay at University of Mons Micro-gas Turbine Research Centre (UMARC), Belgium</span>
+        <div class="timeline-col acc-section reveal">
+          <div class="section-head acc-toggle">
+            <h2 style="margin-bottom:0;">Education</h2>
+            <span class="acc-chevron" aria-hidden="true">+</span>
+          </div>
+          <div class="acc-body">
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-date">2023 – Ongoing</span>
+                <h3>PhD in Energy Engineering & Geoscience</h3>
+                <p class="tl-org">University of Stavanger (UiS), Norway</p>
+                <p class="tl-desc">Collaboration: University of Mons Micro-gas Turbine Research Centre (UMARC), Belgium.</p>
+                <div class="tl-sub">
+                  <div class="tl-sub-item">
+                    <span class="tl-sub-date">Research Stay at University of Mons Micro-gas Turbine Research Centre (UMARC), Belgium</span>
+                  </div>
+                  <div class="tl-sub-item">
+                    <span class="tl-sub-date">Time Series Analysis, with a Focus on Modelling & Forecasting in Energy Systems</span>
+                    <span class="tl-sub-date">Technical University of Denmark (DTU), Denmark</span>
+                  </div>
+                  <div class="tl-sub-item">
+                    <span class="tl-sub-date">System Modelling</span>
+                    <span class="tl-sub-date">Lappeenranta-Lahti University of Technology (LUT), Finland</span>
+                  </div>
+                  <div class="tl-sub-item">
+                     <span class="tl-sub-date">Advanced Optimisation Techniques for Energy Systems Planning & Operation</span>
+                    <span class="tl-sub-date">Aalborg University (AAU), Denmark</span>
+                  </div>
+                  <div class="tl-sub-item">
+                     <span class="tl-sub-date">PhD Project Course on Turbomachinery & Gas Turbines</span>
+                    <span class="tl-sub-date">University of Stavanger (UiS), Norway</span>
+                  </div>
                 </div>
-                <div class="tl-sub-item">
-                  <span class="tl-sub-date">Time Series Analysis, with a Focus on Modelling & Forecasting in Energy Systems</span>
-                  <span class="tl-sub-date">Technical University of Denmark (DTU), Denmark</span>
-                </div>
-                <div class="tl-sub-item">
-                  <span class="tl-sub-date">System Modelling</span>
-                  <span class="tl-sub-date">Lappeenranta-Lahti University of Technology (LUT), Finland</span>
-                </div>
-                <div class="tl-sub-item">
-                   <span class="tl-sub-date">Advanced Optimisation Techniques for Energy Systems Planning & Operation</span>
-                  <span class="tl-sub-date">Aalborg University (AAU), Denmark</span>
-                </div>
-                <div class="tl-sub-item">
-                   <span class="tl-sub-date">PhD Project Course on Turbomachinery & Gas Turbines</span>
-                  <span class="tl-sub-date">University of Stavanger (UiS), Norway</span>
-                </div>
+                <p class="tl-desc">Thesis: Development of a Digital Solution for Micro-gas Turbine Based Distributed Energy Systems.</p>
               </div>
-              <p class="tl-desc">Thesis: Development of a Digital Solution for Micro-gas Turbine Based Distributed Energy Systems.</p>
-            </div>
 
-            <div class="tl-item">
-              <span class="tl-date">2017 – 2021</span>
-              <h3>MS in Thermal Energy Engineering</h3>
-              <p class="tl-org">U.S.-Pakistan Center for Advanced Studies in Energy (USPCAS-E)</p>
-              <p class="tl-org">National University of Sciences & Technology (NUST), Pakistan</p>
-              <p class="tl-desc">Collaboration: Kot Addu Power Company Limited (KAPCO), Pakistan.</p>
-              <div class="tl-sub">
-                <div class="tl-sub-item">
-                   <span class="tl-sub-date">Research Visits to the Kot Addu Power Company Limited's (KAPCO) Combined Cycle Power Plant Complex, Pakistan</span>
+              <div class="tl-item">
+                <span class="tl-date">2017 – 2021</span>
+                <h3>MS in Thermal Energy Engineering</h3>
+                <p class="tl-org">U.S.-Pakistan Center for Advanced Studies in Energy (USPCAS-E)</p>
+                <p class="tl-org">National University of Sciences & Technology (NUST), Pakistan</p>
+                <p class="tl-desc">Collaboration: Kot Addu Power Company Limited (KAPCO), Pakistan.</p>
+                <div class="tl-sub">
+                  <div class="tl-sub-item">
+                     <span class="tl-sub-date">Research Visits to the Kot Addu Power Company Limited's (KAPCO) Combined Cycle Power Plant Complex, Pakistan</span>
+                  </div>
                 </div>
+                <p class="tl-desc">Thesis: Probabilistic Modelling, Advanced Exergy Analysis, & Cooling Water Optimization of a Combined Cycle Power Plant.</p>
               </div>
-              <p class="tl-desc">Thesis: Probabilistic Modelling, Advanced Exergy Analysis, & Cooling Water Optimization of a Combined Cycle Power Plant.</p>
-            </div>
 
-            <div class="tl-item">
-              <span class="tl-date">2012 – 2016</span>
-              <h3>BS in Mechanical Engineering</h3>
-              <p class="tl-org">Ghulam Ishaq Khan Institute of Engineering Sciences & Technology (GIKI), Pakistan</p>
-              <div class="tl-sub">
-                <div class="tl-sub-item">
-                   <span class="tl-sub-date">Reverse Engineering Short Course</span>
-                  <span class="tl-sub-date">Karachi Tools Dies & Moulds Centre (KTDMC), Pakistan</span>
+              <div class="tl-item">
+                <span class="tl-date">2012 – 2016</span>
+                <h3>BS in Mechanical Engineering</h3>
+                <p class="tl-org">Ghulam Ishaq Khan Institute of Engineering Sciences & Technology (GIKI), Pakistan</p>
+                <div class="tl-sub">
+                  <div class="tl-sub-item">
+                     <span class="tl-sub-date">Reverse Engineering Short Course</span>
+                    <span class="tl-sub-date">Karachi Tools Dies & Moulds Centre (KTDMC), Pakistan</span>
+                  </div>
                 </div>
+                <p class="tl-desc">Thesis: Mathematical Modelling & Control of a Quadcopter in 1-DOF.</p>
               </div>
-              <p class="tl-desc">Thesis: Mathematical Modelling & Control of a Quadcopter in 1-DOF.</p>
             </div>
           </div>
         </div>
@@ -756,45 +832,48 @@
     </section>
 
 <!-- ===================== TEACHING PHILOSOPHY ===================== -->
-    <section class="section">
+    <section class="section acc-section">
       <div class="wrap reveal">
-        <div class="section-head">
+        <div class="section-head acc-toggle">
           <h2>Teaching Philosophy</h2>
+          <span class="acc-chevron" aria-hidden="true">+</span>
         </div>
 
-        <div class="timeline-grid">
-          <div>
-            <p class="tl-desc">My goal as an educator is to inspire students and build genuine engineering intuition rather than rote formula recall—connecting classroom theory directly to physical systems.</p>
-            <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.55rem;">
-              <li><strong>First-Principles Fundamentals:</strong> Grounding derivations in physical reality so students understand why equations behave the way they do.</li>
-              <li><strong>Assumptions & Details:</strong> Training students to question model boundaries and see how component-level details govern system-wide performance.</li>
-              <li><strong>Practical Projects & Scope Definition:</strong> Guiding students through open-ended engineering projects—from defining clear problem boundaries and realistic scope to delivering practical, working solutions.</li>
-              <li><strong>Visual & Applied Learning:</strong> Making concepts clear through visual intuition, simulation tools, and hands-on laboratory work to inspire creativity and out-of-the-box thinking.</li>
-              <li><strong>Career Counselling & Mentorship:</strong> Advising students on academic pathways, thesis direction, and career readiness; helping them align their technical strengths with opportunities across industry and research.</li>
-            </ul>
-          </div>
-
-          <div>
-            <div style="margin-bottom: 1.4rem;">
-              <h3 style="font-family: var(--display); font-weight: 600; font-size: 1.05rem;">University of Stavanger (UiS)</h3>
-              <p class="tl-org">Stavanger, Norway · 2023 – 2026</p>
-              <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.45rem; display: flex; flex-direction: column; gap: 0.35rem;">
-                <li>Energy Systems Engineering <span class="tl-sub-date" style="display: inline;">(Tutorials)</span></li>
-                <li>BS thesis on distributed wind energy <span class="tl-sub-date" style="display: inline;">(Supervision)</span></li>
+        <div class="acc-body">
+          <div class="timeline-grid">
+            <div>
+              <p class="tl-desc">My goal as an educator is to inspire students and build genuine engineering intuition rather than rote formula recall—connecting classroom theory directly to physical systems.</p>
+              <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.55rem;">
+                <li><strong>First-Principles Fundamentals:</strong> Grounding derivations in physical reality so students understand why equations behave the way they do.</li>
+                <li><strong>Assumptions & Details:</strong> Training students to question model boundaries and see how component-level details govern system-wide performance.</li>
+                <li><strong>Practical Projects & Scope Definition:</strong> Guiding students through open-ended engineering projects—from defining clear problem boundaries and realistic scope to delivering practical, working solutions.</li>
+                <li><strong>Visual & Applied Learning:</strong> Making concepts clear through visual intuition, simulation tools, and hands-on laboratory work to inspire creativity and out-of-the-box thinking.</li>
+                <li><strong>Career Counselling & Mentorship:</strong> Advising students on academic pathways, thesis direction, and career readiness; helping them align their technical strengths with opportunities across industry and research.</li>
               </ul>
             </div>
 
             <div>
-              <h3 style="font-family: var(--display); font-weight: 600; font-size: 1.05rem;">Air University (AU)</h3>
-              <p class="tl-org">Islamabad, Pakistan · 2020 – 2023</p>
-              <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.45rem; display: flex; flex-direction: column; gap: 0.35rem;">
-                <li>Thermodynamics <span class="tl-sub-date" style="display: inline;">(Course & Lab)</span></li>
-                <li>Refrigeration & Air Conditioning <span class="tl-sub-date" style="display: inline;">(Course, Lab & Student Projects)</span></li>
-                <li>Heat Transfer <span class="tl-sub-date" style="display: inline;">(Lab)</span></li>
-                <li>Fluid Mechanics <span class="tl-sub-date" style="display: inline;">(Lab)</span></li>
-                <li>Control Engineering <span class="tl-sub-date" style="display: inline;">(Lab)</span></li>
-                <li>Engineering Drawing & Graphics <span class="tl-sub-date" style="display: inline;">(Course & Lab)</span></li>
-              </ul>
+              <div style="margin-bottom: 1.4rem;">
+                <h3 style="font-family: var(--display); font-weight: 600; font-size: 1.05rem;">University of Stavanger (UiS)</h3>
+                <p class="tl-org">Stavanger, Norway · 2023 – 2026</p>
+                <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.45rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                  <li>Energy Systems Engineering <span class="tl-sub-date" style="display: inline;">(Tutorials)</span></li>
+                  <li>BS thesis on distributed wind energy <span class="tl-sub-date" style="display: inline;">(Supervision)</span></li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 style="font-family: var(--display); font-weight: 600; font-size: 1.05rem;">Air University (AU)</h3>
+                <p class="tl-org">Islamabad, Pakistan · 2020 – 2023</p>
+                <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.45rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                  <li>Thermodynamics <span class="tl-sub-date" style="display: inline;">(Course & Lab)</span></li>
+                  <li>Refrigeration & Air Conditioning <span class="tl-sub-date" style="display: inline;">(Course, Lab & Student Projects)</span></li>
+                  <li>Heat Transfer <span class="tl-sub-date" style="display: inline;">(Lab)</span></li>
+                  <li>Fluid Mechanics <span class="tl-sub-date" style="display: inline;">(Lab)</span></li>
+                  <li>Control Engineering <span class="tl-sub-date" style="display: inline;">(Lab)</span></li>
+                  <li>Engineering Drawing & Graphics <span class="tl-sub-date" style="display: inline;">(Course & Lab)</span></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -802,20 +881,23 @@
     </section>
 
 <!-- ===================== WORLD MAP ===================== -->
-    <section class="section">
+    <section class="section acc-section">
       <div class="wrap reveal">
-        <div class="map-head">
+        <div class="map-head acc-toggle">
           <h2>Footprint</h2>
+          <span class="acc-chevron" aria-hidden="true">+</span>
         </div>
 
-        <div class="map-frame" id="map-frame">
-          <div class="map-tooltip" id="map-tooltip" role="status" aria-live="polite"></div>
-          <svg id="world-map" viewBox="0 0 960 470" aria-label="World map highlighting countries lived in and visited"></svg>
-        </div>
+        <div class="acc-body">
+          <div class="map-frame" id="map-frame">
+            <div class="map-tooltip" id="map-tooltip" role="status" aria-live="polite"></div>
+            <svg id="world-map" viewBox="0 0 960 470" aria-label="World map highlighting countries lived in and visited"></svg>
+          </div>
 
-        <div class="map-legend">
-	 <span class="legend-item"><i class="legend-dot legend-dot--lived"></i><span>Lived, studied or worked <span class="legend-count">(<span id="count-lived">3</span>)</span></span></span>
-          <span class="legend-item"><i class="legend-dot legend-dot--visited"></i><span>Visited (conferences, research trips, and tourism) <span class="legend-count">(<span id="count-visited">13</span>)</span></span></span>
+          <div class="map-legend">
+           <span class="legend-item"><i class="legend-dot legend-dot--lived"></i><span>Lived, studied or worked <span class="legend-count">(<span id="count-lived">3</span>)</span></span></span>
+            <span class="legend-item"><i class="legend-dot legend-dot--visited"></i><span>Visited (conferences, research trips, and tourism) <span class="legend-count">(<span id="count-visited">13</span>)</span></span></span>
+          </div>
         </div>
       </div>
     </section>
@@ -915,22 +997,22 @@
             else if (VISITED[id]) showTip(event, VISITED[id], LABEL_VISITED, true);
           })
           .on('mouseleave', hideTip);
-
-        // Add subtle pin circles for micro-states (Bahrain, Luxembourg)
-        svg.selectAll('circle.pin-marker')
-          .data(SMALL_PINS)
-          .join('circle')
-          .attr('class', 'pin-marker is-visited')
-          .attr('cx', d => projection(d.coords)[0])
-          .attr('cy', d => projection(d.coords)[1])
-          .attr('r', 3.4)
-          .on('mousemove', function (event, d) {
-            showTip(event, VISITED[d.id], LABEL_VISITED, true);
-          })
-          .on('mouseleave', hideTip);
       });
   })();
   </script>
+
+<script>
+  document.querySelectorAll('.acc-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (window.innerWidth > 760) return;
+      const sec = btn.closest('.acc-section');
+      sec.classList.toggle('is-open');
+      if (sec.classList.contains('is-open') && window.drawResearchNests) {
+        requestAnimationFrame(window.drawResearchNests);
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
