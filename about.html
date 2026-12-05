@@ -216,50 +216,47 @@
     }
 
 
-/* ---------- Mobile-only collapsible sections ---------- */
-    .acc-chevron { display: none; }
-
-    @media (max-width: 760px) {
+/* ---------- Collapsible sections (Desktop & Mobile) ---------- */
+.acc-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (min-width: 761px) {
       .acc-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        cursor: pointer;
-        user-select: none;
-        -webkit-tap-highlight-color: transparent;
+        justify-content: flex-start;
+        gap: 1.15rem;
+        width: fit-content;
       }
-      .acc-chevron {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 26px;
-        height: 26px;
-        border-radius: 6px;
-        border: 1px solid var(--line);
-        background: var(--card);
-        color: var(--amber-deep);
-        font-family: var(--mono);
-        font-size: 1rem;
-        line-height: 1;
-        flex-shrink: 0;
-        transition: transform 0.2s var(--ease), border-color 0.2s;
-      }
-      .acc-section.is-open .acc-chevron {
-        transform: rotate(45deg);
-        border-color: var(--amber);
-      }
-      .acc-section .acc-body {
-        display: none;
-        margin-top: 1rem;
-      }
-      .acc-section.is-open .acc-body {
-        display: block;
-      }
-      .acc-section .section-head,
-      .acc-section .map-head {
-        margin-bottom: 0;
-      }
+    }
+    .acc-toggle:hover h2,
+    .acc-toggle:hover .acc-chevron {
+      color: var(--amber-deep);
+    }
+    .acc-chevron {
+      display: inline-block;
+      color: var(--amber-deep);
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1;
+      padding-left: 1rem;
+      flex-shrink: 0;
+    }
+    .acc-section .acc-body {
+      display: none;
+      margin-top: 1.25rem;
+    }
+    .acc-section.is-open .acc-body {
+      display: block;
+    }
+    .acc-section .section-head,
+    .acc-section .map-head {
+      margin-bottom: 0;
     }
 
   </style>
@@ -467,6 +464,23 @@
       animation: none !important;
     }
   }
+
+.section-head h2,
+    .timeline-col h2,
+    .map-head h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+.teaching-grid-centered {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
 </style>
 
 <script>
@@ -840,7 +854,7 @@
         </div>
 
         <div class="acc-body">
-          <div class="timeline-grid">
+          <div class="timeline-grid teaching-grid-centered">
             <div>
               <p class="tl-desc">My goal as an educator is to inspire students and build genuine engineering intuition rather than rote formula recall—connecting classroom theory directly to physical systems.</p>
               <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.55rem;">
@@ -1004,10 +1018,11 @@
 <script>
   document.querySelectorAll('.acc-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (window.innerWidth > 760) return;
       const sec = btn.closest('.acc-section');
-      sec.classList.toggle('is-open');
-      if (sec.classList.contains('is-open') && window.drawResearchNests) {
+      const isOpen = sec.classList.toggle('is-open');
+      const icon = btn.querySelector('.acc-chevron');
+      if (icon) icon.textContent = isOpen ? '−' : '+';
+      if (isOpen && window.drawResearchNests) {
         requestAnimationFrame(window.drawResearchNests);
       }
     });
