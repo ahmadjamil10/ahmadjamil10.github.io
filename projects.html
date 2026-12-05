@@ -4,112 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Ahmad Jamil</title>
-  <meta name="description" content="Research projects by Ahmad Jamil — AI and energy systems, techno-economics, and data-driven modelling.">
+  <meta name="description" content="Engineering, modelling, and software projects by Ahmad Jamil.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ahmadjamil10.github.io/projects.html">
+  <meta property="og:title" content="Projects — Ahmad Jamil">
+  <meta property="og:description" content="Engineering, modelling, and software projects by Ahmad Jamil.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .proj-attractor-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(1rem, 2.5vh, 1.75rem) 0 0.5rem;
+    }
+    .proj-attractor-canvas {
+      width: min(460px, 88vw);
+      aspect-ratio: 4 / 3;
+      display: block;
+      pointer-events: none;
+    }
+  </style>
 </head>
-<body>
+<body class="sub-page">
 
-  <!-- ===================== NAV ===================== -->
-  <nav class="nav">
-    <div class="wrap nav-inner">
-      <a href="index.html" class="brand"><span class="mark">AJ</span> Ahmad Jamil</a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-      </div>
-      <span class="nav-sep"></span>
-      <div class="nav-ext">
-        <a href="https://github.com/ahmadjamil10" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.8c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.3-2.7 5.3-5.2 5.6.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-        </a>
-        <a href="https://orcid.org/0000-0002-2419-9451" aria-label="ORCID" title="ORCID">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4A9.6 9.6 0 1 0 21.6 12 9.6 9.6 0 0 0 12 2.4zM9 6.2a.86.86 0 1 1-.86.86A.85.85 0 0 1 9 6.2zm-.72 2.4h1.44v7.9H8.28zm3 0h3.06c2.9 0 4.18 2.08 4.18 3.95a3.96 3.96 0 0 1-4.16 3.95H11.3zm1.44 1.3v5.3h1.5a2.6 2.6 0 0 0 2.76-2.65 2.55 2.55 0 0 0-2.7-2.65z"/></svg>
-        </a>
-        <a href="mailto:YOUR_EMAIL" aria-label="Email" title="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        </a>
-      </div>
-    </div>
-  </nav>
+  <div id="site-nav"></div>
+  <script src="nav.js"></script>
 
-  <!-- ===================== HEADER ===================== -->
-  <header class="page-header">
+  <!-- ===================== MAIN ===================== -->
+  <main class="sub-main">
     <div class="wrap">
-      <p class="eyebrow reveal">Selected work</p>
-      <h1 class="reveal">Projects</h1>
-      <p class="reveal">Research projects and studies in AI, energy systems, and data-driven modelling. Code lives on GitHub; papers and data files are linked from each card.</p>
-    </div>
-  </header>
-
-  <!-- ===================== PROJECT GRID ===================== -->
-  <main class="wrap">
-    <div class="project-grid">
-
-      <!-- Card 1 -->
-      <article class="card reveal">
-        <span class="kicker">Techno-economics · Renewables</span>
-        <h3>End-of-life waste in renewable energy</h3>
-        <p>Quantifying and forecasting end-of-life material waste from solar PV and wind in Pakistan, combining Weibull lifetime projection, discounted cash-flow analysis, and Monte Carlo sensitivity. Currently being developed into a peer-reviewed journal article.</p>
-        <div class="tags">
-          <span class="tag">Weibull</span>
-          <span class="tag">DCF / NPV</span>
-          <span class="tag">Monte Carlo</span>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/ahmadjamil10">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.8c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.3-2.7 5.3-5.2 5.6.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            Repo
-          </a>
-          <a href="files/">Files</a>
-        </div>
-      </article>
-
-      <!-- Card 2 -->
-      <article class="card reveal">
-        <span class="kicker">System ID · Dynamics</span>
-        <h3>Quadcopter system identification</h3>
-        <p>A data-driven case study reconciling simulated and experimental oscillation dynamics of a quadcopter test rig, using sparse identification of nonlinear dynamics (SINDy) and neural ODEs to recover the true governing model from measured data.</p>
-        <div class="tags">
-          <span class="tag">SINDy</span>
-          <span class="tag">Neural ODEs</span>
-          <span class="tag">Dynamics</span>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/ahmadjamil10">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.8c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.3-2.7 5.3-5.2 5.6.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            Repo
-          </a>
-          <a href="#">Preprint</a>
-        </div>
-      </article>
-
-      <!-- Card 3 — template. Duplicate this block to add more projects. -->
-      <article class="card reveal">
-        <span class="kicker">Category · Category</span>
-        <h3>[Project title]</h3>
-        <p>[One or two sentences on what the project does, the method, and why it matters. Replace this text — or delete the whole card if you don't need it.]</p>
-        <div class="tags">
-          <span class="tag">Tag</span>
-          <span class="tag">Tag</span>
-        </div>
-        <div class="card-links">
-          <a href="#">Repo</a>
-          <a href="#">Files</a>
-        </div>
-      </article>
-
+      <div class="proj-attractor-wrap reveal">
+        <canvas class="proj-attractor-canvas" id="thomas-attractor" aria-hidden="true"></canvas>
+      </div>
     </div>
   </main>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span class="copy">© <span id="year"></span> Ahmad Jamil · Stavanger, Norway</span>
-      <div class="foot-links">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="https://github.com/ahmadjamil10">GitHub</a>
-      </div>
+  <footer class="home-footer">
+    <div class="wrap">
+      <span class="copy">© <span id="year"></span> Ahmad Jamil</span>
     </div>
   </footer>
 
@@ -119,6 +53,192 @@
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+  <script>
+  (function () {
+    const canvas = document.getElementById('thomas-attractor');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    const hex2rgb = h => {
+      h = h.replace('#', '');
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    };
+
+    // Cool Nordic-cobalt, emerald-jade, and slate-violet scheme
+    // Distinct from index (petrol/amber) and publications (terracotta/plum)
+    const palette = [
+      '#1E56A0', // Nordic cobalt blue
+      '#157F68', // deep emerald-jade
+      '#3D4E81', // slate indigo
+      '#2E86AB', // fjord cerulean
+      '#5B4B8A', // muted amethyst
+      '#1B6B5A'  // pine-jade
+    ].map(hex2rgb);
+
+    const dotColor = (offset) => {
+      const span = 14000;
+      const t = (((performance.now() / span + offset) % 1) + 1) % 1 * palette.length;
+      const i = Math.floor(t);
+      const f = t - i;
+      const c0 = palette[i % palette.length];
+      const c1 = palette[(i + 1) % palette.length];
+      const mix = n => Math.round(c0[n] + (c1[n] - c0[n]) * f);
+      return `rgb(${mix(0)}, ${mix(1)}, ${mix(2)})`;
+    };
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Thomas' cyclically symmetric strange attractor (coupled-loop feedback dynamics):
+    // dx/dt = sin(y) - b*x
+    // dy/dt = sin(z) - b*y
+    // dz/dt = sin(x) - b*z
+    const b = 0.19;
+    const pts3d = [];
+    let x = 0.1, y = 0.0, z = 0.0;
+    const dt = 0.08, N = 10000;
+
+    // Angled 3D projection to show the interlocking cubic-symmetric lattice loops
+    const cosY = Math.cos(0.62), sinY = Math.sin(0.62);
+    const cosX = Math.cos(0.48), sinX = Math.sin(0.48);
+    const project3D = (px, py, pz) => {
+      const x1 = px * cosY + pz * sinY;
+      const z1 = -px * sinY + pz * cosY;
+      const u = x1;
+      const v = py * cosX - z1 * sinX;
+      return [u, v];
+    };
+
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (let i = 0; i < N; i++) {
+      const dx = Math.sin(y) - b * x;
+      const dy = Math.sin(z) - b * y;
+      const dz = Math.sin(x) - b * z;
+      x += dx * dt;
+      y += dy * dt;
+      z += dz * dt;
+      pts3d.push([x, y, z]);
+      if (i > 400) {
+        const [u, v] = project3D(x, y, z);
+        if (u < minX) minX = u;
+        if (u > maxX) maxX = u;
+        if (v < minY) minY = v;
+        if (v > maxY) maxY = v;
+      }
+    }
+
+    const NUM_DOTS = 640;
+    const TRAIL_LEN = 26;
+    const dots = Array.from({ length: NUM_DOTS }, (_, idx) => {
+      const seedIdx = Math.floor((idx / NUM_DOTS) * (N - 450)) + 450;
+      const [sx, sy, sz] = pts3d[seedIdx];
+      return {
+        x: sx + ((idx % 7) - 3) * 0.05,
+        y: sy + ((idx % 9) - 4) * 0.05,
+        z: sz + ((idx % 5) - 2) * 0.05,
+        trail: [],
+        colorOffset: (idx / NUM_DOTS) * 0.8,
+        r: 0.95 + (idx % 3) * 0.28,
+        alpha: 0.58 + (idx % 5) * 0.08
+      };
+    });
+
+    let dpr, W, H, tx, ty, scale, raf, frameCount = 0;
+    const toScreen = (px, py, pz) => {
+      const [u, v] = project3D(px, py, pz);
+      return [(u - minX) * scale + tx, H - ((v - minY) * scale + ty)];
+    };
+
+    function build() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      if (!W || !H) return;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const pad = Math.min(W, H) * 0.06;
+      scale = Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY));
+      tx = pad + ((W - pad * 2) - (maxX - minX) * scale) / 2;
+      ty = pad + ((H - pad * 2) - (maxY - minY) * scale) / 2;
+    }
+
+    function stepDot(d, recordTrail) {
+      if (recordTrail) {
+        d.trail.push([d.x, d.y, d.z]);
+        if (d.trail.length > TRAIL_LEN) d.trail.shift();
+      }
+      const h = 0.032;
+      const dx = Math.sin(d.y) - b * d.x;
+      const dy = Math.sin(d.z) - b * d.y;
+      const dz = Math.sin(d.x) - b * d.z;
+      d.x += dx * h;
+      d.y += dy * h;
+      d.z += dz * h;
+    }
+
+    function drawDots(advance) {
+      const recordTrail = advance && (frameCount % 3 === 0);
+      for (const d of dots) {
+        if (advance) stepDot(d, recordTrail);
+        const col = dotColor(d.colorOffset);
+
+        if (d.trail.length > 1) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = Math.max(0.7, d.r * 0.75);
+          for (let i = 0; i < d.trail.length - 1; i++) {
+            const p0 = toScreen(d.trail[i][0], d.trail[i][1], d.trail[i][2]);
+            const p1 = toScreen(d.trail[i + 1][0], d.trail[i + 1][1], d.trail[i + 1][2]);
+            ctx.globalAlpha = ((i + 1) / d.trail.length) * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(p0[0], p0[1]);
+            ctx.lineTo(p1[0], p1[1]);
+            ctx.stroke();
+          }
+          const lastPt = d.trail[d.trail.length - 1];
+          const last = toScreen(lastPt[0], lastPt[1], lastPt[2]);
+          const curr = toScreen(d.x, d.y, d.z);
+          ctx.globalAlpha = 0.16;
+          ctx.beginPath();
+          ctx.moveTo(last[0], last[1]);
+          ctx.lineTo(curr[0], curr[1]);
+          ctx.stroke();
+        }
+
+        const [px, py] = toScreen(d.x, d.y, d.z);
+        ctx.fillStyle = col;
+        ctx.globalAlpha = d.alpha;
+        ctx.beginPath();
+        ctx.arc(px, py, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      frameCount++;
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      drawDots(true);
+      raf = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      cancelAnimationFrame(raf);
+      build();
+      if (!W || !H) return;
+      if (reduce) {
+        ctx.clearRect(0, 0, W, H);
+        drawDots(false);
+        return;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(start, 150); });
+    start();
+  })();
   </script>
 
 </body>

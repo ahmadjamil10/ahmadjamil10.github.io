@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Ahmad Jamil</title>
+  <meta name="description" content="About Ahmad Jamil — Engineer & Researcher.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-header h1 .accent { color: var(--amber); }
+    .page-header--full p { max-width: none; }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+    @media (max-width: 820px) {
+      .timeline-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .timeline-col h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-left: 1.4rem;
+      border-left: 1.5px solid var(--line);
+    }
+
+    .tl-item { position: relative; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: calc(-1.4rem - 5px);
+      top: 0.42rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2px solid var(--paper);
+    }
+
+    .tl-date {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--amber-deep);
+      letter-spacing: 0.03em;
+    }
+    .tl-item h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.08rem;
+      line-height: 1.3;
+      margin-top: 0.2rem;
+      color: var(--ink);
+    }
+    .tl-org {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-top: 0.15rem;
+    }
+    .tl-desc {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--slate);
+      margin-top: 0.35rem;
+    }
+    .tl-sub {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-top: 0.9rem;
+      margin-left: 0.35rem;
+      padding-left: 1.15rem;
+      border-left: 1.5px solid var(--line);
+    }
+    .tl-sub-item { position: relative; }
+    .tl-sub-item::before {
+      content: '';
+      position: absolute;
+      left: calc(-1.15rem - 3.75px);
+      top: 0.42rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--slate);
+      border: 1.5px solid var(--paper);
+    }
+    .tl-sub-item h4 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.98rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .tl-sub-date {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--slate);
+      letter-spacing: 0.02em;
+      margin-top: 0.1rem;
+      display: block;
+    }
+
+/* ---------- World Map Section ---------- */
+    .map-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .map-head h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      letter-spacing: -0.02em;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: justify-content: center; gap: 1.5rem; margin-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      line-height: 1.45;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 0.22rem;
+    }
+    .legend-count {
+      white-space: nowrap;
+    }
+    .legend-dot--lived { background: var(--amber-deep); }
+    .legend-dot--visited { background: var(--ink-soft); }
+
+    .map-frame {
+      position: relative;
+      max-width: 1050px;
+      margin: 0 auto;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow: hidden;
+    }
+    #world-map {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .country {
+      fill: #CBD6DF; 
+      stroke: var(--paper);
+      stroke-width: 0.6px;
+      transition: opacity 0.2s var(--ease), fill 0.2s var(--ease);
+    }
+    .country.is-lived {
+      fill: var(--amber-deep);
+      cursor: pointer;
+    }
+    .country.is-visited {
+      fill: var(--ink-soft);
+      cursor: pointer;
+    }
+    .country.is-lived:hover,
+    .country.is-visited:hover {
+      opacity: 0.82;
+    }
+
+    .map-tooltip {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.38rem 0.68rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px -6px rgba(16, 42, 62, 0.35);
+      transition: opacity 0.15s ease;
+      z-index: 10;
+    }
+    .map-tooltip.visible { opacity: 1; }
+    .map-tooltip span {
+      color: var(--amber);
+      margin-left: 0.35rem;
+    }
+    .map-tooltip.visited-tip span {
+      color: #5EEAD4;
+    }
+  </style>
+</head>
+<body class="sub-page">
+
+<div id="site-nav"></div>
+<script src="nav.js"></script>
+  
+  <main class="sub-main">
+    <!-- ===================== ABOUT ME HEADER ===================== -->
+    <header class="page-header page-header--full">
+      <div class="wrap">
+        <h1 class="reveal">About <span class="accent">Me</span></h1>
+        <p class="reveal">I am an engineer and researcher with a core interest in the technical, economic and policy aspects of the energy sector. With a passion for learning, I consistently pursue challenging problems and roles in various domains and subject matters to develop my skills and advance professionally. My background spans systems, energy, thermal and mechanical engineering, as well as mathematical modelling, research, analysis, and business development. Shaped by life and work experiences across Europe, Pakistan, and the Middle East, I thrive in both independent work environments and collaborative, cross-functional teams. Working where technical depth makes a tangible difference is what I aim for. Beyond my professional life, art and photography keep me occupied. </p>
+      </div>
+    </header>
+
+    <!-- ===================== RESEARCH INTERESTS ===================== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Research Interests</h2>
+        </div>
+
+<!-- ===================== 6 WIDE CHAOTIC SPIRAL RESEARCH NESTS ===================== -->
+<div class="rtree-wrap reveal" id="research-tree">
+  <svg class="rtree-svg" id="rtree-svg" aria-hidden="true"></svg>
+
+  <!-- 6 Independent Wide Spiral Nests -->
+  <div class="rtree-branches" id="rtree-branches">
+
+    <!-- Nest 0: Energy Systems & Renewables -->
+    <div class="rtree-branch" data-branch="0">
+      <div class="rtree-node" data-branch="0"><span class="tag tag--renewables">Energy Systems Modelling & Simulation</span></div>
+      <div class="rtree-node" data-branch="0"><span class="tag tag--renewables">Distributed Energy Systems</span></div>
+      <div class="rtree-node" data-branch="0"><span class="tag tag--renewables">Renewable Energy</span></div>
+      <div class="rtree-node" data-branch="0"><span class="tag tag--renewables">Multi-energy Systems</span></div>
+      <div class="rtree-node" data-branch="0"><span class="tag tag--renewables">Material Flows</span></div>
+      <div class="rtree-node" data-branch="0"><span class="tag tag--renewables">End-of-life Waste Management</span></div>
+    </div>
+
+    <!-- Nest 1: Thermal Power -->
+    <div class="rtree-branch" data-branch="1">
+      <div class="rtree-node" data-branch="1"><span class="tag tag--thermal">Micro-gas Turbines</span></div>
+      <div class="rtree-node" data-branch="1"><span class="tag tag--thermal">Gas Turbines & Aero-engines</span></div>
+      <div class="rtree-node" data-branch="1"><span class="tag tag--thermal">Thermal Power Plants</span></div>
+      <div class="rtree-node" data-branch="1"><span class="tag tag--thermal">Combined Cycles & Co-generation</span></div>
+      <div class="rtree-node" data-branch="1"><span class="tag tag--thermal">Waste Heat Recovery</span></div>
+      <div class="rtree-node" data-branch="1"><span class="tag tag--thermal">Refrigeration</span></div>
+      <div class="rtree-node" data-branch="1"><span class="tag tag--thermal">HVAC</span></div>
+    </div>
+
+    <!-- Nest 2: Digitalisation & Systems Engineering -->
+    <div class="rtree-branch" data-branch="2">
+      <div class="rtree-node" data-branch="2"><span class="tag tag--digital">Digital Twins</span></div>
+      <div class="rtree-node" data-branch="2"><span class="tag tag--digital">Systems Engineering & MBSE</span></div>
+      <div class="rtree-node" data-branch="2"><span class="tag tag--digital">System Dynamics</span></div>
+      <div class="rtree-node" data-branch="2"><span class="tag tag--digital">Control System Design & Analysis</span></div>
+      <div class="rtree-node" data-branch="2"><span class="tag tag--digital">Requirements Engineering</span></div>
+      <div class="rtree-node" data-branch="2"><span class="tag tag--digital">Decision Support</span></div>
+      <div class="rtree-node" data-branch="2"><span class="tag tag--digital">AI</span></div>
+    </div>
+
+    <!-- Nest 3: Maths, Statistics & AI -->
+    <div class="rtree-branch" data-branch="3">
+      <div class="rtree-node" data-branch="3"><span class="tag tag--math">Mathematical Modelling</span></div>
+      <div class="rtree-node" data-branch="3"><span class="tag tag--math">Stochastic Modelling Methods</span></div>
+      <div class="rtree-node" data-branch="3"><span class="tag tag--math">Optimization Methods</span></div>
+      <div class="rtree-node" data-branch="3"><span class="tag tag--math">Stochastic Weather Modelling</span></div>
+      <div class="rtree-node" data-branch="3"><span class="tag tag--math">Sensitivity Analyses</span></div>
+    </div>
+
+    <!-- Nest 4: Engineering Education -->
+    <div class="rtree-branch" data-branch="4">
+      <div class="rtree-node" data-branch="4"><span class="tag tag--education">Business Case Studies</span></div>
+      <div class="rtree-node" data-branch="4"><span class="tag tag--education">Behaviour Modelling</span></div>
+      <div class="rtree-node" data-branch="4"><span class="tag tag--education">Engineering Education</span></div>
+    </div>
+
+    <!-- Nest 5: Economy -->
+    <div class="rtree-branch" data-branch="5">
+      <div class="rtree-node" data-branch="5"><span class="tag tag--economy">Techno-economic Analyses</span></div>
+      <div class="rtree-node" data-branch="5"><span class="tag tag--economy">Energy Economics & Policy</span></div>
+      <div class="rtree-node" data-branch="5"><span class="tag tag--economy">Macro-economic Models</span></div>
+      <div class="rtree-node" data-branch="5"><span class="tag tag--economy">Quantitative Finance</span></div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .rtree-wrap {
+    position: relative;
+    width: 100%;
+    padding: 1.75rem 0 1.25rem;
+  }
+  .rtree-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  /* 3x2 Wide Desktop Spread -> 2x3 Tablet -> 1-Column Mobile Order */
+  .rtree-branches {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.8rem 2.75rem;
+  }
+  .rtree-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.92rem;
+    padding: 2.1rem 1.15rem 0.5rem;
+    transition: opacity 0.25s ease;
+  }
+  .rtree-node {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+  }
+  .rtree-node .tag {
+    position: relative;
+    text-align: center;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.25s, transform 0.2s;
+  }
+  .rtree-node .tag:hover {
+    z-index: 5;
+  }
+
+  /* Subtle ambient glow per North Sea category */
+  .rtree-node .tag--renewables { box-shadow: 0 0 14px rgba(18, 117, 106, 0.14); }
+  .rtree-node .tag--thermal    { box-shadow: 0 0 14px rgba(184, 78, 42, 0.14); }
+  .rtree-node .tag--digital    { box-shadow: 0 0 14px rgba(30, 78, 121, 0.14); }
+  .rtree-node .tag--math       { box-shadow: 0 0 14px rgba(43, 66, 87, 0.14); }
+  .rtree-node .tag--education  { box-shadow: 0 0 14px rgba(74, 93, 63, 0.14); }
+  .rtree-node .tag--economy    { box-shadow: 0 0 14px rgba(196, 134, 22, 0.14); }
+
+  /* Stronger glow on hover / active nest */
+  .rtree-branch.is-active .tag--renewables { box-shadow: 0 0 20px rgba(18, 117, 106, 0.36); }
+  .rtree-branch.is-active .tag--thermal    { box-shadow: 0 0 20px rgba(184, 78, 42, 0.36); }
+  .rtree-branch.is-active .tag--digital    { box-shadow: 0 0 20px rgba(30, 78, 121, 0.36); }
+  .rtree-branch.is-active .tag--math       { box-shadow: 0 0 20px rgba(43, 66, 87, 0.34); }
+  .rtree-branch.is-active .tag--education  { box-shadow: 0 0 20px rgba(74, 93, 63, 0.36); }
+  .rtree-branch.is-active .tag--economy    { box-shadow: 0 0 20px rgba(196, 134, 22, 0.36); }
+
+  .rtree-wrap.is-hovering .rtree-branch.is-dimmed {
+    opacity: 0.30;
+  }
+
+  /* Flowing wide spiral paths */
+  .rtree-path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke-opacity 0.25s, stroke-width 0.25s;
+  }
+  .rtree-pulse {
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 20 190;
+    animation: spiralFlow 4.4s linear infinite;
+  }
+  @keyframes spiralFlow {
+    from { stroke-dashoffset: 210; }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  /* Tablet: 2 columns */
+  @media (max-width: 900px) {
+    .rtree-branches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3.2rem 1.75rem;
+    }
+  }
+  /* Mobile: 1 clean ordered column */
+  @media (max-width: 560px) {
+    .rtree-branches {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .rtree-branch {
+      padding: 2rem 1rem 0.4rem;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const wrap = document.getElementById('research-tree');
+  const svg = document.getElementById('rtree-svg');
+  const branches = Array.from(document.querySelectorAll('.rtree-branch'));
+  if (!wrap || !svg || !branches.length) return;
+
+  const branchColors = [
+    '#12756A', // 0: renewables (fjord teal)
+    '#B84E2A', // 1: thermal (burnt clay)
+    '#1E4E79', // 2: digital (North Sea blue)
+    '#2B4257', // 3: math (petrol-slate)
+    '#4A5D3F', // 4: education (coastal lichen)
+    '#C48616'  // 5: economy (warm amber)
+  ];
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const makeEl = (tag, attrs = {}) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  };
+
+  // Distinct structural archetypes per nest so none look like identical balls
+  const nestProfiles = [
+    { ox: -0.78, oy: -28, entrySide: 'left',  swing: -1, wave: 1.2 }, // 0: upper-left sweeping cascade
+    { ox:  0.65, oy: -34, entrySide: 'right', swing:  1, wave: 0.8 }, // 1: upper-right open arc
+    { ox: -0.55, oy:  18, entrySide: 'left',  swing: -1, wave: 1.5 }, // 2: side-stem S-wave trajectories
+    { ox:  0.75, oy: -18, entrySide: 'right', swing:  1, wave: 1.1 }, // 3: wide diagonal fan
+    { ox: -0.70, oy:  32, entrySide: 'left',  swing: -1, wave: 0.9 }, // 4: ascending/descending bifurcation
+    { ox:  0.72, oy:  24, entrySide: 'right', swing:  1, wave: 1.4 }  // 5: off-axis curling stream
+  ];
+
+  // Subtle asymmetric pill offsets per nest
+  branches.forEach((branch, bIdx) => {
+    const prof = nestProfiles[bIdx % nestProfiles.length];
+    branch.querySelectorAll('.rtree-node').forEach((node, nIdx) => {
+      const drift = prof.swing * (6 + ((nIdx * 7 + bIdx * 3) % 14));
+      node.style.transform = `translateX(${drift}px)`;
+    });
+  });
+
+  let activeBranch = null;
+  let activeNodeEl = null;
+
+  function drawNests() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    const defs = makeEl('defs');
+    const filter = makeEl('filter', { id: 'nest-glow', x: '-35%', y: '-35%', width: '170%', height: '170%' });
+    filter.appendChild(makeEl('feGaussianBlur', { stdDeviation: '2.6', result: 'blur' }));
+    const merge = makeEl('feMerge');
+    merge.appendChild(makeEl('feMergeNode', { in: 'blur' }));
+    merge.appendChild(makeEl('feMergeNode', { in: 'SourceGraphic' }));
+    filter.appendChild(merge);
+    defs.appendChild(filter);
+    svg.appendChild(defs);
+
+    const wrapRect = wrap.getBoundingClientRect();
+    if (!wrapRect.width) return;
+
+    branches.forEach((branch, bIdx) => {
+      const color = branchColors[bIdx];
+      const prof = nestProfiles[bIdx % nestProfiles.length];
+      const rect = branch.getBoundingClientRect();
+      const nodes = Array.from(branch.querySelectorAll('.rtree-node'));
+      if (!nodes.length) return;
+
+      const isLit = activeBranch === bIdx;
+      const colLeft = rect.left - wrapRect.left;
+      const colRight = rect.right - wrapRect.left;
+      const cx = (colLeft + colRight) / 2;
+      const colHalfW = (colRight - colLeft) * 0.50;
+
+      const nodeCoords = nodes.map(node => {
+        const tagEl = node.querySelector('.tag');
+        const tr = tagEl.getBoundingClientRect();
+        return {
+          nodeEl: node,
+          leftX: tr.left - wrapRect.left,
+          rightX: tr.right - wrapRect.left,
+          midX: tr.left - wrapRect.left + tr.width / 2,
+          topY: tr.top - wrapRect.top,
+          midY: tr.top - wrapRect.top + tr.height / 2,
+          botY: tr.bottom - wrapRect.top
+        };
+      });
+
+      const stackTop = nodeCoords[0].topY;
+      const stackBot = nodeCoords[nodeCoords.length - 1].botY;
+      const stackH = stackBot - stackTop;
+
+      // Off-center attractor origin (never centered above like a ball)
+      const originX = cx + prof.ox * colHalfW;
+      const originY = prof.oy < 0
+        ? stackTop + prof.oy
+        : stackTop + Math.min(stackH * 0.42, prof.oy);
+
+      // Single small glowing origin dot
+      svg.appendChild(makeEl('circle', {
+        cx: originX,
+        cy: originY,
+        r: isLit ? '3.4' : '2.3',
+        fill: color,
+        'fill-opacity': activeBranch === null ? '0.80' : (isLit ? '0.98' : '0.16'),
+        filter: 'url(#nest-glow)'
+      }));
+
+      const count = nodeCoords.length;
+      nodeCoords.forEach((n, nIdx) => {
+        const frac = count > 1 ? nIdx / (count - 1) : 0;
+        const harm = Math.sin((nIdx + 1) * 2.1 + bIdx * 1.7);
+
+        // Land cleanly on the side facing the attractor origin (no wrapping both sides into an oval)
+        let targetX, targetY;
+        if (nIdx === 0 && prof.oy < -24) {
+          targetX = prof.entrySide === 'left' ? n.leftX + 12 : n.rightX - 12;
+          targetY = n.topY - 1;
+        } else if (prof.entrySide === 'left') {
+          targetX = n.leftX - 1;
+          targetY = n.midY + harm * 3;
+        } else {
+          targetX = n.rightX + 1;
+          targetY = n.midY + harm * 3;
+        }
+
+        // Open, asymmetrical S-curve / phase-space trajectory from origin to pill edge
+        const spreadX = prof.swing * (18 + frac * 34 + Math.abs(harm) * 18) * prof.wave;
+        const c1x = originX + spreadX * 0.85;
+        const c1y = originY + (targetY - originY) * (0.18 + harm * 0.16);
+
+        const c2x = targetX + prof.swing * (22 + (1 - frac) * 26 + harm * 14);
+        const c2y = targetY - (14 + harm * 16);
+
+        const dCurve = `M ${originX} ${originY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${targetX} ${targetY}`;
+
+        const isSingleNodeActive = activeNodeEl === n.nodeEl;
+        const pathOpacity = activeBranch === null
+          ? '0.46'
+          : (isSingleNodeActive ? '1' : (isLit ? '0.84' : '0.09'));
+        const pathWidth = isSingleNodeActive ? '2.1' : (isLit ? '1.5' : '1.15');
+
+        svg.appendChild(makeEl('path', {
+          d: dCurve,
+          class: 'rtree-path',
+          stroke: color,
+          'stroke-width': pathWidth,
+          'stroke-opacity': pathOpacity,
+          filter: isSingleNodeActive || isLit ? 'url(#nest-glow)' : 'none'
+        }));
+
+        const pulse = makeEl('path', {
+          d: dCurve,
+          class: 'rtree-pulse',
+          stroke: color,
+          'stroke-width': isSingleNodeActive ? '2.4' : '1.4',
+          'stroke-opacity': activeBranch === null ? '0.52' : (isSingleNodeActive || isLit ? '0.92' : '0.08'),
+          filter: 'url(#nest-glow)'
+        });
+        pulse.style.animationDelay = `${((bIdx * 0.7 + nIdx * 0.45) % 4.4).toFixed(2)}s`;
+        svg.appendChild(pulse);
+
+        svg.appendChild(makeEl('circle', {
+          cx: targetX,
+          cy: targetY,
+          r: isSingleNodeActive ? '3' : '2.1',
+          fill: color,
+          'fill-opacity': activeBranch === null ? '0.78' : (isLit ? '0.96' : '0.14')
+        }));
+      });
+    });
+  }
+
+  branches.forEach((branch, bIdx) => {
+    branch.addEventListener('mouseenter', () => {
+      activeBranch = bIdx;
+      wrap.classList.add('is-hovering');
+      branches.forEach((b, i) => {
+        b.classList.toggle('is-active', i === bIdx);
+        b.classList.toggle('is-dimmed', i !== bIdx);
+      });
+      drawNests();
+    });
+    branch.addEventListener('mouseleave', () => {
+      activeBranch = null;
+      activeNodeEl = null;
+      wrap.classList.remove('is-hovering');
+      branches.forEach(b => b.classList.remove('is-active', 'is-dimmed'));
+      drawNests();
+    });
+
+    branch.querySelectorAll('.rtree-node').forEach(node => {
+      node.addEventListener('mouseenter', () => {
+        activeNodeEl = node;
+        drawNests();
+      });
+      node.addEventListener('mouseleave', () => {
+        activeNodeEl = null;
+        drawNests();
+      });
+    });
+  });
+
+  drawNests();
+  window.addEventListener('resize', drawNests);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawNests);
+  }
+})();
+</script>
+
+    </section>
+
+    <!-- ===================== CAREER & EDUCATION TIMELINES ===================== -->
+    <section class="section">
+      <div class="wrap timeline-grid">
+        <!-- Career Column -->
+        <div class="timeline-col reveal">
+          <h2>Career</h2>
+          <div class="timeline">
+            <div class="tl-item">
+              <span class="tl-date">Apr 2023 – Apr 2026</span>
+              <h3>Research Fellow</h3>
+              <p class="tl-org">Department of Energy & Petroleum Engineering</p>
+              <p class="tl-org">University of Stavanger (UiS), Norway</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="tl-date">Feb 2020 – Feb 2023</span>
+              <div class="tl-sub">
+                <div class="tl-sub-item">
+                  <h4>Lecturer</h4>
+                  <span class="tl-sub-date">Aug 2022 – Feb 2023</span>
+                </div>
+                <div class="tl-sub-item">
+                  <h4>Visiting Lecturer <small style="font-weight: 400; color: var(--slate);">(Temporary Position)</small></h4>
+                  <span class="tl-sub-date">Jun 2022 – Aug 2022</span>
+                </div>
+                <div class="tl-sub-item">
+                  <h4>Lab Engineer</small></h4>
+                  <h4>Academic Program Coordinator <small style="font-weight: 400; color: var(--slate);">(Temporary Position)</small></h4>
+                  <span class="tl-sub-date">Feb 2020 – Aug 2022</span>
+                </div>
+              </div>
+              <p class="tl-org">Department of Mechanical & Aerospace Engineering</p>
+              <p class="tl-org">Air University (AU), Pakistan</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="tl-date">Jan 2019 – Nov 2020</span>
+              <h3>Head of Procurement & Co-founder</h3>
+              <p class="tl-org">Chimeric, Pakistan</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="tl-date">Mar 2019 – Jun 2019</span>
+              <h3>EID Intern</h3>
+	      <p class="tl-org">Power, Government Affairs & Policy</p>              
+	      <p class="tl-org">General Electric (GE Power), Pakistan</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="tl-date">Oct 2016 – Jan 2018</span>
+              <h3>Operations Manager & Co-founder</h3>
+              <p class="tl-org">Mussawir – The Online Art Store, Pakistan</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="tl-date">Jun 2016 – Jun 2017</span>
+              <h3>Business Incubator Trainee</h3>
+              <p class="tl-org">The Catalyst GIK Incubator, Pakistan</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="tl-date">Jun 2015 – Aug 2015</span>
+              <h3>Intern</h3>
+              <p class="tl-org">Maintenance Department</p>
+              <p class="tl-org">Bulleh Shah Packaging, Pakistan</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Column -->
+        <div class="timeline-col reveal">
+          <h2>Education</h2>
+          <div class="timeline">
+            <div class="tl-item">
+              <span class="tl-date">2023 – Ongoing</span>
+              <h3>PhD in Energy Engineering & Geoscience</h3>
+              <p class="tl-org">University of Stavanger (UiS), Norway</p>
+              <p class="tl-desc">Collaboration: University of Mons Micro-gas Turbine Research Centre (UMARC), Belgium.</p>
+              <div class="tl-sub">
+                <div class="tl-sub-item">
+                  <span class="tl-sub-date">Research Stay at University of Mons Micro-gas Turbine Research Centre (UMARC), Belgium</span>
+                </div>
+                <div class="tl-sub-item">
+                  <span class="tl-sub-date">Time Series Analysis, with a Focus on Modelling & Forecasting in Energy Systems</span>
+                  <span class="tl-sub-date">Technical University of Denmark (DTU), Denmark</span>
+                </div>
+                <div class="tl-sub-item">
+                  <span class="tl-sub-date">System Modelling</span>
+                  <span class="tl-sub-date">Lappeenranta-Lahti University of Technology (LUT), Finland</span>
+                </div>
+                <div class="tl-sub-item">
+                   <span class="tl-sub-date">Advanced Optimisation Techniques for Energy Systems Planning & Operation</span>
+                  <span class="tl-sub-date">Aalborg University (AAU), Denmark</span>
+                </div>
+                <div class="tl-sub-item">
+                   <span class="tl-sub-date">PhD Project Course on Turbomachinery & Gas Turbines</span>
+                  <span class="tl-sub-date">University of Stavanger (UiS), Norway</span>
+                </div>
+              </div>
+              <p class="tl-desc">Thesis: Development of a Digital Solution for Micro-gas Turbine Based Distributed Energy Systems.</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="tl-date">2017 – 2021</span>
+              <h3>MS in Thermal Energy Engineering</h3>
+              <p class="tl-org">U.S.-Pakistan Center for Advanced Studies in Energy (USPCAS-E)</p>
+              <p class="tl-org">National University of Sciences & Technology (NUST), Pakistan</p>
+              <p class="tl-desc">Collaboration: Kot Addu Power Company Limited (KAPCO), Pakistan.</p>
+              <div class="tl-sub">
+                <div class="tl-sub-item">
+                   <span class="tl-sub-date">Research Visits to the Kot Addu Power Company Limited's (KAPCO) Combined Cycle Power Plant Complex, Pakistan</span>
+                </div>
+              </div>
+              <p class="tl-desc">Thesis: Probabilistic Modelling, Advanced Exergy Analysis, & Cooling Water Optimization of a Combined Cycle Power Plant.</p>
+            </div>
+
+            <div class="tl-item">
+              <span class="tl-date">2012 – 2016</span>
+              <h3>BS in Mechanical Engineering</h3>
+              <p class="tl-org">Ghulam Ishaq Khan Institute of Engineering Sciences & Technology (GIKI), Pakistan</p>
+              <div class="tl-sub">
+                <div class="tl-sub-item">
+                   <span class="tl-sub-date">Reverse Engineering Short Course</span>
+                  <span class="tl-sub-date">Karachi Tools Dies & Moulds Centre (KTDMC), Pakistan</span>
+                </div>
+              </div>
+              <p class="tl-desc">Thesis: Mathematical Modelling & Control of a Quadcopter in 1-DOF.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ===================== TEACHING PHILOSOPHY ===================== -->
+    <section class="section">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <h2>Teaching Philosophy</h2>
+        </div>
+
+        <div class="timeline-grid">
+          <div>
+            <p class="tl-desc">My goal as an educator is to inspire students and build genuine engineering intuition rather than rote formula recall—connecting classroom theory directly to physical systems.</p>
+            <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.55rem;">
+              <li><strong>First-Principles Fundamentals:</strong> Grounding derivations in physical reality so students understand why equations behave the way they do.</li>
+              <li><strong>Assumptions & Details:</strong> Training students to question model boundaries and see how component-level details govern system-wide performance.</li>
+              <li><strong>Practical Projects & Scope Definition:</strong> Guiding students through open-ended engineering projects—from defining clear problem boundaries and realistic scope to delivering practical, working solutions.</li>
+              <li><strong>Visual & Applied Learning:</strong> Making concepts clear through visual intuition, simulation tools, and hands-on laboratory work to inspire creativity and out-of-the-box thinking.</li>
+              <li><strong>Career Counselling & Mentorship:</strong> Advising students on academic pathways, thesis direction, and career readiness; helping them align their technical strengths with opportunities across industry and research.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div style="margin-bottom: 1.4rem;">
+              <h3 style="font-family: var(--display); font-weight: 600; font-size: 1.05rem;">University of Stavanger (UiS)</h3>
+              <p class="tl-org">Stavanger, Norway · 2023 – 2026</p>
+              <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.45rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                <li>Energy Systems Engineering <span class="tl-sub-date" style="display: inline;">(Tutorials)</span></li>
+                <li>BS thesis on distributed wind energy <span class="tl-sub-date" style="display: inline;">(Supervision)</span></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 style="font-family: var(--display); font-weight: 600; font-size: 1.05rem;">Air University (AU)</h3>
+              <p class="tl-org">Islamabad, Pakistan · 2020 – 2023</p>
+              <ul class="tl-desc" style="padding-left: 1.15rem; margin-top: 0.45rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                <li>Thermodynamics <span class="tl-sub-date" style="display: inline;">(Course & Lab)</span></li>
+                <li>Refrigeration & Air Conditioning <span class="tl-sub-date" style="display: inline;">(Course, Lab & Student Projects)</span></li>
+                <li>Heat Transfer <span class="tl-sub-date" style="display: inline;">(Lab)</span></li>
+                <li>Fluid Mechanics <span class="tl-sub-date" style="display: inline;">(Lab)</span></li>
+                <li>Control Engineering <span class="tl-sub-date" style="display: inline;">(Lab)</span></li>
+                <li>Engineering Drawing & Graphics <span class="tl-sub-date" style="display: inline;">(Course & Lab)</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ===================== WORLD MAP ===================== -->
+    <section class="section">
+      <div class="wrap reveal">
+        <div class="map-head">
+          <h2>Footprint</h2>
+        </div>
+
+        <div class="map-frame" id="map-frame">
+          <div class="map-tooltip" id="map-tooltip" role="status" aria-live="polite"></div>
+          <svg id="world-map" viewBox="0 0 960 470" aria-label="World map highlighting countries lived in and visited"></svg>
+        </div>
+
+        <div class="map-legend">
+	 <span class="legend-item"><i class="legend-dot legend-dot--lived"></i><span>Lived, studied or worked <span class="legend-count">(<span id="count-lived">3</span>)</span></span></span>
+          <span class="legend-item"><i class="legend-dot legend-dot--visited"></i><span>Visited (conferences, research trips, and tourism) <span class="legend-count">(<span id="count-visited">13</span>)</span></span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer class="home-footer">
+  <div class="wrap">
+    <span class="copy">© <span id="year"></span> Ahmad Jamil</span>
+  </div>
+</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+  (function () {
+    const LABEL_LIVED = 'Lived, studied or worked';
+    const LABEL_VISITED = 'Visited (conferences, research trips, and tourism)';
+
+    // Easy-to-edit lists (ISO numeric country codes)
+    const LIVED = {
+      '578': 'Norway',
+      '586': 'Pakistan',
+      '682': 'Saudi Arabia'
+    };
+
+    const VISITED = {
+      '826': 'United Kingdom',
+      '048': 'Bahrain',
+      '784': 'United Arab Emirates (Abu Dhabi)',
+      '208': 'Denmark',
+      '528': 'Netherlands',
+      '276': 'Germany',
+      '724': 'Spain',
+      '620': 'Portugal',
+      '348': 'Hungary',
+      '056': 'Belgium',
+      '703': 'Slovakia',
+      '442': 'Luxembourg',
+      '040': 'Austria'
+    };
+
+    // Automatically update legend counts from the two lists above
+    document.getElementById('count-lived').textContent = Object.keys(LIVED).length;
+    document.getElementById('count-visited').textContent = Object.keys(VISITED).length;
+
+    const svg = d3.select('#world-map');
+    const frame = document.getElementById('map-frame');
+    const tooltip = document.getElementById('map-tooltip');
+
+    const projection = d3.geoNaturalEarth1()
+      .scale(178)
+      .translate([465, 255]);
+
+    const path = d3.geoPath().projection(projection);
+
+    function showTip(event, countryName, categoryLabel, isVisited) {
+      const rect = frame.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      tooltip.innerHTML = `${countryName}<span>· ${categoryLabel}</span>`;
+      tooltip.className = 'map-tooltip visible' + (isVisited ? ' visited-tip' : '');
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+    }
+
+    function hideTip() {
+      tooltip.classList.remove('visible');
+    }
+
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then(r => r.json())
+      .then(world => {
+        const countries = topojson.feature(world, world.objects.countries).features
+          .filter(d => String(d.id) !== '010'); // exclude Antarctica for cleaner framing
+
+        svg.selectAll('path')
+          .data(countries)
+          .join('path')
+          .attr('d', path)
+          .attr('class', d => {
+            const id = String(d.id).padStart(3, '0');
+            if (LIVED[id]) return 'country is-lived';
+            if (VISITED[id]) return 'country is-visited';
+            return 'country';
+          })
+          .on('mousemove', function (event, d) {
+            const id = String(d.id).padStart(3, '0');
+            if (LIVED[id]) showTip(event, LIVED[id], LABEL_LIVED, false);
+            else if (VISITED[id]) showTip(event, VISITED[id], LABEL_VISITED, true);
+          })
+          .on('mouseleave', hideTip);
+
+        // Add subtle pin circles for micro-states (Bahrain, Luxembourg)
+        svg.selectAll('circle.pin-marker')
+          .data(SMALL_PINS)
+          .join('circle')
+          .attr('class', 'pin-marker is-visited')
+          .attr('cx', d => projection(d.coords)[0])
+          .attr('cy', d => projection(d.coords)[1])
+          .attr('r', 3.4)
+          .on('mousemove', function (event, d) {
+            showTip(event, VISITED[d.id], LABEL_VISITED, true);
+          })
+          .on('mouseleave', hideTip);
+      });
+  })();
+  </script>
+
+</body>
+</html>

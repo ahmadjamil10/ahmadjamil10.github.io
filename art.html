@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art &amp; Photography — Ahmad Jamil</title>
+  <meta name="description" content="Art and photography by Ahmad Jamil.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ahmadjamil10.github.io/art.html">
+  <meta property="og:title" content="Art &amp; Photography — Ahmad Jamil">
+  <meta property="og:description" content="Art and photography by Ahmad Jamil.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="sub-page">
+
+  <div id="site-nav"></div>
+  <script src="nav.js"></script>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="sub-main">
+    <div class="wrap">
+      <!-- Art & Photography content goes here -->
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="home-footer">
+    <div class="wrap">
+      <span class="copy">© <span id="year"></span> Ahmad Jamil</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
