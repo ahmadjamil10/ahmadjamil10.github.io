@@ -12,7 +12,8 @@
   const currentFile = rawSegment.endsWith('.html') ? rawSegment : `${rawSegment}.html`;
 
   // Strip .html in the address bar on live HTTP/HTTPS without altering navigation links
-  if (window.location.protocol.startsWith('http') && window.location.pathname.endsWith('.html')) {
+  const isLocalHost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+  if (!isLocalHost && window.location.protocol.startsWith('http') && window.location.pathname.endsWith('.html')) {
     const cleanPath = window.location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
     window.history.replaceState(null, '', cleanPath || '/');
   }
@@ -72,3 +73,14 @@
     });
   }
 })();
+
+
+/* shared page boot: year stamp + scroll-reveal (moved out of each page) */
+document.addEventListener('DOMContentLoaded', function () {
+  const y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+});

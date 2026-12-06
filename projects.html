@@ -47,198 +47,22 @@
     </div>
   </footer>
 
+
+
+  <script src="attractors.js"></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  </script>
-
-  <script>
-  (function () {
-    const canvas = document.getElementById('thomas-attractor');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-
-    const hex2rgb = h => {
-      h = h.replace('#', '');
-      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-    };
-
-    // Cool Nordic-cobalt, emerald-jade, and slate-violet scheme
-    // Distinct from index (petrol/amber) and publications (terracotta/plum)
-    const palette = [
-      '#1E56A0', // Nordic cobalt blue
-      '#157F68', // deep emerald-jade
-      '#3D4E81', // slate indigo
-      '#2E86AB', // fjord cerulean
-      '#5B4B8A', // muted amethyst
-      '#1B6B5A'  // pine-jade
-    ].map(hex2rgb);
-
-    const dotColor = (offset) => {
-      const span = 14000;
-      const t = (((performance.now() / span + offset) % 1) + 1) % 1 * palette.length;
-      const i = Math.floor(t);
-      const f = t - i;
-      const c0 = palette[i % palette.length];
-      const c1 = palette[(i + 1) % palette.length];
-      const mix = n => Math.round(c0[n] + (c1[n] - c0[n]) * f);
-      return `rgb(${mix(0)}, ${mix(1)}, ${mix(2)})`;
-    };
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Thomas' cyclically symmetric strange attractor (coupled-loop feedback dynamics):
-    // dx/dt = sin(y) - b*x
-    // dy/dt = sin(z) - b*y
-    // dz/dt = sin(x) - b*z
-    const b = 0.19;
-    const pts3d = [];
-    let x = 0.1, y = 0.0, z = 0.0;
-    const dt = 0.08, N = 10000;
-
-    // Angled 3D projection to show the interlocking cubic-symmetric lattice loops
-    const cosY = Math.cos(0.62), sinY = Math.sin(0.62);
-    const cosX = Math.cos(0.48), sinX = Math.sin(0.48);
-    const project3D = (px, py, pz) => {
-      const x1 = px * cosY + pz * sinY;
-      const z1 = -px * sinY + pz * cosY;
-      const u = x1;
-      const v = py * cosX - z1 * sinX;
-      return [u, v];
-    };
-
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (let i = 0; i < N; i++) {
-      const dx = Math.sin(y) - b * x;
-      const dy = Math.sin(z) - b * y;
-      const dz = Math.sin(x) - b * z;
-      x += dx * dt;
-      y += dy * dt;
-      z += dz * dt;
-      pts3d.push([x, y, z]);
-      if (i > 400) {
-        const [u, v] = project3D(x, y, z);
-        if (u < minX) minX = u;
-        if (u > maxX) maxX = u;
-        if (v < minY) minY = v;
-        if (v > maxY) maxY = v;
-      }
-    }
-
-    const NUM_DOTS = 640;
-    const TRAIL_LEN = 26;
-    const dots = Array.from({ length: NUM_DOTS }, (_, idx) => {
-      const seedIdx = Math.floor((idx / NUM_DOTS) * (N - 450)) + 450;
-      const [sx, sy, sz] = pts3d[seedIdx];
-      return {
-        x: sx + ((idx % 7) - 3) * 0.05,
-        y: sy + ((idx % 9) - 4) * 0.05,
-        z: sz + ((idx % 5) - 2) * 0.05,
-        trail: [],
-        colorOffset: (idx / NUM_DOTS) * 0.8,
-        r: 0.95 + (idx % 3) * 0.28,
-        alpha: 0.58 + (idx % 5) * 0.08
-      };
+    createAttractor('thomas-attractor', {
+      deriv: (x, y, z) => [Math.sin(y) - 0.19*x, Math.sin(z) - 0.19*y, Math.sin(x) - 0.19*z],
+      project: (function () {
+        const cosY = Math.cos(0.62), sinY = Math.sin(0.62);
+        const cosX = Math.cos(0.48), sinX = Math.sin(0.48);
+        return (x, y, z) => { const x1 = x*cosY + z*sinY, z1 = -x*sinY + z*cosY; return [x1, y*cosX - z1*sinX]; };
+      })(),
+      palette: ['#1E56A0', '#157F68', '#3D4E81', '#2E86AB', '#5B4B8A', '#1B6B5A'],
+      params: { dt: 0.08, N: 10000, warmup: 400, seedStart: 450, dots: 640, trail: 26,
+                spread: 0.05, stepH: 0.032, pad: 0.06, rStep: 0.28, colorScale: 0.8,
+                x0: 0.1, y0: 0, z0: 0 }
     });
-
-    let dpr, W, H, tx, ty, scale, raf, frameCount = 0;
-    const toScreen = (px, py, pz) => {
-      const [u, v] = project3D(px, py, pz);
-      return [(u - minX) * scale + tx, H - ((v - minY) * scale + ty)];
-    };
-
-    function build() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.clientWidth;
-      H = canvas.clientHeight;
-      if (!W || !H) return;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const pad = Math.min(W, H) * 0.06;
-      scale = Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY));
-      tx = pad + ((W - pad * 2) - (maxX - minX) * scale) / 2;
-      ty = pad + ((H - pad * 2) - (maxY - minY) * scale) / 2;
-    }
-
-    function stepDot(d, recordTrail) {
-      if (recordTrail) {
-        d.trail.push([d.x, d.y, d.z]);
-        if (d.trail.length > TRAIL_LEN) d.trail.shift();
-      }
-      const h = 0.032;
-      const dx = Math.sin(d.y) - b * d.x;
-      const dy = Math.sin(d.z) - b * d.y;
-      const dz = Math.sin(d.x) - b * d.z;
-      d.x += dx * h;
-      d.y += dy * h;
-      d.z += dz * h;
-    }
-
-    function drawDots(advance) {
-      const recordTrail = advance && (frameCount % 3 === 0);
-      for (const d of dots) {
-        if (advance) stepDot(d, recordTrail);
-        const col = dotColor(d.colorOffset);
-
-        if (d.trail.length > 1) {
-          ctx.strokeStyle = col;
-          ctx.lineWidth = Math.max(0.7, d.r * 0.75);
-          for (let i = 0; i < d.trail.length - 1; i++) {
-            const p0 = toScreen(d.trail[i][0], d.trail[i][1], d.trail[i][2]);
-            const p1 = toScreen(d.trail[i + 1][0], d.trail[i + 1][1], d.trail[i + 1][2]);
-            ctx.globalAlpha = ((i + 1) / d.trail.length) * 0.18;
-            ctx.beginPath();
-            ctx.moveTo(p0[0], p0[1]);
-            ctx.lineTo(p1[0], p1[1]);
-            ctx.stroke();
-          }
-          const lastPt = d.trail[d.trail.length - 1];
-          const last = toScreen(lastPt[0], lastPt[1], lastPt[2]);
-          const curr = toScreen(d.x, d.y, d.z);
-          ctx.globalAlpha = 0.16;
-          ctx.beginPath();
-          ctx.moveTo(last[0], last[1]);
-          ctx.lineTo(curr[0], curr[1]);
-          ctx.stroke();
-        }
-
-        const [px, py] = toScreen(d.x, d.y, d.z);
-        ctx.fillStyle = col;
-        ctx.globalAlpha = d.alpha;
-        ctx.beginPath();
-        ctx.arc(px, py, d.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      frameCount++;
-    }
-
-    function frame() {
-      ctx.clearRect(0, 0, W, H);
-      drawDots(true);
-      raf = requestAnimationFrame(frame);
-    }
-
-    function start() {
-      cancelAnimationFrame(raf);
-      build();
-      if (!W || !H) return;
-      if (reduce) {
-        ctx.clearRect(0, 0, W, H);
-        drawDots(false);
-        return;
-      }
-      raf = requestAnimationFrame(frame);
-    }
-
-    let rt;
-    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(start, 150); });
-    start();
-  })();
   </script>
 
 </body>

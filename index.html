@@ -93,169 +93,18 @@
     </div>
   </footer>
 
+
+
+  <script src="attractors.js"></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  </script>
-
-  <script>
-  (function () {
-    const canvas = document.getElementById('attractor');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const css = getComputedStyle(document.documentElement);
-    const hex2rgb = h => {
-      h = h.replace('#', '');
-      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-    };
-    const palette = [
-      '#12756A', // teal
-      '#102A3E', // petrol navy
-      '#D6971E', // warm amber
-      '#E2A93B', // soft gold
-      '#102A3E', // petrol navy
-      '#2B5B78'  // steel blue
-    ].map(hex2rgb);
-    const dotColor = (offset) => {
-      const span = 14000;
-      const t = (((performance.now() / span + offset) % 1) + 1) % 1 * palette.length;
-      const i = Math.floor(t);
-      const f = t - i;
-      const c0 = palette[i % palette.length];
-      const c1 = palette[(i + 1) % palette.length];
-      const mix = n => Math.round(c0[n] + (c1[n] - c0[n]) * f);
-      return `rgb(${mix(0)}, ${mix(1)}, ${mix(2)})`;
-    };
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const sigma = 10, rho = 28, beta = 8 / 3;
-    const pts3d = [];
-    let x = 0.1, y = 0, z = 0;
-    const dt = 0.005, N = 9000;
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (let i = 0; i < N; i++) {
-      const dx = sigma * (y - x);
-      const dy = x * (rho - z) - y;
-      const dz = x * y - beta * z;
-      x += dx * dt; y += dy * dt; z += dz * dt;
-      pts3d.push([x, y, z]);
-      if (i > 250) {
-        if (x < minX) minX = x; if (x > maxX) maxX = x;
-        if (z < minY) minY = z; if (z > maxY) maxY = z;
-      }
-    }
-
-    const NUM_DOTS = 680;
-    const TRAIL_LEN = 26;
-    const dots = Array.from({ length: NUM_DOTS }, (_, idx) => {
-      const seedIdx = Math.floor((idx / NUM_DOTS) * (N - 300)) + 300;
-      const [sx, sy, sz] = pts3d[seedIdx];
-      return {
-        x: sx + ((idx % 7) - 3) * 0.16,
-        y: sy + ((idx % 9) - 4) * 0.16,
-        z: sz + ((idx % 5) - 2) * 0.16,
-        trail: [],
-        colorOffset: (idx / NUM_DOTS) * 0.65,
-        r: 0.95 + (idx % 3) * 0.3,
-        alpha: 0.58 + (idx % 5) * 0.08
-      };
+    createAttractor('attractor', {
+      deriv: (x, y, z) => [10*(y - x), x*(28 - z) - y, x*y - (8/3)*z],
+      project: (x, y, z) => [x, z],
+      palette: ['#12756A', '#102A3E', '#D6971E', '#E2A93B', '#102A3E', '#2B5B78'],
+      params: { dt: 0.005, N: 9000, warmup: 250, seedStart: 300, dots: 680, trail: 26,
+                spread: 0.16, stepH: 0.00065, pad: 0.04, rStep: 0.3, colorScale: 0.65,
+                x0: 0.1, y0: 0, z0: 0 }
     });
-
-    let dpr, W, H, tx, ty, scale, raf, frameCount = 0;
-    const project = (px, pz) => [(px - minX) * scale + tx, H - ((pz - minY) * scale + ty)];
-
-    function build() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      if (!W || !H) return;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const pad = Math.min(W, H) * 0.04;
-      scale = Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY));
-      tx = pad + ((W - pad * 2) - (maxX - minX) * scale) / 2;
-      ty = pad + ((H - pad * 2) - (maxY - minY) * scale) / 2;
-    }
-
-    function stepDot(d, recordTrail) {
-      if (recordTrail) {
-        d.trail.push([d.x, d.z]);
-        if (d.trail.length > TRAIL_LEN) d.trail.shift();
-      }
-      const h = 0.00065;
-      const dx = sigma * (d.y - d.x);
-      const dy = d.x * (rho - d.z) - d.y;
-      const dz = d.x * d.y - beta * d.z;
-      d.x += dx * h;
-      d.y += dy * h;
-      d.z += dz * h;
-    }
-
-    function drawDots(advance) {
-      const recordTrail = advance && (frameCount % 3 === 0);
-      for (const d of dots) {
-        if (advance) stepDot(d, recordTrail);
-        const col = dotColor(d.colorOffset);
-
-        if (d.trail.length > 1) {
-          ctx.strokeStyle = col;
-          ctx.lineWidth = Math.max(0.7, d.r * 0.75);
-          for (let i = 0; i < d.trail.length - 1; i++) {
-            const p0 = project(d.trail[i][0], d.trail[i][1]);
-            const p1 = project(d.trail[i + 1][0], d.trail[i + 1][1]);
-            ctx.globalAlpha = ((i + 1) / d.trail.length) * 0.18;
-            ctx.beginPath();
-            ctx.moveTo(p0[0], p0[1]);
-            ctx.lineTo(p1[0], p1[1]);
-            ctx.stroke();
-          }
-          const last = project(d.trail[d.trail.length - 1][0], d.trail[d.trail.length - 1][1]);
-          const curr = project(d.x, d.z);
-          ctx.globalAlpha = 0.16;
-          ctx.beginPath();
-          ctx.moveTo(last[0], last[1]);
-          ctx.lineTo(curr[0], curr[1]);
-          ctx.stroke();
-        }
-
-        const [px, py] = project(d.x, d.z);
-        ctx.fillStyle = col;
-        ctx.globalAlpha = d.alpha;
-        ctx.beginPath();
-        ctx.arc(px, py, d.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      frameCount++;
-    }
-
-    function frame() {
-      ctx.clearRect(0, 0, W, H);
-      drawDots(true);
-      raf = requestAnimationFrame(frame);
-    }
-
-    function start() {
-      cancelAnimationFrame(raf); build();
-      if (!W || !H) return;
-      if (reduce) {
-        ctx.clearRect(0, 0, W, H);
-        drawDots(false);
-        return;
-      }
-      raf = requestAnimationFrame(frame);
-    }
-
-    let rt;
-    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(start, 150); });
-
-if (window.ResizeObserver) {
-      new ResizeObserver(() => start()).observe(canvas);
-    }
-    start();
-  })();
   </script>
  
 </body>
