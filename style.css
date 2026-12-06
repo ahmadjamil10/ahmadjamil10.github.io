@@ -354,8 +354,8 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
 
 /* ---------- stats ---------- */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.stat { background: var(--card); padding: 1.4rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: none; border: none; border-radius: 14px; overflow: hidden; }
+.stat { background: none; padding: 1.4rem; display: flex; flex-direction: column; justify-content: top; align-items: center; text-align: center; }
 .stat .num { font-family: var(--mono); font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1; color: var(--ink); }
 .stat .num .unit { color: var(--amber); }
 .stat .label { margin-top: 0.55rem; font-size: 1rem; color: var(--slate); font-family: var(--mono); letter-spacing: 0.02em; }
