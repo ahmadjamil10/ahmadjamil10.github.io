@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayleigh–Bénard Thermal Convection</title>
+<style>
+  :root{
+    --ink:#102A3E; --ink-soft:#24435C; --paper:#EEF2F5;
+    --amber:#D6971E; --teal:#12756A; --slate:#5A6B78; --steel:#2B5B78;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--paper);overflow:hidden}
+  #flow{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .knobs{position:fixed;top:10px;left:12px;z-index:2;font-family:ui-monospace,monospace;
+         font-size:.72rem;color:var(--slate);background:rgba(238,242,245,.75);
+         padding:6px 10px;border-radius:8px;line-height:1.6;white-space:pre}
+</style>
+</head>
+<body>
+  <canvas id="flow"></canvas>
+  <div class="knobs" id="knobs"></div>
+
+<script>
+// ================== KNOBS ==================
+const PARTICLES    = 680;       // thermal tracer dots
+const CELL_ASPECT  = 1.15;      // aspect ratio of each convection roll
+const FLOW_SPEED   = 0.34;      // calm, viscous fluid circulation speed
+const DRIFT_SPEED  = 0.00018;   // slow horizontal phase wander of the rolls
+const NOISE_WOBBLE = 0.0022;    // subtle boundary-layer turbulence
+const FADE         = 0.14;      // silky motion trail on #EEF2F5 paper
+const MAX_ALPHA    = 0.50;      // peak opacity in open margins
+const CENTER_DIM   = 0.14;      // dims dots behind central text column
+// ==========================================
+
+document.getElementById('knobs').textContent =
+  'tracers ' + PARTICLES + '  speed ' + FLOW_SPEED + '  center-dim ' + CENTER_DIM;
+
+const canvas = document.getElementById('flow');
+const ctx = canvas.getContext('2d');
+const PAPER = '238,242,245'; // --paper: #EEF2F5
+
+function hex2rgb(h){
+  h = h.replace('#','');
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+
+// Temperature gradient: Cold Top (#102A3E) -> Mid-Layer Slate -> Warm Bottom (#E59A24)
+const TEMP_PALETTE = [
+  '#102A3E', // Cold upper boundary (Deep Ink Navy)
+  '#2B5B78', // Cooling plume (Editorial Steel Blue)
+  '#64748B', // Isothermal mid-plane (Mist Slate)
+  '#D6971E', // Rising warm plume (Marigold)
+  '#E59A24'  // Heated lower boundary (Luminous Amber)
+].map(hex2rgb);
+
+function colorByTemp(temp){
+  const t = Math.max(0, Math.min(0.9999, temp)) * (TEMP_PALETTE.length - 1);
+  const i = Math.floor(t), f = t - i;
+  const c0 = TEMP_PALETTE[i], c1 = TEMP_PALETTE[i + 1];
+  return [
+    Math.round(c0[0] + (c1[0] - c0[0]) * f),
+    Math.round(c0[1] + (c1[1] - c0[1]) * f),
+    Math.round(c0[2] + (c1[2] - c0[2]) * f)
+  ];
+}
+
+// ---- Lightweight 3D Perlin Noise for natural thermal plume wavering ----
+const perm = (function(){
+  const p = []; for (let i=0;i<256;i++) p[i]=i;
+  for (let i=255;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=p[i]; p[i]=p[j]; p[j]=t; }
+  const q = new Uint8Array(512); for (let i=0;i<512;i++) q[i]=p[i&255]; return q;
+})();
+const fade = t => t*t*t*(t*(t*6-15)+10);
+const lerp = (a,b,t) => a+t*(b-a);
+function grad(h,x,y,z){ const u=h<8?x:y; const v=h<4?y:(h===12||h===14?x:z); return ((h&1)?-u:u)+((h&2)?-v:v); }
+function perlin(x,y,z){
+  const X=Math.floor(x)&255, Y=Math.floor(y)&255, Z=Math.floor(z)&255;
+  x-=Math.floor(x); y-=Math.floor(y); z-=Math.floor(z);
+  const u=fade(x), v=fade(y), w=fade(z);
+  const A=perm[X]+Y, AA=perm[A]+Z, AB=perm[A+1]+Z, B=perm[X+1]+Y, BA=perm[B]+Z, BB=perm[B+1]+Z;
+  return lerp(
+    lerp(lerp(grad(perm[AA],x,y,z),   grad(perm[BA],x-1,y,z),   u),
+         lerp(grad(perm[AB],x,y-1,z), grad(perm[BB],x-1,y-1,z), u), v),
+    lerp(lerp(grad(perm[AA+1],x,y,z-1),   grad(perm[BA+1],x-1,y,z-1),   u),
+         lerp(grad(perm[AB+1],x,y-1,z-1), grad(perm[BB+1],x-1,y-1,z-1), u), v),
+    w);
+}
+
+// Analytical Rayleigh-Bénard Stream Function:
+// psi(x, y) = sin(kx * x) * sin(pi * y / H)
+// Velocity is incompressible: vx = d(psi)/dy, vy = -d(psi)/dx
+function convectionVelocity(x, y, phase, z){
+  const cellWidth = H * CELL_ASPECT;
+  const kx = Math.PI / cellWidth;
+  const ky = Math.PI / H;
+
+  // Gently warp coordinates with Perlin noise so rolls sway organically
+  const warp = perlin(x * NOISE_WOBBLE, y * NOISE_WOBBLE, z) * 45;
+  const xEff = x + warp + phase;
+  const yClamped = Math.max(4, Math.min(H - 4, y));
+
+  let vx =  Math.sin(kx * xEff) * Math.cos(ky * yClamped);
+  let vy = -Math.cos(kx * xEff) * Math.sin(ky * yClamped);
+
+  // Normalize slightly while preserving slow stagnation at cell centers
+  const mag = Math.hypot(vx, vy);
+  if (mag > 0.001) {
+    const scale = Math.pow(mag, 0.45) / mag;
+    vx *= scale;
+    vy *= scale;
+  }
+
+  return { vx, vy };
+}
+
+// Softly attenuates dots over the central reading column
+function readabilityMask(x, y){
+  const dx = (x - W * 0.5) / Math.max(220, W * 0.24);
+  const dy = (y - H * 0.48) / Math.max(260, H * 0.36);
+  const d2 = dx * dx + dy * dy;
+  const t = Math.max(0, Math.min(1, (d2 - 0.25) / 1.15));
+  const smooth = t * t * (3 - 2 * t);
+  return CENTER_DIM + (1 - CENTER_DIM) * smooth;
+}
+
+let W, H, dpr, parts = [], zoff = Math.random() * 50;
+
+function resize(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = canvas.clientWidth;
+  H = canvas.clientHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = 'rgb(' + PAPER + ')';
+  ctx.fillRect(0, 0, W, H);
+}
+
+function spawnTracer(initial = false){
+  const y = Math.random() * H;
+  return {
+    x: Math.random() * W,
+    y: y,
+    // Temperature (0 = cold top, 1 = warm bottom)
+    temp: y / H,
+    size: 0.55 + Math.pow(Math.random(), 2.8) * 1.15,
+    speedMult: 0.7 + Math.random() * 0.6,
+    age: initial ? Math.random() * 500 : 0,
+    maxAge: 420 + Math.random() * 520
+  };
+}
+
+function seed(){
+  parts = [];
+  for (let i = 0; i < PARTICLES; i++) parts.push(spawnTracer(true));
+}
+
+function frame(){
+  ctx.fillStyle = 'rgba(' + PAPER + ',' + FADE + ')';
+  ctx.fillRect(0, 0, W, H);
+
+  const now = performance.now();
+  const cellPhase = now * DRIFT_SPEED * W * 0.1;
+
+  for (let i = 0; i < parts.length; i++){
+    const p = parts[i];
+    const vel = convectionVelocity(p.x, p.y, cellPhase, zoff);
+
+    p.x += vel.vx * FLOW_SPEED * p.speedMult;
+    p.y += vel.vy * FLOW_SPEED * p.speedMult;
+    p.age++;
+
+    // Thermal conduction at top/bottom plates + vertical advection
+    const heightRatio = Math.max(0, Math.min(1, p.y / H));
+    // Smooth thermal lag: rising fluid stays warm higher up; sinking fluid stays cool lower down
+    const targetTemp = heightRatio;
+    const transferRate = (p.y > H * 0.85 || p.y < H * 0.15) ? 0.025 : 0.0045;
+    p.temp += (targetTemp - p.temp) * transferRate;
+
+    // Wrap horizontally so convection rolls feel continuous
+    if (p.x < -10) p.x += W + 20;
+    if (p.x > W + 10) p.x -= W + 20;
+
+    const lifeRatio = p.age / p.maxAge;
+    const lifeFade = Math.sin(Math.min(1, lifeRatio) * Math.PI);
+
+    if (p.age >= p.maxAge || p.y < -15 || p.y > H + 15){
+      parts[i] = spawnTracer(false);
+      continue;
+    }
+
+    const c = colorByTemp(p.temp);
+    const mask = readabilityMask(p.x, p.y);
+    const alpha = MAX_ALPHA * lifeFade * mask;
+
+    if (alpha < 0.01) continue;
+
+    ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${alpha.toFixed(3)})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  zoff += 0.00018;
+  requestAnimationFrame(frame);
+}
+
+window.addEventListener('resize', resize);
+resize();
+seed();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -19,14 +19,96 @@
       padding: clamp(1rem, 2.5vh, 1.75rem) 0 0.5rem;
     }
     .pub-attractor-canvas {
-      width: min(460px, 88vw);
+      width: min(460px, 88vw, 44vh);
       aspect-ratio: 4 / 3;
       display: block;
       pointer-events: none;
     }
+    .publications-page .pub-list-section {
+      position: relative;
+      isolation: isolate;
+      background: transparent;
+      border-top: 0;
+      margin-top: 2rem;
+    }
+    .publications-page .pub-list-section > .wrap {
+      padding-left: clamp(1rem, 2vw, 2rem);
+      padding-right: clamp(1rem, 2vw, 2rem);
+    }
+    .publications-page .pub-list-section:not(.is-open) { padding: 1rem 0; }
+    .publications-page .pub-list-section.is-open { padding: clamp(1.75rem, 4vw, 2.5rem) 0; }
+    .publications-page .pub-list-section .section-head { margin-bottom: 0; }
+    .publications-page .pub-list-section .section-head h2 {
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .publications-page .pub-list-section .acc-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .publications-page .pub-list-section .acc-toggle:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 4px;
+    }
+    .publications-page .pub-list-section .acc-chevron {
+      display: inline-block;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1;
+      padding-left: 1rem;
+      flex-shrink: 0;
+    }
+    .publications-page .pub-list-section .acc-body { display: none; margin-top: 1.25rem; }
+    .publications-page .pub-list-section.is-open .acc-body { display: block; }
+    .publications-page .pub-list-section:not(.is-open)::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: max(4vw, calc((100vw - var(--wrap)) / 2));
+      bottom: 0;
+      left: max(4vw, calc((100vw - var(--wrap)) / 2));
+      border-radius: 8px;
+      background: rgba(11, 30, 44, 0.75);
+      pointer-events: none;
+    }
+    .publications-page .pub-list-section:not(.is-open) .section-head h2,
+    .publications-page .pub-list-section:not(.is-open) .acc-chevron { color: #fff; }
+    .publications-page .pub-list-section .acc-toggle:hover h2,
+    .publications-page .pub-list-section .acc-toggle:hover .acc-chevron { color: var(--amber); }
+    .publications-page .pub-list-section.is-open .section-head h2,
+    .publications-page .pub-list-section.is-open .acc-chevron { color: var(--ink); }
+    .publications-page .pub-list-section.is-open .acc-toggle:hover h2 { color: var(--amber-deep); }
+    .publications-page .pub-list-section.is-open .acc-toggle:hover .acc-chevron { color: var(--amber); }
+    @media (min-width: 761px) {
+      .publications-page .pub-list-section .acc-toggle {
+        justify-content: flex-start;
+        gap: 1.15rem;
+        width: fit-content;
+      }
+    }
+    @media (max-width: 820px) {
+      .publications-page .pub-list-section > .wrap {
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .publications-page .pub-list-section:not(.is-open)::before {
+        left: 0;
+        right: 0;
+        border-radius: 0;
+      }
+    }
   </style>
 </head>
-<body class="sub-page">
+<body class="sub-page publications-page">
 
   <div id="site-nav"></div>
   <script src="nav.js"></script>
@@ -41,7 +123,7 @@
 
 <section class="section">
       <div class="wrap reveal">
-        <div class="stats">
+        <div class="stats stats--overview">
           <div class="stat">
             <div class="num"><span class="unit">14</span></div>
             <div class="label">Total Publications</div>
@@ -49,17 +131,17 @@
           <div class="stat">
             <div class="num">3<span class="unit"> + 1</span></div>
             <div class="label">Journal Articles</div>
-	    <span style="font-family: var(--mono); font-size: 0.7rem; color: var(--amber-deep);">Under Review</span>
+	    <span class="stat-note stat-note--pending">Under Review</span>
           </div>
           <div class="stat">
             <div class="num">5<span class="unit"> + 1</span></div>
             <div class="label">Conference Papers</div>
-	    <span style="font-family: var(--mono); font-size: 0.7rem; color: var(--amber-deep);">Under Review</span>
+	    <span class="stat-note stat-note--pending">Under Review</span>
           </div>
           <div class="stat">
             <div class="num">3<span class="unit"> + 1</span></div>
             <div class="label">Others</div>
-	    <span style="font-family: var(--mono); font-size: 0.7rem; color: var(--amber-deep);">Under Review</span>
+	    <span class="stat-note stat-note--pending">Under Review</span>
           </div>
         </div>
 
@@ -68,7 +150,7 @@
     <div class="stat">
     <div class="num" id="gs-citations">—</div>
     <div class="label">Total Citations</div>
-    <span style="font-family: var(--mono); font-size: 0.6rem; color: var(--amber-deep);">Google Scholar</span>
+    <span class="stat-note stat-note--source">Google Scholar</span>
     </div>
     <div class="stat">
     <div class="num" id="gs-hindex">—</div>
@@ -80,6 +162,16 @@
     </div>
     </div>
 
+      </div>
+    </section>
+
+    <section class="section acc-section pub-list-section reveal">
+      <div class="wrap">
+        <div class="section-head acc-toggle" role="button" tabindex="0" aria-expanded="false">
+          <h2>List of Publications</h2>
+          <span class="acc-chevron" aria-hidden="true">+</span>
+        </div>
+        <div class="acc-body"></div>
       </div>
     </section>
 
@@ -120,6 +212,24 @@
     })
     .catch(() => {});
 })();
+</script>
+
+<script>
+  const pubListSection = document.querySelector('.pub-list-section');
+  const pubListToggle = pubListSection.querySelector('.acc-toggle');
+  const pubListChevron = pubListToggle.querySelector('.acc-chevron');
+  const togglePubList = () => {
+    const isOpen = pubListSection.classList.toggle('is-open');
+    pubListToggle.setAttribute('aria-expanded', String(isOpen));
+    pubListChevron.textContent = isOpen ? '−' : '+';
+  };
+  pubListToggle.addEventListener('click', togglePubList);
+  pubListToggle.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      togglePubList();
+    }
+  });
 </script>
 
 </body>

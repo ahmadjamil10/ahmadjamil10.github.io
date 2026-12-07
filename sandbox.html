@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandbox — Ahmad Jamil</title>
+  <meta name="description" content="Sandbox — fun projects and side experiments by Ahmad Jamil.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ahmadjamil10.github.io/sandbox.html">
+  <meta property="og:title" content="Sandbox — Ahmad Jamil">
+  <meta property="og:description" content="Fun projects and side experiments by Ahmad Jamil.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-header h1 .accent { color: var(--amber); }
+    .sandbox-attractor {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: -1;
+    }
+    @media (max-width: 768px) {
+      .sandbox-attractor { display: none; }
+    }
+  </style>
+</head>
+<body class="sub-page sandbox-page">
+
+  <div id="site-nav"></div>
+  <script src="nav.js"></script>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="sub-main">
+    <canvas class="sandbox-attractor" id="dadras-attractor" aria-hidden="true"></canvas>
+    <header class="page-header">
+      <div class="wrap">
+        <br>
+        <h1 class="reveal">Sand<span class="accent">box</span></h1>
+        <br>
+        <p><small>A corner for fun projects, half-built ideas and the small things I tinker with outside the research</small></p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap reveal">
+        <p><small>More landing here soon</small></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="home-footer">
+    <div class="wrap">
+      <span class="copy">&copy; <span id="year"></span> Ahmad Jamil</span>
+    </div>
+  </footer>
+
+  <script src="attractors.js"></script>
+  <script>
+    createAttractor('dadras-attractor', {
+      deriv: (x, y, z) => [
+        y - 3 * x + 2.7 * y * z,
+        1.7 * y - x * z + z,
+        2 * x * y - 9 * z
+      ],
+      project: (function () {
+        const yaw = 0.58, pitch = 0.38;
+        const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw);
+        const cosPitch = Math.cos(pitch), sinPitch = Math.sin(pitch);
+        return (x, y, z) => {
+          const rotatedX = x * cosYaw + z * sinYaw;
+          const rotatedZ = -x * sinYaw + z * cosYaw;
+          return [rotatedX, y * cosPitch - rotatedZ * sinPitch];
+        };
+      })(),
+      palette: ['#9AADB9', '#C2CDD3', '#C28F45'],
+      params: {
+        dt: 0.005, N: 16000, warmup: 500, seedStart: 650, dots: 1100, trail: 32,
+        spread: 0.04, stepH: 0.003, pad: 0.025, rStep: 0.3, colorScale: 0.85, span: 19000,
+        x0: -1, y0: -2, z0: 0.2
+      }
+    });
+  </script>
+</body>
+</html>

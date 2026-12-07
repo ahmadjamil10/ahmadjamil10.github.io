@@ -72,7 +72,10 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const pad = Math.min(W, H) * padFrac;
       scale = Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY));
-      tx = pad + ((W - pad * 2) - (maxX - minX) * scale) / 2;
+      const contentWidth = (maxX - minX) * scale;
+      tx = p.alignX === 'right'
+        ? W - pad - contentWidth
+        : pad + ((W - pad * 2) - contentWidth) / 2;
       ty = pad + ((H - pad * 2) - (maxY - minY) * scale) / 2;
     }
 

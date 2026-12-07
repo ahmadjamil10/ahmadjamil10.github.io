@@ -13,48 +13,47 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="home-page">
+<canvas id="home-bg" aria-hidden="true"></canvas>
 
-<div id="site-nav"></div>
 <script src="nav.js"></script>
 
-  <!-- ===================== HERO (SINGLE VIEW) ===================== -->
+  <!-- ===================== HERO ===================== -->
   <main class="home-main">
     <header class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
+      <div class="wrap hero-layout">
+        <div class="hero-id">
           <div class="avatar-slot reveal">
             <img src="assets/profile.jpg" alt="Ahmad Jamil">
           </div>
 
           <h1 class="reveal">Ahmad <span class="accent">Jamil</span></h1>
-          <p class="eyebrow reveal">Energy&nbsp;Systems · Mechanical&nbsp;Engineering · Mathematical&nbsp;Modelling</p>
-          <p class="hero-sub reveal">Passionate problem solver, modelling dynamic systems and developing analytical and techno-economic tools that make a tangible difference.</p>
+          <p class="eyebrow reveal"><span class="eyebrow-first-line">Energy&nbsp;Systems · Mechanical&nbsp;Engineering ·</span><br class="eyebrow-mobile-break"> Mathematical&nbsp;Modelling</p>
+          <p class="hero-sub reveal">Modelling what's complex, building what's useful</p>
 
           <div class="compact-block reveal">
             <p class="compact-label compact-label--amber">Explore</p>
             <div class="explore-grid">
               <a href="about.html" class="explore-card">
                 <span>About</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
               <a href="projects.html" class="explore-card">
                 <span>Projects</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
               <a href="publications.html" class="explore-card">
                 <span>Publications</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
               <a href="art.html" class="explore-card">
                 <span>Art &amp; Photography</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="sandbox.html" class="explore-card">
+                <span>Sandbox</span>
               </a>
             </div>
           </div>
 
           <div class="compact-block reveal">
             <p class="compact-label compact-label--ink">Get in Touch</p>
-            <p class="compact-note">Open to collaborations and opportunities — if you're working on an interesting problem in engineering, modelling, or energy, I'd like to hear from you.</p>
+            <p class="compact-note">Open to collaborations — if you're working on something interesting, let's talk</p>
             <div class="icon-links">
               <a href="mailto:ahmadjamil472@gmail.com" class="icon-box" aria-label="Email" title="Email (ahmadjamil472@gmail.com)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -77,11 +76,6 @@
             </div>
           </div>
         </div>
-
-        <!-- signature: particle-swarm Lorenz strange attractor -->
-        <div class="hero-visual reveal">
-          <canvas class="hero-field" id="attractor" aria-hidden="true"></canvas>
-        </div>
       </div>
     </header>
   </main>
@@ -95,17 +89,7 @@
 
 
 
-  <script src="attractors.js"></script>
-  <script>
-    createAttractor('attractor', {
-      deriv: (x, y, z) => [10*(y - x), x*(28 - z) - y, x*y - (8/3)*z],
-      project: (x, y, z) => [x, z],
-      palette: ['#12756A', '#102A3E', '#D6971E', '#E2A93B', '#102A3E', '#2B5B78'],
-      params: { dt: 0.005, N: 9000, warmup: 250, seedStart: 300, dots: 680, trail: 26,
-                spread: 0.16, stepH: 0.00065, pad: 0.04, rStep: 0.3, colorScale: 0.65,
-                x0: 0.1, y0: 0, z0: 0 }
-    });
-  </script>
  
+<script src="home-bg.js"></script>
 </body>
 </html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amber Stardust — test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#0C1E2D; }           /* deep shade of ink */
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--bg);overflow:hidden;font-family:'IBM Plex Mono',ui-monospace,monospace}
+  #net{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .knobs{position:fixed;left:14px;bottom:12px;color:rgba(255,255,255,.45);
+    font-size:11px;letter-spacing:.04em;pointer-events:none;user-select:none}
+  .preview-card{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:min(760px,86vw);padding:28px 26px;border-radius:14px;background:#FFFFFF;
+    border:1px solid #D5DEE4;box-shadow:0 10px 40px rgba(16,42,62,.32);
+    font-family:'Space Grotesk',system-ui,sans-serif;text-align:center}
+  .preview-card h3{color:#B67C10;font-size:21px;margin-bottom:12px;font-weight:600}
+  .preview-card p{color:#102A3E;font-family:'Inter',system-ui,sans-serif;font-size:14.5px;line-height:1.7}
+  .preview-card small{display:block;margin-top:14px;color:#5A6B78;font-family:'IBM Plex Mono',monospace;font-size:11px}
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+<div class="preview-card">
+  <h3>Energy Systems &amp; Renewables</h3>
+  <p>A sample light card so you can judge how the research cards read over the drifting stardust.<br>
+  Distributed &amp; Multi-Energy Systems · Renewable Energy · Building Energy Management · Climate Risk</p>
+  <small>amber stardust — standalone test</small>
+</div>
+<div class="knobs" id="knobs"></div>
+
+<script>
+(function(){
+  // ---------------- KNOBS ----------------
+  const BG_HEX    = '#0C1E2D';  // background (deep ink) — also set in :root --bg
+  const COUNT     = 170;        // number of dust motes
+  const DRIFT     = 0.12;       // base drift speed (px/frame)
+  const SIZE_MIN  = 0.5;        // smallest mote radius
+  const SIZE_MAX  = 2.4;        // largest mote radius
+  const GLOW      = 2.8;        // soft halo multiplier (0 = crisp)
+  const BASE_ALPHA= 0.85;       // peak brightness
+  const TWINKLE_AMT  = 0.55;    // how much each mote fades in/out (0 = steady)
+  const TWINKLE_RATE = 0.55;    // twinkle speed
+  const FADE      = 0;          // 0 = crisp; >0 (e.g. 0.12) leaves soft drifting trails
+  const SPARKLE_MIX = 0.12;     // fraction of pale-gold bright specks
+  const AMBER    = ['#D6971E','#B67C10','#E2A93B','#CDA24A']; // amber family
+  const SPARKLE  = ['#F5E6C4','#F0DCB4'];                     // pale gold sparkle
+  // ---------------------------------------
+
+  const canvas=document.getElementById('net'), ctx=canvas.getContext('2d');
+  const knobs=document.getElementById('knobs');
+  if(knobs) knobs.textContent='motes '+COUNT+'  drift '+DRIFT+'  twinkle '+TWINKLE_RATE;
+
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BG=hexToRgb(BG_HEX);
+  let dpr=1,W=0,H=0,motes=[],raf=null;
+
+  function hexToRgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+  function pick(a){return a[(Math.random()*a.length)|0];}
+
+  function makeMotes(){
+    motes=[];
+    for(let i=0;i<COUNT;i++){
+      const r=SIZE_MIN+Math.random()*(SIZE_MAX-SIZE_MIN);
+      const depth=(r-SIZE_MIN)/(SIZE_MAX-SIZE_MIN);        // 0 far .. 1 near
+      const spd=DRIFT*(0.4+depth*1.0);
+      const ang=Math.random()*Math.PI*2;
+      const hex=Math.random()<SPARKLE_MIX?pick(SPARKLE):pick(AMBER);
+      motes.push({ x:Math.random()*W, y:Math.random()*H,
+        vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd, r:r,
+        amp:BASE_ALPHA*(0.45+depth*0.55), phase:Math.random()*Math.PI*2, rgb:hexToRgb(hex) });
+    }
+  }
+
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth; H=window.innerHeight;
+    canvas.width=W*dpr; canvas.height=H*dpr;
+    canvas.style.width=W+'px'; canvas.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(!motes.length) makeMotes();
+  }
+
+  function render(t){
+    if(FADE>0){ ctx.fillStyle='rgba('+BG[0]+','+BG[1]+','+BG[2]+','+FADE+')'; ctx.fillRect(0,0,W,H); }
+    else ctx.clearRect(0,0,W,H);
+    for(const m of motes){
+      const tw = 1 - TWINKLE_AMT + TWINKLE_AMT*(0.5+0.5*Math.sin(t*TWINKLE_RATE + m.phase));
+      const a = Math.min(1, m.amp*tw);
+      const r=m.rgb[0], g=m.rgb[1], b=m.rgb[2];
+      if(GLOW>0){
+        const gr=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.r*GLOW+1.5);
+        gr.addColorStop(0,'rgba('+r+','+g+','+b+','+(a*0.55).toFixed(3)+')');
+        gr.addColorStop(1,'rgba('+r+','+g+','+b+',0)');
+        ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(m.x,m.y,m.r*GLOW+1.5,0,Math.PI*2); ctx.fill();
+      }
+      ctx.fillStyle='rgba('+r+','+g+','+b+','+a.toFixed(3)+')';
+      ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,Math.PI*2); ctx.fill();
+    }
+  }
+
+  function step(){
+    const mg=SIZE_MAX*GLOW+2;
+    for(const m of motes){
+      m.x+=m.vx; m.y+=m.vy;
+      if(m.x<-mg) m.x=W+mg; else if(m.x>W+mg) m.x=-mg;
+      if(m.y<-mg) m.y=H+mg; else if(m.y>H+mg) m.y=-mg;
+    }
+  }
+
+  function frame(){ const t=performance.now()/1000; step(); render(t); raf=requestAnimationFrame(frame); }
+
+  window.addEventListener('resize', resize);
+  resize();
+  if(reduce) render(0); else frame();
+})();
+</script>
+</body>
+</html>

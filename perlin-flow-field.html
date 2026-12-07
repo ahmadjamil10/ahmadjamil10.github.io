@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perlin Stardust Nebula</title>
+<style>
+  :root{
+    --ink:#102A3E; --ink-soft:#24435C; --paper:#EEF2F5;
+    --amber:#D6971E; --teal:#12756A; --slate:#5A6B78; --steel:#2B5B78;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--paper);overflow:hidden}
+  #flow{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .knobs{position:fixed;top:10px;left:12px;z-index:2;font-family:ui-monospace,monospace;
+         font-size:.72rem;color:var(--slate);background:rgba(238,242,245,.75);
+         padding:6px 10px;border-radius:8px;line-height:1.6;white-space:pre}
+</style>
+</head>
+<body>
+  <canvas id="flow"></canvas>
+  <div class="knobs" id="knobs"></div>
+
+<script>
+// ================== KNOBS ==================
+const PARTICLES     = 750;       // fine stardust dots
+const NOISE_SCALE   = 0.0015;    // sweeping cosmic filaments
+const DETAIL_SCALE  = 0.0045;    // subtle secondary eddies
+const FLOW_SPEED    = 0.25;      // calm, weightless drift
+const SWIRL_PULL    = 0.28;      // gentle galactic curvature
+const BREATHE_SPEED = 0.00065;   // slow ~9.6s breathing expansion/contraction
+const FADE          = 0.14;      // clean dots with a barely-there motion tail
+const MAX_ALPHA     = 0.52;      // peak dot visibility around the edges
+const CENTER_DIM    = 0.12;      // keeps central text area ultra-clean (0.0 to 1.0)
+// ==========================================
+
+document.getElementById('knobs').textContent =
+  'dots ' + PARTICLES + '  speed ' + FLOW_SPEED + '  center-dim ' + CENTER_DIM;
+
+const canvas = document.getElementById('flow');
+const ctx = canvas.getContext('2d');
+const PAPER = '238,242,245'; // --paper: #EEF2F5
+
+function hex2rgb(h){
+  h = h.replace('#','');
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+
+// Theme-matched cosmic palette: Steel Navy, Petrol Teal, Mist Slate & Warm Marigold
+const PALETTE = [
+  '#102A3E', // Deep Ink Navy
+  '#2B5B78', // Editorial Steel Blue
+  '#12756A', // Deep Petrol Teal
+  '#64748B', // Cool Slate Dust
+  '#D6971E', // Warm Marigold ("Jamil" accent)
+  '#E59A24'  // Luminous Amber
+].map(hex2rgb);
+
+function colorAt(t){
+  const wrapped = ((t % 1) + 1) % 1 * PALETTE.length;
+  const i = Math.floor(wrapped), f = wrapped - i;
+  const c0 = PALETTE[i % PALETTE.length], c1 = PALETTE[(i + 1) % PALETTE.length];
+  return [
+    Math.round(c0[0] + (c1[0] - c0[0]) * f),
+    Math.round(c0[1] + (c1[1] - c0[1]) * f),
+    Math.round(c0[2] + (c1[2] - c0[2]) * f)
+  ];
+}
+
+// ---- 3D Perlin Noise ----
+const perm = (function(){
+  const p = []; for (let i=0;i<256;i++) p[i]=i;
+  for (let i=255;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=p[i]; p[i]=p[j]; p[j]=t; }
+  const q = new Uint8Array(512); for (let i=0;i<512;i++) q[i]=p[i&255]; return q;
+})();
+const fade = t => t*t*t*(t*(t*6-15)+10);
+const lerp = (a,b,t) => a+t*(b-a);
+function grad(h,x,y,z){ const u=h<8?x:y; const v=h<4?y:(h===12||h===14?x:z); return ((h&1)?-u:u)+((h&2)?-v:v); }
+function perlin(x,y,z){
+  const X=Math.floor(x)&255, Y=Math.floor(y)&255, Z=Math.floor(z)&255;
+  x-=Math.floor(x); y-=Math.floor(y); z-=Math.floor(z);
+  const u=fade(x), v=fade(y), w=fade(z);
+  const A=perm[X]+Y, AA=perm[A]+Z, AB=perm[A+1]+Z, B=perm[X+1]+Y, BA=perm[B]+Z, BB=perm[B+1]+Z;
+  return lerp(
+    lerp(lerp(grad(perm[AA],x,y,z),   grad(perm[BA],x-1,y,z),   u),
+         lerp(grad(perm[AB],x,y-1,z), grad(perm[BB],x-1,y-1,z), u), v),
+    lerp(lerp(grad(perm[AA+1],x,y,z-1),   grad(perm[BA+1],x-1,y,z-1),   u),
+         lerp(grad(perm[AB+1],x,y-1,z-1), grad(perm[BB+1],x-1,y-1,z-1), u), v),
+    w);
+}
+
+// Divergence-free Perlin curl flow so dots weave into organic cosmic streams
+function nebulaFlow(x, y, z){
+  const eps = 1.5;
+  const n1 = perlin(x * NOISE_SCALE, y * NOISE_SCALE, z);
+  const nx = perlin((x + eps) * NOISE_SCALE, y * NOISE_SCALE, z) - n1;
+  const ny = perlin(x * NOISE_SCALE, (y + eps) * NOISE_SCALE, z) - n1;
+
+  let vx = ny / eps;
+  let vy = -nx / eps;
+  const len = Math.hypot(vx, vy) || 1;
+  vx /= len; vy /= len;
+
+  const fine = perlin(x * DETAIL_SCALE + 19.3, y * DETAIL_SCALE + 7.1, z * 1.4) * Math.PI;
+  vx = vx * 0.82 + Math.cos(fine) * 0.18;
+  vy = vy * 0.82 + Math.sin(fine) * 0.18;
+
+  const dx = x - W * 0.5;
+  const dy = y - H * 0.46;
+  const dist = Math.hypot(dx, dy) || 1;
+  const tx = -dy / dist;
+  const ty =  dx / dist;
+
+  return {
+    vx: vx * (1 - SWIRL_PULL) + tx * SWIRL_PULL,
+    vy: vy * (1 - SWIRL_PULL) + ty * SWIRL_PULL,
+    fieldVal: n1
+  };
+}
+
+// Softly lowers dot opacity over the central reading column so non-opaque text stays crisp
+function readabilityMask(x, y){
+  const dx = (x - W * 0.5) / Math.max(220, W * 0.24);
+  const dy = (y - H * 0.48) / Math.max(260, H * 0.36);
+  const d2 = dx * dx + dy * dy;
+  const t = Math.max(0, Math.min(1, (d2 - 0.25) / 1.15));
+  const smooth = t * t * (3 - 2 * t);
+  return CENTER_DIM + (1 - CENTER_DIM) * smooth;
+}
+
+let W, H, dpr, parts = [], zoff = Math.random() * 100;
+
+function resize(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = canvas.clientWidth;
+  H = canvas.clientHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = 'rgb(' + PAPER + ')';
+  ctx.fillRect(0, 0, W, H);
+}
+
+function spawnDust(initial = false){
+  let x, y;
+  if (Math.random() < 0.72) {
+    const angle = Math.random() * Math.PI * 2;
+    const rad = 0.22 + Math.pow(Math.random(), 0.75) * 0.65;
+    x = W * 0.5 + Math.cos(angle) * W * rad;
+    y = H * 0.48 + Math.sin(angle) * H * rad;
+  } else {
+    x = Math.random() * W;
+    y = Math.random() * H;
+  }
+  return {
+    x, y,
+    size: 0.45 + Math.pow(Math.random(), 3.2) * 1.25,
+    speed: 0.55 + Math.random() * 0.85,
+    hueBias: Math.random() * 0.22,
+    phase: Math.random() * Math.PI * 2,
+    age: initial ? Math.random() * 400 : 0,
+    maxAge: 340 + Math.random() * 480
+  };
+}
+
+function seed(){
+  parts = [];
+  for (let i = 0; i < PARTICLES; i++) parts.push(spawnDust(true));
+}
+
+function frame(){
+  ctx.fillStyle = 'rgba(' + PAPER + ',' + FADE + ')';
+  ctx.fillRect(0, 0, W, H);
+
+  const now = performance.now();
+  const breath = Math.sin(now * BREATHE_SPEED);
+
+  for (let i = 0; i < parts.length; i++){
+    const p = parts[i];
+    const flow = nebulaFlow(p.x, p.y, zoff);
+
+    const dx = p.x - W * 0.5;
+    const dy = p.y - H * 0.48;
+    const breathePush = breath * 0.00035;
+
+    p.x += flow.vx * FLOW_SPEED * p.speed + dx * breathePush;
+    p.y += flow.vy * FLOW_SPEED * p.speed + dy * breathePush;
+    p.age++;
+
+    const lifeRatio = p.age / p.maxAge;
+    const lifeFade = Math.sin(Math.min(1, lifeRatio) * Math.PI);
+
+    if (p.age >= p.maxAge || p.x < -30 || p.x > W + 30 || p.y < -30 || p.y > H + 30){
+      parts[i] = spawnDust(false);
+      continue;
+    }
+
+    const colorPhase = (flow.fieldVal + 0.6) * 0.85 + p.hueBias;
+    const c = colorAt(colorPhase);
+
+    const mask = readabilityMask(p.x, p.y);
+    const twinkle = 0.72 + 0.28 * Math.sin(now * 0.0018 + p.phase);
+    const alpha = MAX_ALPHA * lifeFade * mask * twinkle * (0.9 + breath * 0.1);
+
+    if (alpha < 0.01) continue;
+
+    ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${alpha.toFixed(3)})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * (1 + breath * 0.06), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  zoff += 0.00014;
+  requestAnimationFrame(frame);
+}
+
+window.addEventListener('resize', resize);
+resize();
+seed();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

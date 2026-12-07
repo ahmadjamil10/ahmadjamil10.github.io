@@ -4,7 +4,8 @@
     { href: 'about.html', label: 'About' },
     { href: 'projects.html', label: 'Projects' },
     { href: 'publications.html', label: 'Publications' },
-    { href: 'art.html', label: 'Art & Photography' }
+    { href: 'art.html', label: 'Art & Photography' },
+    { href: 'sandbox.html', label: 'Sandbox' }
   ];
 
   // Detect current filename (strips trailing slash and optional .html)
