@@ -76,6 +76,10 @@
       color: var(--slate);
       margin-top: 0.35rem;
     }
+    .tl-no-break { white-space: nowrap; }
+    @media (min-width: 761px) {
+      .tl-desc--uspcas { width: calc(100% + 40px); }
+    }
     .tl-sub {
       position: relative;
       display: flex;
@@ -602,6 +606,8 @@
   }
   .rcard-carousel {
     display: grid;
+    max-width: 930px;
+    margin-inline: auto;
     grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
     align-items: center;
     gap: 0.6rem;
@@ -609,6 +615,7 @@
   .rcard-viewport {
     min-width: 0;
     overflow: hidden;
+    border-radius: 50px;
   }
   .rcard-branches {
     --slides-visible: 3;
@@ -635,11 +642,12 @@
     align-items: flex-start;
     justify-content: flex-start;
     gap: 0.5rem;
+    aspect-ratio: 9 / 10;
     min-height: 240px;
     padding: 1.4rem 1.1rem;
     box-sizing: border-box;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 50px;
     background: var(--paper);
   }
   .rcard-branch.is-page-start {
@@ -838,10 +846,14 @@
     .rcard-branches { --slides-visible: 2; }
     .rcard-branch { flex-basis: calc((100% - 0.9rem) / 2); }
   }
+  @media (min-width: 901px) {
+    .rcard-branch { aspect-ratio: 4 / 5; }
+  }
   @media (max-width: 560px) {
     .rcard-branches { --slides-visible: 1; }
     .rcard-branch {
       flex-basis: 100%;
+      aspect-ratio: auto;
       min-height: 330px;
       gap: 0.6rem;
       padding: 1.25rem 0.8rem;
@@ -1103,7 +1115,7 @@
             <div class="tl-row tl-row--edu tl-collapse">
               <span class="tl-date">2017 – 2021</span>
               <h4 class="tl-toggle">MS in Thermal Energy Engineering<span class="tl-chevron" aria-hidden="true">+</span></h4>
-              <p class="tl-desc">U.S.-Pakistan Center for Advanced Studies in Energy (USPCAS-E)</p>
+              <p class="tl-desc tl-desc--uspcas">U.S.-Pakistan Center for Advanced Studies in <span class="tl-no-break">Energy (USPCAS-E)</span></p>
               <p class="tl-org">National University of Sciences &amp; Technology (NUST), Pakistan</p>
               <div class="tl-details">
               <p style="margin-bottom: 10px;"></p>
@@ -1329,7 +1341,10 @@
       const isOpen = sec.classList.toggle('is-open');
       const icon = btn.querySelector('.acc-chevron');
       if (icon) icon.textContent = isOpen ? '−' : '+';
-      if (isOpen && window.refreshResearchCarousel) {
+      if (isOpen) {
+        window.scrollAccordionBodyIntoView(sec.querySelector('.acc-body'));
+      }
+      if (isOpen && sec.querySelector('#research-carousel') && window.refreshResearchCarousel) {
         requestAnimationFrame(window.refreshResearchCarousel);
       }
     });
@@ -1344,6 +1359,7 @@
       const open = row.classList.toggle('is-open');
       const chev = el.querySelector('.tl-chevron');
       if (chev) chev.textContent = open ? '−' : '+';
+      if (open) window.scrollAccordionBodyIntoView(row.querySelector('.tl-details'));
     });
   });
 </script>

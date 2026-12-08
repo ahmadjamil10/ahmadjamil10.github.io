@@ -1,4 +1,26 @@
 (function () {
+  window.scrollAccordionBodyIntoView = (body, { reserveScrollSpaceIn } = {}) => {
+    const initialScrollY = window.scrollY;
+    requestAnimationFrame(() => {
+      const rect = body.getBoundingClientRect();
+      if (!rect.height) return;
+      const revealTargetY = rect.top + window.scrollY + Math.min(rect.height, 120) + 20 - window.innerHeight;
+      const targetScrollY = Math.max(initialScrollY + 250, revealTargetY);
+      if (reserveScrollSpaceIn) {
+        const maxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+        const existingSpace = Number.parseFloat(getComputedStyle(reserveScrollSpaceIn).getPropertyValue('--accordion-scroll-space')) || 0;
+        const additionalSpace = Math.max(0, targetScrollY - maxScrollY);
+        reserveScrollSpaceIn.style.setProperty('--accordion-scroll-space', `${existingSpace + additionalSpace}px`);
+      }
+      if (targetScrollY > window.scrollY) {
+        window.scrollTo({
+          top: targetScrollY,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
+      }
+    });
+  };
+
   const NAV_ITEMS = [
     { href: 'index.html', label: 'Home' },
     { href: 'about.html', label: 'About' },

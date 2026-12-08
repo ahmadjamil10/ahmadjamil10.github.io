@@ -89,7 +89,9 @@
       const contentWidth = (maxX - minX) * scale;
       tx = p.alignX === 'right'
         ? W - pad - contentWidth
-        : pad + ((W - pad * 2) - contentWidth) / 2;
+        : p.alignX === 'left'
+          ? pad
+          : pad + ((W - pad * 2) - contentWidth) / 2;
       ty = pad + ((H - pad * 2) - (maxY - minY) * scale) / 2;
     }
 

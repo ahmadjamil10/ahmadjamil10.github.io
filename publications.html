@@ -36,7 +36,9 @@
       padding-right: clamp(1rem, 2vw, 2rem);
     }
     .publications-page .pub-list-section:not(.is-open) { padding: 1rem 0; }
-    .publications-page .pub-list-section.is-open { padding: clamp(1.75rem, 4vw, 2.5rem) 0; }
+    .publications-page .pub-list-section.is-open {
+      padding: 1rem 0 calc(clamp(1.75rem, 4vw, 2.5rem) + var(--accordion-scroll-space, 0px));
+    }
     .publications-page .pub-list-section .section-head { margin-bottom: 0; }
     .publications-page .pub-list-section .section-head h2 {
       font-size: clamp(1.35rem, 3vw, 1.75rem);
@@ -68,6 +70,56 @@
     }
     .publications-page .pub-list-section .acc-body { display: none; margin-top: 1.25rem; }
     .publications-page .pub-list-section.is-open .acc-body { display: block; }
+    .publications-page .pub-list-section .acc-body a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .publications-page .pub-list-section .acc-body a:hover,
+    .publications-page .pub-list-section .acc-body a:focus-visible {
+      color: var(--amber);
+    }
+    .publication-list {
+      margin: 0;
+      padding-left: 1.5rem;
+    }
+    .publication-list li { padding-left: 0.25rem; }
+    .publication-title { margin: 0 0 0.35rem; }
+    .publication-meta {
+      margin: 0 0 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      line-height: 1.55;
+      color: var(--slate);
+      letter-spacing: 0.02em;
+    }
+    .publication-abstract { margin: 0 0 0.5rem; }
+    .publication-abstract summary {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3em;
+      font: inherit;
+      cursor: pointer;
+      list-style: none;
+    }
+    .publication-abstract summary::-webkit-details-marker { display: none; }
+    .publication-abstract summary:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+    .publication-abstract-chevron {
+      color: var(--amber);
+      font: inherit;
+    }
+    .publication-abstract-card {
+      margin-top: 0.6rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      box-shadow: 0 12px 30px rgba(16, 42, 62, 0.16);
+    }
+    .publication-abstract-card p { margin: 0; }
     .publications-page .pub-list-section:not(.is-open)::before {
       content: '';
       position: absolute;
@@ -171,7 +223,23 @@
           <h2>List of Publications</h2>
           <span class="acc-chevron" aria-hidden="true">+</span>
         </div>
-        <div class="acc-body"></div>
+        <div class="acc-body">
+          <h3>2026</h3>
+          <ol class="publication-list">
+            <li>
+              <p class="publication-title"><a href="https://doi.org/10.1016/j.applthermaleng.2026.131398" target="_blank" rel="noopener noreferrer">A systematic modelling framework for developing off-design quasi-dynamic micro-gas turbine models: a case study of a 100 kW engine</a></p>
+              <p class="publication-meta"><strong style="font-weight: 1200;">A Jamil</strong>, HN Somehsaraei, W De Paepe </p>
+              <p class="publication-meta"><em>Applied Thermal Engineering</em> </p>
+              <p class="publication-meta">DOI: <a href="https://doi.org/10.1016/j.applthermaleng.2026.131398" target="_blank" rel="noopener noreferrer">10.1016/j.applthermaleng.2026.131398</a></p>
+              <details class="publication-abstract">
+                <summary>Abstract <span class="publication-abstract-chevron" aria-hidden="true">+</span></summary>
+                <div class="publication-abstract-card">
+                  <p class="publication-meta">Digitalisation, decentralisation, and defossilisation are driving the demand for flexible fossil-fuel-based enabling technologies, with micro-gas turbines offering a promising solution. Modular dynamic models with adjustable fidelity, balancing generalisation and machine specificity, are central to supporting this transition. They are needed for system-level distributed energy studies where the controller-model interface must mirror that of the real engine. Therefore, this paper presents a systematic framework for developing a quasi-dynamic, hierarchical, grey-box micro-gas turbine model that mimics a real engine's input: ambient pressure and temperature, demanded power, and supports machine-specific tuning through swappable correlations. The methodology contributes to gas turbine adaptation techniques by leaving the compressor map unmodified and instead capturing engine-specific behaviour using a regression surface for normalised compressor speed and a 2-D interpolation table for compressor map beta, both generated via an inverse sweep of the uncontrolled 0-D thermodynamic model. A procedure for initialising turbine inlet and outlet temperatures is also provided. The framework is applied to a 100 kW T100 engine and validated against experimental data. Steady-state validation across 59 operating points spans 50–100 kW electrical power and ambient temperatures from approximately −1 to 15 °C, with relative errors below 5% on compressor outlet pressure and temperature, combustion chamber inlet pressure and temperature, and rotational speed. The dynamic validation is done with 112.5 h of continuous data spanning 60–100 KW and ambient temperatures approximately between 5 and 13 °C, achieving 37.5× real-time computational efficiency, with relative errors in output power and rotational speed below 5%. A quantitative and qualitative comparison with two recent dynamic model studies of the same engine highlights the methodology's effectiveness</p>
+                </div>
+              </details>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -222,6 +290,11 @@
     const isOpen = pubListSection.classList.toggle('is-open');
     pubListToggle.setAttribute('aria-expanded', String(isOpen));
     pubListChevron.textContent = isOpen ? '−' : '+';
+    if (isOpen) {
+      window.scrollAccordionBodyIntoView(pubListSection.querySelector('.acc-body'), { reserveScrollSpaceIn: pubListSection });
+    } else {
+      pubListSection.style.removeProperty('--accordion-scroll-space');
+    }
   };
   pubListToggle.addEventListener('click', togglePubList);
   pubListToggle.addEventListener('keydown', event => {
@@ -229,6 +302,17 @@
       event.preventDefault();
       togglePubList();
     }
+  });
+  document.querySelectorAll('.publication-abstract').forEach(abstract => {
+    abstract.addEventListener('toggle', () => {
+      const chevron = abstract.querySelector('.publication-abstract-chevron');
+      if (chevron) chevron.textContent = abstract.open ? '−' : '+';
+      if (abstract.open) {
+        window.scrollAccordionBodyIntoView(abstract.querySelector('.publication-abstract-card'), {
+          reserveScrollSpaceIn: pubListSection
+        });
+      }
+    });
   });
 </script>
 

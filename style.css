@@ -367,6 +367,7 @@ a { color: inherit; text-decoration: none; }
 .projects-page .section,
 .publications-page .section,
 .sandbox-page .section { border-top: 0; }
+.about-page .acc-section { padding-top: 1rem; }
 .about-page .acc-section:not(.is-open) { padding: 1rem 0; }
 .section-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
 .section-head h2 {
