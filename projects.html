@@ -52,6 +52,8 @@
   <script src="attractors.js"></script>
   <script>
     createAttractor('thomas-attractor', {
+      maxFps: 30,
+      mobileQuality: { dots: 240, trail: 8 },
       deriv: (x, y, z) => [Math.sin(y) - 0.19*x, Math.sin(z) - 0.19*y, Math.sin(x) - 0.19*z],
       project: (function () {
         const cosY = Math.cos(0.62), sinY = Math.sin(0.62);
