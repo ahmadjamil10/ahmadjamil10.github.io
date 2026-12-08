@@ -63,6 +63,8 @@
   <script src="attractors.js"></script>
   <script>
     createAttractor('dadras-attractor', {
+      maxFps: 30,
+      mobileQuality: { dots: 240, trail: 8 }
       deriv: (x, y, z) => [
         y - 3 * x + 2.7 * y * z,
         1.7 * y - x * z + z,
