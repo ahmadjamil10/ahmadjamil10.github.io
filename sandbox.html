@@ -64,7 +64,7 @@
   <script>
     createAttractor('dadras-attractor', {
       maxFps: 30,
-      mobileQuality: { dots: 240, trail: 8 }
+      mobileQuality: { dots: 240, trail: 8 },
       deriv: (x, y, z) => [
         y - 3 * x + 2.7 * y * z,
         1.7 * y - x * z + z,
@@ -82,7 +82,7 @@
       })(),
       palette: ['#9AADB9', '#C2CDD3', '#C28F45'],
       params: {
-        dt: 0.005, N: 16000, warmup: 500, seedStart: 650, dots: 1100, trail: 32,
+        dt: 0.005, N: 16000, warmup: 500, seedStart: 650, dots: 520, trail: 22,
         spread: 0.04, stepH: 0.003, pad: 0.14, alignX: 'left', rStep: 0.3, colorScale: 0.85, span: 19000,
         x0: -1, y0: -2, z0: 0.2
       }
