@@ -14,11 +14,14 @@
 
     const p = cfg.params;
     const dt = p.dt, N = p.N, warmup = p.warmup, seedStart = p.seedStart;
-    const NUM_DOTS = p.dots, TRAIL_LEN = p.trail, spread = p.spread;
+    let NUM_DOTS = p.dots, TRAIL_LEN = p.trail;
+    const spread = p.spread;
     const stepH = p.stepH, padFrac = p.pad, rStep = p.rStep, colorScale = p.colorScale;
     const span = p.span || 14000;
     const deriv = cfg.deriv, project = cfg.project;
     const palette = cfg.palette.map(hex2rgb);
+    const maxFps = Math.max(1, Math.min(60, cfg.maxFps || 60));
+    const frameInterval = 1000 / maxFps;
 
     const dotColor = (offset) => {
       const t = (((performance.now() / span + offset) % 1) + 1) % 1 * palette.length;
@@ -44,21 +47,32 @@
       }
     }
 
-    const dots = Array.from({ length: NUM_DOTS }, (_, idx) => {
-      const seedIdx = Math.floor((idx / NUM_DOTS) * (N - seedStart)) + seedStart;
+    const createDots = count => Array.from({ length: count }, (_, idx) => {
+      const seedIdx = Math.floor((idx / count) * (N - seedStart)) + seedStart;
       const s = pts3d[seedIdx];
       return {
         x: s[0] + ((idx % 7) - 3) * spread,
         y: s[1] + ((idx % 9) - 4) * spread,
         z: s[2] + ((idx % 5) - 2) * spread,
         trail: [],
-        colorOffset: (idx / NUM_DOTS) * colorScale,
+        colorOffset: (idx / count) * colorScale,
         r: 0.95 + (idx % 3) * rStep,
         alpha: 0.58 + (idx % 5) * 0.08
       };
     });
+    let dots = createDots(NUM_DOTS);
+    const updateQuality = () => {
+      const mobileQuality = cfg.mobileQuality;
+      if (!mobileQuality) return;
+      const quality = window.matchMedia('(max-width: 760px)').matches ? mobileQuality : p;
+      if (NUM_DOTS === quality.dots && TRAIL_LEN === quality.trail) return;
+      NUM_DOTS = quality.dots;
+      TRAIL_LEN = quality.trail;
+      dots = createDots(NUM_DOTS);
+      frameCount = 0;
+    };
 
-    let dpr, W, H, tx, ty, scale, raf, frameCount = 0;
+    let dpr, W, H, tx, ty, scale, raf, frameCount = 0, lastFrameTime = 0;
     const toScreen = (px, py, pz) => {
       const pr = project(px, py, pz);
       return [(pr[0] - minX) * scale + tx, H - ((pr[1] - minY) * scale + ty)];
@@ -115,12 +129,22 @@
       ctx.globalAlpha = 1; frameCount++;
     }
 
-    function frame() { ctx.clearRect(0, 0, W, H); drawDots(true); raf = requestAnimationFrame(frame); }
+    function frame(now) {
+      if (now - lastFrameTime >= frameInterval) {
+        ctx.clearRect(0, 0, W, H);
+        drawDots(true);
+        lastFrameTime = now;
+      }
+      raf = requestAnimationFrame(frame);
+    }
 
     function start() {
-      cancelAnimationFrame(raf); build();
+      cancelAnimationFrame(raf);
+      updateQuality();
+      build();
       if (!W || !H) return;
       if (reduce) { ctx.clearRect(0, 0, W, H); drawDots(false); return; }
+      lastFrameTime = 0;
       raf = requestAnimationFrame(frame);
     }
 

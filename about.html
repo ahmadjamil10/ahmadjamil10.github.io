@@ -84,7 +84,7 @@
       margin-top: 0.9rem;
       margin-left: 0.35rem;
       padding-left: 1.15rem;
-      border-left: 1.5px solid var(--line);
+      border-left: 2px dotted var(--slate);
     }
     .tl-sub-item { position: relative; }
     .tl-sub-item::before {
@@ -121,7 +121,8 @@
       position: absolute;
       top: 0; bottom: 0; left: 50%;
       width: 2.5px;
-      background: var(--slate);
+      box-sizing: border-box;
+      border-left: 2.5px dotted var(--slate);
       transform: translateX(-50%);
     }
     .tl-row {
@@ -143,12 +144,12 @@
       box-sizing: border-box;
     }
     .tl-row--career::before { right: -6px; background: var(--amber); border-color: var(--amber); }
-    .tl-row--edu::before    { left: -6px;  background: var(--teal); border-color: var(--teal); }
+    .tl-row--edu::before    { left: -6px;  background: var(--slate); border-color: var(--slate); }
 
     /* career side: flip the nested sub-list to the right */
     .tl-row--career .tl-sub {
       border-left: none;
-      border-right: 1.5px solid var(--line);
+      border-right: 2px dotted var(--slate);
       margin-left: 0; margin-right: 0.35rem;
       padding-left: 0; padding-right: 1.15rem;
     }
@@ -175,7 +176,8 @@
         background: var(--paper);
         box-shadow: 0 12px 30px rgba(16, 42, 62, 0.16);
       }
-      .timeline-dual > .tl-row--edu.tl-collapse:last-child .tl-details {
+      .timeline-dual > .tl-row--edu.tl-collapse:last-child .tl-details,
+      .tl-row--edu.tl-collapse.tl-row--edu-flow .tl-details {
         position: static;
         width: min(34rem, calc(50vw - 3rem));
         max-height: none;
@@ -214,7 +216,7 @@
       .tl-row--edu::before { left: 1px; right: auto; }
       .tl-row--career .tl-sub {
         border-right: none;
-        border-left: 1.5px solid var(--line);
+        border-left: 2px dotted var(--slate);
         margin-right: 0; margin-left: 0.35rem;
         padding-right: 0; padding-left: 1.15rem;
       }
@@ -423,11 +425,10 @@
     </header>
 
     <!-- ===================== RESEARCH INTERESTS ===================== -->
-    <section class="section acc-section reveal">
+    <section class="section acc-section is-open reveal">
       <div class="wrap">
-        <div class="section-head acc-toggle">
+        <div class="section-head">
           <h2>Research Interests</h2>
-          <span class="acc-chevron" aria-hidden="true">+</span>
         </div>
         <div class="acc-body">
 
@@ -441,7 +442,7 @@
       <div class="rcard-branches" id="rcard-branches" tabindex="0" aria-label="Swipe or use arrow keys to browse topics">
 
     <!-- Slide 1: Energy Systems -->
-    <div class="rcard-branch" data-branch="0" role="group" aria-roledescription="slide" aria-label="Energy Systems">
+    <div class="rcard-branch" data-branch="0" data-card-photo="assets/energy_systems-card.jpg" role="group" aria-roledescription="slide" aria-label="Energy Systems">
       <h3 class="rcard-heading">Energy Systems</h3>
       <div class="rcard-node" data-branch="0"><span class="tag tag--renewables">Distributed & Multi-Energy Systems</span></div>
       <div class="rcard-node" data-branch="0"><span class="tag tag--renewables">Renewable Energy</span></div>
@@ -452,7 +453,7 @@
     </div>
 
     <!-- Slide 2: Thermal Power -->
-    <div class="rcard-branch" data-branch="1" role="group" aria-roledescription="slide" aria-label="Thermal Power">
+    <div class="rcard-branch" data-branch="1" data-card-photo="assets/thermal_power-card.jpg" role="group" aria-roledescription="slide" aria-label="Thermal Power">
       <h3 class="rcard-heading">Thermal Power</h3>
       <div class="rcard-node" data-branch="1"><span class="tag tag--thermal">Micro-gas Turbines</span></div>
       <div class="rcard-node" data-branch="1"><span class="tag tag--thermal">Gas Turbines & Aero-engines</span></div>
@@ -464,7 +465,7 @@
     </div>
 
     <!-- Slide 3: Digitalisation -->
-    <div class="rcard-branch" data-branch="2" role="group" aria-roledescription="slide" aria-label="Digitalisation">
+    <div class="rcard-branch" data-branch="2" data-card-photo="assets/digitalisation-card.jpg" role="group" aria-roledescription="slide" aria-label="Digitalisation">
       <h3 class="rcard-heading">Digitalisation</h3>
       <div class="rcard-node" data-branch="2"><span class="tag tag--digital">Digital Twins & Co-simulation</span></div>
       <div class="rcard-node" data-branch="2"><span class="tag tag--digital">Systems Engineering</span></div>
@@ -476,7 +477,7 @@
     </div>
 
     <!-- Slide 4: Applied Mathematics -->
-    <div class="rcard-branch" data-branch="3" role="group" aria-roledescription="slide" aria-label="Applied Mathematics">
+    <div class="rcard-branch" data-branch="3" data-card-photo="assets/applied_mathematics-card.jpg" role="group" aria-roledescription="slide" aria-label="Applied Mathematics">
       <h3 class="rcard-heading">Applied Mathematics</h3>
       <div class="rcard-node" data-branch="3"><span class="tag tag--math">Uncertainty Handling</span></div>
       <div class="rcard-node" data-branch="3"><span class="tag tag--math">Optimization Methods</span></div>
@@ -485,7 +486,7 @@
     </div>
 
     <!-- Slide 5: Economics -->
-    <div class="rcard-branch" data-branch="4" role="group" aria-roledescription="slide" aria-label="Economics">
+    <div class="rcard-branch" data-branch="4" data-card-photo="assets/economics-card.jpg" role="group" aria-roledescription="slide" aria-label="Economics">
       <h3 class="rcard-heading">Economics</h3>
       <div class="rcard-node" data-branch="4"><span class="tag tag--economy">Techno-economic Analyses</span></div>
       <div class="rcard-node" data-branch="4"><span class="tag tag--economy">Energy Economics & Policy</span></div>
@@ -494,7 +495,7 @@
     </div>
 
     <!-- Slide 6: Others -->
-    <div class="rcard-branch" data-branch="5" role="group" aria-roledescription="slide" aria-label="Others">
+    <div class="rcard-branch" data-branch="5" data-card-photo="assets/others-card.jpg" role="group" aria-roledescription="slide" aria-label="Others">
       <h3 class="rcard-heading">Others</h3>
       <div class="rcard-node" data-branch="5"><span class="tag tag--education">Business Case Studies</span></div>
       <div class="rcard-node" data-branch="5"><span class="tag tag--education">Behaviour Modelling</span></div>
@@ -525,6 +526,9 @@
     background: transparent;
     border-top: 0;
   }
+  .acc-section:has(#research-carousel) .acc-body {
+    margin-top: 1.75rem;
+  }
   .acc-section:has(.timeline-dual),
   .acc-section:has(.map-head) {
     border-top: 0;
@@ -543,7 +547,7 @@
     bottom: 0;
     left: max(4vw, calc((100vw - var(--wrap)) / 2));
     border-radius: 8px;
-    background: rgba(11, 30, 44, 0.75);
+    background: var(--paper);
     pointer-events: none;
   }
   .acc-section:has(#research-carousel) .section-head h2 {
@@ -568,7 +572,7 @@
   }
   .teaching-section .section-head h2,
   .teaching-section .acc-chevron {
-    color: #fff;
+    color: var(--ink);
   }
   .teaching-section .acc-toggle:hover h2,
   .teaching-section .acc-toggle:hover .acc-chevron {
@@ -614,7 +618,7 @@
     gap: var(--slide-gap);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -624,8 +628,7 @@
   }
   .rcard-branch {
     flex: 0 0 calc((100% - 1.8rem) / 3);
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    scroll-snap-align: none;
     display: flex;
     flex-flow: row wrap;
     align-content: flex-start;
@@ -639,12 +642,16 @@
     border-radius: 14px;
     background: var(--paper);
   }
+  .rcard-branch.is-page-start {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
   #research-carousel .rcard-branch[data-branch="0"] {
     border: 0;
     background-image:
       linear-gradient(rgba(128, 128, 128, 0.12), rgba(128, 128, 128, 0.12)),
       linear-gradient(rgba(238, 242, 245, 0.4), rgba(238, 242, 245, 0.4)),
-      url("assets/energy_systems.jpg");
+      var(--card-photo, none);
     background-position: center;
     background-size: cover;
   }
@@ -653,7 +660,7 @@
     background-image:
       linear-gradient(rgba(128, 128, 128, 0.12), rgba(128, 128, 128, 0.12)),
       linear-gradient(rgba(16, 42, 62, 0.5), rgba(16, 42, 62, 0.5)),
-      url("assets/thermal_power.jpg");
+      var(--card-photo, none);
     background-position: center;
     background-size: cover;
   }
@@ -662,7 +669,7 @@
     background-image:
       linear-gradient(rgba(128, 128, 128, 0.12), rgba(128, 128, 128, 0.12)),
       linear-gradient(rgba(16, 42, 62, 0.25), rgba(16, 42, 62, 0.25)),
-      url("assets/digitalisation.jpg");
+      var(--card-photo, none);
     background-position: center;
     background-size: cover;
   }
@@ -671,7 +678,7 @@
     background-image:
       linear-gradient(rgba(128, 128, 128, 0.12), rgba(128, 128, 128, 0.12)),
       linear-gradient(rgba(16, 42, 62, 0.35), rgba(16, 42, 62, 0.35)),
-      url("assets/applied_mathematics.jpg");
+      var(--card-photo, none);
     background-position: center;
     background-size: cover;
   }
@@ -680,7 +687,7 @@
     background-image:
       linear-gradient(rgba(128, 128, 128, 0.12), rgba(128, 128, 128, 0.12)),
       linear-gradient(rgba(16, 42, 62, 0.35), rgba(16, 42, 62, 0.35)),
-      url("assets/economics.jpg");
+      var(--card-photo, none);
     background-position: center;
     background-size: cover;
   }
@@ -689,7 +696,7 @@
     background-image:
       linear-gradient(rgba(128, 128, 128, 0.12), rgba(128, 128, 128, 0.12)),
       linear-gradient(rgba(16, 42, 62, 0.35), rgba(16, 42, 62, 0.35)),
-      url("assets/others.jpg");
+      var(--card-photo, none);
     background-position: center;
     background-size: cover;
   }
@@ -897,6 +904,12 @@
     }
     return starts;
   };
+  const updatePageSnapPoints = starts => {
+    const pageStarts = new Set(starts);
+    branches.forEach((branch, index) => {
+      branch.classList.toggle('is-page-start', pageStarts.has(index));
+    });
+  };
   const nearestSlideIndex = () => branches.reduce((nearest, branch, index) => {
     const distance = Math.abs(branch.offsetLeft - track.scrollLeft);
     return distance < nearest.distance ? { index, distance } : nearest;
@@ -918,6 +931,7 @@
     Math.abs(start - slideIndex) < Math.abs(starts[closest] - slideIndex) ? index : closest, 0);
   const updateCarouselControls = () => {
     const starts = getPageStarts();
+    updatePageSnapPoints(starts);
     activePage = Math.max(0, Math.min(starts.length - 1, activePage));
     const visible = visibleSlideIndexes();
     branches.forEach((branch, index) => {
@@ -937,6 +951,7 @@
   };
   const goToPage = index => {
     const starts = getPageStarts();
+    updatePageSnapPoints(starts);
     activePage = (index + starts.length) % starts.length;
     const target = branches[starts[activePage]];
     track.scrollTo({
@@ -965,14 +980,25 @@
       updateCarouselControls();
     }, 120);
   });
+  const photoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const branch = entry.target;
+      branch.style.setProperty('--card-photo', `url("${branch.dataset.cardPhoto}")`);
+      photoObserver.unobserve(branch);
+    });
+  }, { root: track, rootMargin: '0px 50% 0px 50%' });
+  branches.forEach(branch => photoObserver.observe(branch));
   updateCarouselControls();
 
   const refreshCarousel = () => {
+    const starts = getPageStarts();
     activePage = closestPage(nearestSlideIndex());
+    updatePageSnapPoints(starts);
     if (track.clientWidth) {
       const previousBehavior = track.style.scrollBehavior;
       track.style.scrollBehavior = 'auto';
-      track.scrollLeft = branches[getPageStarts()[activePage]].offsetLeft;
+      track.scrollLeft = branches[starts[activePage]].offsetLeft;
       track.style.scrollBehavior = previousBehavior;
     }
     updateCarouselControls();
@@ -1003,7 +1029,7 @@
               <p class="tl-org">University of Stavanger (UiS), Norway</p>
             </div>
 
-            <div class="tl-row tl-row--edu tl-collapse">
+            <div class="tl-row tl-row--edu tl-collapse tl-row--edu-flow">
               <span class="tl-date">2023 – Ongoing</span>
               <h4 class="tl-toggle">PhD in Energy Engineering &amp; Geoscience<span class="tl-chevron" aria-hidden="true">+</span></h4>
               <p class="tl-org">University of Stavanger (UiS), Norway</p>
@@ -1328,6 +1354,8 @@
   const attractorSkew = 0.18;
 
   createAttractor('about-attractor', {
+    maxFps: 30,
+    mobileQuality: { dots: 220, trail: 8 },
     deriv: (x, y, z) => [10*(y - x), x*(28 - z) - y, x*y - (8/3)*z],
     project: (x, y, z) => {
       const tiltedX = x * Math.cos(attractorTilt) - z * Math.sin(attractorTilt);
@@ -1335,8 +1363,8 @@
       return [(tiltedX + tiltedZ * attractorSkew) * 1.8, tiltedZ];
     },
     palette: ['#12756A', '#102A3E', '#D6971E', '#E2A93B', '#102A3E', '#2B5B78'],
-    params: { dt: 0.005, N: 9000, warmup: 250, seedStart: 300, dots: 680, trail: 26,
-              spread: 0.16, stepH: 0.00065, pad: 0.015, alignX: 'right', rStep: 0.3, colorScale: 0.65,
+    params: { dt: 0.005, N: 9000, warmup: 250, seedStart: 300, dots: 320, trail: 12,
+              spread: 0.16, stepH: 0.0013, pad: 0.015, alignX: 'right', rStep: 0.3, colorScale: 0.65,
               x0: 0.1, y0: 0, z0: 0 }
   });
 </script>
