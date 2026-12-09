@@ -10,7 +10,7 @@
   <meta property="og:title" content="Publications — Ahmad Jamil">
   <meta property="og:description" content="Publications by Ahmad Jamil.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=1">
   <style>
     .pub-attractor-wrap {
       display: flex;
@@ -93,33 +93,50 @@
       color: var(--slate);
       letter-spacing: 0.02em;
     }
-    .publication-abstract { margin: 0 0 0.5rem; }
-    .publication-abstract summary {
+    .publication-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 1.25rem;
+      margin: 0 0 0.5rem;
+    }
+    .pub-toggle,
+    .pub-link {
       display: inline-flex;
       align-items: baseline;
       gap: 0.3em;
-      font: inherit;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
       cursor: pointer;
-      list-style: none;
+      transition: color 0.2s;
+      text-decoration: none;
     }
-    .publication-abstract summary::-webkit-details-marker { display: none; }
-    .publication-abstract summary:focus-visible {
+    .pub-toggle { background: none; border: 0; padding: 0; }
+    .pub-toggle:hover,
+    .pub-link:hover { color: var(--amber); }
+    .pub-toggle:focus-visible,
+    .pub-link:focus-visible {
       outline: 2px solid var(--amber);
       outline-offset: 3px;
     }
-    .publication-abstract-chevron {
-      color: var(--amber);
-      font: inherit;
-    }
-    .publication-abstract-card {
-      margin-top: 0.6rem;
+    .pub-chevron { color: var(--amber); font: inherit; }
+    .pub-card {
+      margin: 0 0 0.5rem;
       padding: 1rem;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: var(--paper);
       box-shadow: 0 12px 30px rgba(16, 42, 62, 0.16);
     }
-    .publication-abstract-card p { margin: 0; }
+    .pub-card p { margin: 0 0 0.35rem; }
+    .pub-card p:last-child { margin-bottom: 0; }
+    .pub-card[data-card="highlights"] { width: fit-content; max-width: 100%; }
+    /* rust accent from the Halvorsen attractor palette */
+    .publications-page .stats--overview > .stat:first-child .unit { color: #8E3B46; }
+    #gs-citations { color: #8E3B46; }
+    .publications-page .stat-note--source { color: #8E3B46; }
     .publications-page .pub-list-section:not(.is-open)::before {
       content: '';
       position: absolute;
@@ -163,7 +180,7 @@
 <body class="sub-page publications-page">
 
   <div id="site-nav"></div>
-  <script src="nav.js"></script>
+  <script src="nav.js?v=1"></script>
 
   <!-- ===================== MAIN ===================== -->
   <main class="sub-main">
@@ -224,19 +241,28 @@
           <span class="acc-chevron" aria-hidden="true">+</span>
         </div>
         <div class="acc-body">
-          <h3>2026</h3>
+          <h3>Journal Articles</h3>
+          <p style="margin-bottom: 10px;"></p>
           <ol class="publication-list">
             <li>
               <p class="publication-title"><a href="https://doi.org/10.1016/j.applthermaleng.2026.131398" target="_blank" rel="noopener noreferrer">A systematic modelling framework for developing off-design quasi-dynamic micro-gas turbine models: a case study of a 100 kW engine</a></p>
               <p class="publication-meta"><strong style="font-weight: 1200;">A Jamil</strong>, HN Somehsaraei, W De Paepe </p>
-              <p class="publication-meta"><em>Applied Thermal Engineering</em> </p>
+              <p class="publication-meta">Applied Thermal Engineering. 2026 </p>
               <p class="publication-meta">DOI: <a href="https://doi.org/10.1016/j.applthermaleng.2026.131398" target="_blank" rel="noopener noreferrer">10.1016/j.applthermaleng.2026.131398</a></p>
-              <details class="publication-abstract">
-                <summary>Abstract <span class="publication-abstract-chevron" aria-hidden="true">+</span></summary>
-                <div class="publication-abstract-card">
-                  <p class="publication-meta">Digitalisation, decentralisation, and defossilisation are driving the demand for flexible fossil-fuel-based enabling technologies, with micro-gas turbines offering a promising solution. Modular dynamic models with adjustable fidelity, balancing generalisation and machine specificity, are central to supporting this transition. They are needed for system-level distributed energy studies where the controller-model interface must mirror that of the real engine. Therefore, this paper presents a systematic framework for developing a quasi-dynamic, hierarchical, grey-box micro-gas turbine model that mimics a real engine's input: ambient pressure and temperature, demanded power, and supports machine-specific tuning through swappable correlations. The methodology contributes to gas turbine adaptation techniques by leaving the compressor map unmodified and instead capturing engine-specific behaviour using a regression surface for normalised compressor speed and a 2-D interpolation table for compressor map beta, both generated via an inverse sweep of the uncontrolled 0-D thermodynamic model. A procedure for initialising turbine inlet and outlet temperatures is also provided. The framework is applied to a 100 kW T100 engine and validated against experimental data. Steady-state validation across 59 operating points spans 50–100 kW electrical power and ambient temperatures from approximately −1 to 15 °C, with relative errors below 5% on compressor outlet pressure and temperature, combustion chamber inlet pressure and temperature, and rotational speed. The dynamic validation is done with 112.5 h of continuous data spanning 60–100 KW and ambient temperatures approximately between 5 and 13 °C, achieving 37.5× real-time computational efficiency, with relative errors in output power and rotational speed below 5%. A quantitative and qualitative comparison with two recent dynamic model studies of the same engine highlights the methodology's effectiveness</p>
-                </div>
-              </details>
+              <div class="publication-actions">
+                <button type="button" class="pub-toggle" data-target="abstract" aria-expanded="false">Abstract <span class="pub-chevron" aria-hidden="true">+</span></button>
+                <button type="button" class="pub-toggle" data-target="highlights" aria-expanded="false">Highlights <span class="pub-chevron" aria-hidden="true">+</span></button>
+                <a class="pub-link" href="#" target="_blank" rel="noopener noreferrer">Supplementary material</a>
+              </div>
+              <div class="pub-card" data-card="abstract" hidden>
+                <p class="publication-meta">Digitalisation, decentralisation, and defossilisation are driving the demand for flexible fossil-fuel-based enabling technologies, with micro-gas turbines offering a promising solution. Modular dynamic models with adjustable fidelity, balancing generalisation and machine specificity, are central to supporting this transition. They are needed for system-level distributed energy studies where the controller-model interface must mirror that of the real engine. Therefore, this paper presents a systematic framework for developing a quasi-dynamic, hierarchical, grey-box micro-gas turbine model that mimics a real engine's input: ambient pressure and temperature, demanded power, and supports machine-specific tuning through swappable correlations. The methodology contributes to gas turbine adaptation techniques by leaving the compressor map unmodified and instead capturing engine-specific behaviour using a regression surface for normalised compressor speed and a 2-D interpolation table for compressor map beta, both generated via an inverse sweep of the uncontrolled 0-D thermodynamic model. A procedure for initialising turbine inlet and outlet temperatures is also provided. The framework is applied to a 100 kW T100 engine and validated against experimental data. Steady-state validation across 59 operating points spans 50–100 kW electrical power and ambient temperatures from approximately −1 to 15 °C, with relative errors below 5% on compressor outlet pressure and temperature, combustion chamber inlet pressure and temperature, and rotational speed. The dynamic validation is done with 112.5 h of continuous data spanning 60–100 KW and ambient temperatures approximately between 5 and 13 °C, achieving 37.5× real-time computational efficiency, with relative errors in output power and rotational speed below 5%. A quantitative and qualitative comparison with two recent dynamic model studies of the same engine highlights the methodology's effectiveness</p>
+              </div>
+              <div class="pub-card" data-card="highlights" hidden>
+                <p class="publication-meta">• A systematic framework for developing quasi-dynamic, hierarchical, grey-box micro-gas turbine models</p>
+                  <p class="publication-meta">• Modular dynamic models with adjustable fidelity for system-level distributed energy studies</p>
+                  <p class="publication-meta">• Machine-specific tuning through swappable correlations</p>
+                  <p class="publication-meta">• Validation against experimental data across a wide range of operating conditions</p>
+              </div>              
             </li>
           </ol>
         </div>
@@ -253,7 +279,7 @@
 
 
 
-  <script src="attractors.js"></script>
+  <script src="attractors.js?v=1"></script>
   <script>
     createAttractor('halvorsen-attractor', {
       maxFps: 60,
@@ -305,14 +331,18 @@
       togglePubList();
     }
   });
-  document.querySelectorAll('.publication-abstract').forEach(abstract => {
-    abstract.addEventListener('toggle', () => {
-      const chevron = abstract.querySelector('.publication-abstract-chevron');
-      if (chevron) chevron.textContent = abstract.open ? '−' : '+';
-      if (abstract.open) {
-        window.scrollAccordionBodyIntoView(abstract.querySelector('.publication-abstract-card'), {
-          reserveScrollSpaceIn: pubListSection
-        });
+  document.querySelectorAll('.pub-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const scope = btn.closest('li') || document;
+      const card = scope.querySelector('.pub-card[data-card="' + btn.dataset.target + '"]');
+      if (!card) return;
+      const opening = card.hasAttribute('hidden');
+      if (opening) card.removeAttribute('hidden'); else card.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', String(opening));
+      const chevron = btn.querySelector('.pub-chevron');
+      if (chevron) chevron.textContent = opening ? '−' : '+';
+      if (opening && window.scrollAccordionBodyIntoView) {
+        window.scrollAccordionBodyIntoView(card, { reserveScrollSpaceIn: pubListSection });
       }
     });
   });
