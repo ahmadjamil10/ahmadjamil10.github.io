@@ -12,17 +12,306 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css?v=f91d8d4">
   <style>
+    /* ---------- header + attractor ---------- */
+    .page-header h1 .accent { color: var(--amber); }
+    .projects-page .page-header {
+      padding-bottom: 0.825rem;
+    }
+    .projects-page .section {
+      padding-top: 0.825rem;
+    }
+    .proj-hero p {
+      max-width: none;
+      font-family: var(--body);
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+    .proj-hero p small { font-size: 0.8em; }
     .proj-attractor-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: clamp(1rem, 2.5vh, 1.75rem) 0 0.5rem;
+      padding: clamp(0.5rem, 1.5vh, 1rem) 0 0.25rem;
     }
     .proj-attractor-canvas {
-      width: min(460px, 88vw);
+      width: min(460px, 88vw, 44vh);
       aspect-ratio: 4 / 3;
       display: block;
       pointer-events: none;
+    }
+    @media (max-width: 820px) {
+      .proj-attractor-canvas { width: min(360px, 100%); }
+    }
+
+    /* ---------- category filter pills ---------- */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 1.75rem;
+    }
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .filter-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber-deep);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* ---------- 3-column square grid (Tier 2 style) ---------- */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    @media (max-width: 960px) {
+      .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .proj-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- square flip card ---------- */
+    .pcard {
+      aspect-ratio: 1 / 1;
+      perspective: 1400px;
+    }
+    @media (max-width: 960px) {
+      .pcard { aspect-ratio: auto; min-height: 330px; }
+    }
+    .pcard.is-hidden {
+      display: none;
+    }
+    .pcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease);
+    }
+    .pcard.is-flipped .pcard-inner {
+      transform: rotateY(180deg);
+    }
+    .pcard-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 18px rgba(16, 42, 62, 0.08);
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .pcard:hover .pcard-front {
+      border-color: var(--amber);
+      box-shadow: 0 10px 26px rgba(16, 42, 62, 0.14);
+    }
+
+    /* front — supports photo background + category gradient fallback */
+    .pcard-front {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      padding: 1.35rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font: inherit;
+      background: #FFFFFF;
+    }
+    .pcard-front > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+    }
+    .pcard-status {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+    .pcard-hint {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .pcard-front:hover .pcard-hint {
+      background: #FFFFFF;
+      border-color: var(--amber);
+    }
+
+    .pcard-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .pcard-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+    .pcard-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.18rem, 1.6vw, 1.38rem);
+      line-height: 1.22;
+      margin: 0.28rem 0 0.35rem;
+      color: var(--ink);
+    }
+    .pcard-sub {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+    .pcard-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+    .pcard-logos img {
+      height: 26px;
+      width: auto;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 6px;
+      padding: 3px 6px;
+    }
+
+    /* back */
+    .pcard-back {
+      transform: rotateY(180deg);
+      background: var(--card);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem 1.3rem 1.15rem;
+      cursor: pointer;
+    }
+    .pcard-back-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .pcard-back-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .pcard-unflip {
+      margin-left: auto;
+      flex: 0 0 auto;
+      font-family: var(--mono);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.16rem 0.62rem;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .pcard-unflip:hover {
+      border-color: var(--amber);
+      color: var(--amber-deep);
+    }
+    .pcard-back-body {
+      overflow-y: auto;
+      margin-top: 0.65rem;
+      padding-right: 0.2rem;
+      flex: 1;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+    .pcard-about {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.52;
+    }
+    .pcard-results {
+      margin: 0.6rem 0 0 1.05rem;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .pcard-results li {
+      margin-bottom: 0.25rem;
+    }
+    .pcard-group-label {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin: 0.75rem 0 0.3rem;
+    }
+    .pcard-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .pcard-link {
+      font-size: 0.75rem;
+      line-height: 1.3;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
+      background: var(--paper);
+      color: var(--ink);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    a.pcard-link:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .pcard-link.is-soon {
+      opacity: 0.58;
+      border-style: dashed;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pcard-inner { transition: none; }
     }
   </style>
 </head>
@@ -33,6 +322,23 @@
 
   <!-- ===================== MAIN ===================== -->
   <main class="sub-main">
+    <header class="page-header">
+      <div class="wrap">
+        <br>
+        <div class="proj-hero">     
+          <h1 class="reveal">Pro<span class="accent">jects</span></h1>
+          <br>
+          <p><small>Research, engineering and teaching projects. Tap a card to flip it for results and links.</small></p>
+        </div>
+      </div>
+    </header>
+    <!-- Category filter pills + 3-column square grid built from the data below -->
+    <section class="section">
+      <div class="wrap">
+        <div class="filter-bar" id="proj-filters" role="tablist" aria-label="Filter projects by category"></div>
+        <div class="proj-grid" id="proj-grid"></div>
+      </div>
+    </section>
     <div class="wrap">
       <div class="proj-attractor-wrap reveal">
         <canvas class="proj-attractor-canvas" id="thomas-attractor" aria-hidden="true"></canvas>
@@ -46,8 +352,6 @@
       <span class="copy">© <span id="year"></span> Ahmad Jamil</span>
     </div>
   </footer>
-
-
 
   <script src="attractors.js?v=f91d8d4"></script>
   <script>
@@ -65,6 +369,480 @@
                 spread: 0.05, stepH: 0.032, pad: 0.06, rStep: 0.28, colorScale: 0.8,
                 x0: 0.1, y0: 0, z0: 0 }
     });
+  </script>
+
+  <script>
+  /* =====================================================================
+     ✏️  EDIT HERE — all project content lives in these two lists.
+
+     CATEGORIES: filter pills shown at the top of the grid.
+       id     : identifier matched by each project's `category` field
+       name   : label displayed on the filter pill and card tag (rename freely!)
+       colors : fallback two-tone gradient used when a card has no `image`
+
+     PROJECTS: one { ... } block per square card. Fields:
+       category : must match a CATEGORIES id
+       title    : big title on the front
+       subtitle : small line under the title (e.g. 'MS thesis · NUST · 2019')
+       status   : small badge, top-left of the front ('' = no badge)
+       image    : path to a background photo, e.g. 'assets/projects/ms-thesis.jpg'
+                  ('' = uses the category gradient; can also pass a CSS gradient)
+       logos    : list of logo image paths, e.g. ['assets/logos/nust.png']
+       about    : short description on the back
+       results  : list of key results on the back ([] = none)
+       links    : list of { label, url, kind }
+                  kind = 'paper' | 'code' | 'doc' | 'featured'
+                  url  = '' shows the button greyed out as "soon"
+
+     Rules: keep text inside 'single quotes'. If the text itself needs an
+     apostrophe, write it as '  (e.g. 'Ahmad's model').
+     Every { ... } block and every list item ends with a comma.
+     ===================================================================== */
+
+  const CATEGORIES = [
+    { id: 'energy', name: 'Energy Systems', colors: ['#157F68', '#2E86AB'] },
+    { id: 'thermal', name: 'Thermal Power', colors: ['#B67C10', '#102A3E'] },
+    { id: 'digital', name: 'Digitalisation', colors: ['#1E56A0', '#5B4B8A'] },
+    { id: 'math', name: 'Applied Mathematics', colors: ['#24435C', '#12756A'] },
+    { id: 'economics', name: 'Economics', colors: ['#D6971E', '#5A6B78'] },
+    { id: 'others', name: 'Others', colors: ['#5B4B8A', '#102A3E'] },
+  ];
+
+  const PROJECTS = [
+    /* ---------------- Degree Research ---------------- */
+    {
+      category: ['digital', 'thermal'],
+      featuredRank: 1,
+      categoryRanks: { digital: 1, thermal: 1 },
+      title: 'Placeholder 1',
+      subtitle: 'Placeholder description 1',
+      status: 'Ongoing',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on what the PhD is about.',
+      results: ['Key result 1', 'Key result 2', 'Key result 3'],
+      links: [
+        { label: 'Journal paper',                 url: '', kind: 'paper' },
+        { label: 'Journal paper (under review)',  url: '', kind: 'paper' },
+        { label: 'Conference paper 1',            url: '', kind: 'paper' },
+        { label: 'Conference paper 2',            url: '', kind: 'paper' },
+        { label: 'Model files & code',            url: '', kind: 'code' },
+        { label: 'PhD thesis (PDF)',              url: '', kind: 'doc' },
+        { label: 'Presentation 1',                url: '', kind: 'doc' },
+        { label: 'Presentation 2',                url: '', kind: 'doc' },
+      ],
+    },
+    {
+      category: ['thermal', 'economics'],
+      featuredRank: 2,
+      categoryRanks: { thermal: 2, economics: 1 },
+      title: 'Placeholder 2',
+      subtitle: 'Placeholder description 2',
+      status: 'Completed',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on what the thesis was about and why it matters.',
+      results: ['Key result 1', 'Key result 2', 'Key result 3'],
+      links: [
+        { label: 'Journal paper 1',          url: '', kind: 'paper' },
+        { label: 'Journal paper 2',          url: '', kind: 'paper' },
+        { label: 'Conference paper',         url: '', kind: 'paper' },
+        { label: 'Cycle-Tempo code',         url: '', kind: 'code' },
+        { label: 'MS thesis (PDF)',          url: '', kind: 'doc' },
+        { label: 'Presentation',             url: '', kind: 'doc' },
+        { label: 'Featured on Cycle-Tempo',  url: '', kind: 'featured' },
+      ],
+    },
+    {
+      category: ['others'],
+      featuredRank: 3,
+      categoryRanks: { others: 1 },
+      title: 'Placeholder 3',
+      subtitle: 'Placeholder description 3',
+      status: 'Completed',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on what the thesis was about.',
+      results: ['Key result 1', 'Key result 2'],
+      links: [
+        { label: 'BS thesis (PDF)', url: '', kind: 'doc' },
+      ],
+    },
+
+    /* ---------------- Research Projects ---------------- */
+    {
+      category: ['energy'],
+      featuredRank: 4,
+      categoryRanks: { energy: 1 },
+      title: 'Placeholder 4',
+      subtitle: 'Placeholder description 4',
+      status: 'Ongoing',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on the project.',
+      results: ['Key result 1', 'Key result 2'],
+      links: [
+        { label: 'Conference paper', url: '', kind: 'paper' },
+        { label: 'Journal paper',    url: '', kind: 'paper' },
+        { label: 'Presentation',     url: '', kind: 'doc' },
+      ],
+    },
+    {
+      category: ['thermal', 'energy'],
+      featuredRank: 5,
+      categoryRanks: { thermal: 3, energy: 2 },
+      title: 'Placeholder 5',
+      subtitle: 'Placeholder description 5',
+      status: 'Ongoing',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on the project.',
+      results: ['Key result 1', 'Key result 2'],
+      links: [
+        { label: 'Conference paper',                url: '', kind: 'paper' },
+        { label: 'Review of repowering strategies', url: '', kind: 'paper' },
+        { label: 'Presentation',                    url: '', kind: 'doc' },
+      ],
+    },
+    {
+      category: ['math', 'economics'],
+      featuredRank: 6,
+      categoryRanks: { math: 1, economics: 2 },
+      title: 'Placeholder 6',
+      subtitle: 'Placeholder description 6',
+      status: 'Ongoing',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on the project.',
+      results: ['Key result 1', 'Key result 2'],
+      links: [
+        { label: 'SSRN paper', url: '', kind: 'paper' },
+        { label: 'Code',       url: '', kind: 'code' },
+      ],
+    },
+    {
+      category: ['digital', 'energy'],
+      featuredRank: 7,
+      categoryRanks: { digital: 2, energy: 3 },
+      title: 'Placeholder 7',
+      subtitle: 'Placeholder description 7',
+      status: 'Published',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on what the chapter covers.',
+      results: [],
+      links: [
+        { label: 'Book chapter', url: '', kind: 'paper' },
+      ],
+    },
+    {
+      category: ['digital', 'energy'],
+      featuredRank: 8,
+      categoryRanks: { digital: 3, energy: 4 },
+      title: 'Placeholder 8',
+      subtitle: 'Placeholder description 8',
+      status: 'Coming soon',
+      image: '',
+      logos: [],
+      about: 'A short teaser for the upcoming work.',
+      results: [],
+      links: [],
+    },
+
+    /* ---------------- Industry ---------------- */
+    {
+      category: ['thermal', 'energy'],
+      featuredRank: 9,
+      categoryRanks: { thermal: 4, energy: 5 },
+      title: 'Placeholder 9',
+      subtitle: 'Placeholder description 9',
+      status: 'Completed',
+      image: '',
+      logos: [],
+      about: 'What you did: your role, methods and tools (no confidential details or results).',
+      results: [],
+      links: [],
+    },
+
+    /* ---------------- Teaching & Courses ---------------- */
+    {
+      category: ['digital', 'math'],
+      featuredRank: 10,
+      categoryRanks: { digital: 4, math: 2 },
+      title: 'Placeholder 10',
+      subtitle: 'Placeholder description 10',
+      status: 'Completed',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on the project.',
+      results: ['Key result 1', 'Key result 2'],
+      links: [
+        { label: 'Report',                     url: '', kind: 'doc' },
+        { label: 'MATLAB macroeconomic model', url: '', kind: 'code' },
+      ],
+    },
+    {
+      category: ['thermal', 'energy'],
+      featuredRank: 11,
+      categoryRanks: { thermal: 5, energy: 6 },
+      title: 'Placeholder 11',
+      subtitle: 'Placeholder description 11',
+      status: 'Completed',
+      image: '',
+      logos: [],
+      about: 'A course project I designed for students: one or two sentences on what it asked them to do.',
+      results: [],
+      links: [
+        { label: 'Project on GitHub', url: '', kind: 'code' },
+      ],
+    },
+    {
+      category: ['others'],
+      featuredRank: 12,
+      categoryRanks: { others: 2 },
+      title: 'Placeholder 12',
+      subtitle: 'Placeholder description 12',
+      status: '',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on what you managed and set up.',
+      results: [],
+      links: [],
+    },
+
+    /* ---------------- Ventures & Tools ---------------- */
+    {
+      category: ['economics', 'others'],
+      featuredRank: 13,
+      categoryRanks: { economics: 3, others: 3 },
+      title: 'Placeholder 13',
+      subtitle: 'Placeholder description 13',
+      status: 'Completed',
+      image: '',
+      logos: [],
+      about: 'What it did, your role, and one line on what you learned.',
+      results: [],
+      links: [
+        { label: 'Instagram', url: '', kind: 'featured' },
+        { label: 'Facebook',  url: '', kind: 'featured' },
+      ],
+    },
+    {
+      category: ['economics', 'digital'],
+      featuredRank: 14,
+      categoryRanks: { economics: 4, digital: 5 },
+      title: 'Placeholder 14',
+      subtitle: 'Placeholder description 14',
+      status: 'Completed',
+      image: '',
+      logos: [],
+      about: 'What it did, your role, and one line on what you learned.',
+      results: [],
+      links: [
+        { label: 'Featured by GIK', url: '', kind: 'featured' },
+      ],
+    },
+    {
+      category: ['economics', 'math'],
+      featuredRank: 15,
+      categoryRanks: { economics: 5, math: 3 },
+      title: 'Placeholder 15',
+      subtitle: 'Placeholder description 15',
+      status: 'Ongoing',
+      image: '',
+      logos: [],
+      about: 'One or two sentences on what the tool does.',
+      results: [],
+      links: [
+        { label: 'Open the tool', url: '', kind: 'code' },
+      ],
+    },
+  ];
+  /* ======================= END OF EDIT AREA ======================= */
+  </script>
+
+  <script>
+  /* Builds the category filter bar and square flip cards from the lists above. */
+  (function () {
+    const GROUPS = [
+      ['paper', 'Papers'],
+      ['code', 'Code & data'],
+      ['doc', 'Documents'],
+      ['featured', 'Featured & links'],
+    ];
+
+    const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    }
+
+    function flip(card, toBack) {
+      const front = card.querySelector('.pcard-front');
+      const back = card.querySelector('.pcard-back');
+      card.classList.toggle('is-flipped', toBack);
+      front.inert = toBack;
+      back.inert = !toBack;
+      front.setAttribute('aria-expanded', String(toBack));
+      (toBack ? back.querySelector('.pcard-unflip') : front).focus({ preventScroll: true });
+    }
+
+    function buildCard(p, idx) {
+      const categories = Array.isArray(p.category) ? p.category : [p.category];
+      const cat = catMap[categories[0]] || { id: categories[0], name: categories[0], colors: ['#102A3E', '#12756A'] };
+      const card = el('article', 'pcard reveal');
+      card.dataset.categories = categories.join(',');
+      card.dataset.projectIndex = String(idx);
+      const inner = el('div', 'pcard-inner');
+      const backId = 'pcard-back-' + idx;
+      card.style.setProperty('--accent', cat.colors[1]);
+
+      /* front */
+      const front = el('button', 'pcard-face pcard-front');
+      front.type = 'button';
+      front.setAttribute('aria-expanded', 'false');
+      front.setAttribute('aria-controls', backId);
+      front.setAttribute('aria-label', p.title + ' — show details and links');
+
+      const grad = 'linear-gradient(135deg, ' + cat.colors[0] + ', ' + cat.colors[1] + ')';
+      if (p.image) {
+        const bgValue = p.image.startsWith('linear-gradient') || p.image.startsWith('radial-gradient')
+          ? p.image
+          : 'url("' + p.image + '"), ' + grad;
+        front.style.setProperty('--card-bg', bgValue);
+      } else {
+        front.style.setProperty('--card-bg', grad);
+      }
+
+      const top = el('div', 'pcard-top');
+      if (p.status) top.appendChild(el('span', 'pcard-status', p.status));
+      top.appendChild(el('span', 'pcard-hint', '↻ Flip'));
+      front.appendChild(top);
+
+      const bottom = el('div', 'pcard-bottom');
+      bottom.appendChild(el('span', 'pcard-tag', cat.name));
+      bottom.appendChild(el('span', 'pcard-title', p.title));
+      if (p.subtitle) bottom.appendChild(el('span', 'pcard-sub', p.subtitle));
+      if (p.logos && p.logos.length) {
+        const logos = el('span', 'pcard-logos');
+        p.logos.forEach(src => {
+          const i = el('img');
+          i.src = src;
+          i.alt = '';
+          logos.appendChild(i);
+        });
+        bottom.appendChild(logos);
+      }
+      front.appendChild(bottom);
+
+      /* back */
+      const back = el('div', 'pcard-face pcard-back');
+      back.id = backId;
+      back.inert = true;
+      const head = el('div', 'pcard-back-head');
+      head.appendChild(el('span', 'pcard-back-title', p.title));
+      const unflip = el('button', 'pcard-unflip', '↺ Back');
+      unflip.type = 'button';
+      head.appendChild(unflip);
+      back.appendChild(head);
+
+      const body = el('div', 'pcard-back-body');
+      if (p.about) body.appendChild(el('p', 'pcard-about', p.about));
+      if (p.results && p.results.length) {
+        const ul = el('ul', 'pcard-results');
+        p.results.forEach(r => ul.appendChild(el('li', '', r)));
+        body.appendChild(ul);
+      }
+      GROUPS.forEach(([kind, label]) => {
+        const items = (p.links || []).filter(l => (l.kind || 'doc') === kind);
+        if (!items.length) return;
+        body.appendChild(el('div', 'pcard-group-label', label));
+        const wrap = el('div', 'pcard-links');
+        items.forEach(l => {
+          if (l.url) {
+            const a = el('a', 'pcard-link', l.label + ' ↗');
+            a.href = l.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            wrap.appendChild(a);
+          } else {
+            const s = el('span', 'pcard-link is-soon', l.label + ' · soon');
+            wrap.appendChild(s);
+          }
+        });
+        body.appendChild(wrap);
+      });
+      back.appendChild(body);
+
+      /* flipping: front click flips; back click flips back unless a link was clicked */
+      front.addEventListener('click', () => flip(card, true));
+      back.addEventListener('click', e => { if (!e.target.closest('a')) flip(card, false); });
+      back.addEventListener('keydown', e => { if (e.key === 'Escape') flip(card, false); });
+
+      inner.append(front, back);
+      card.appendChild(inner);
+      return card;
+    }
+
+    const filterRoot = document.getElementById('proj-filters');
+    const gridRoot = document.getElementById('proj-grid');
+    const cardEls = PROJECTS.map((p, idx) => {
+      const card = buildCard(p, idx);
+      gridRoot.appendChild(card);
+      return card;
+    });
+
+    function setFilter(activeId) {
+      filterRoot.querySelectorAll('.filter-btn').forEach(btn => {
+        const isMatch = btn.dataset.filter === activeId;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', String(isMatch));
+      });
+      const visibleCards = cardEls
+        .map(card => ({
+          card,
+          project: PROJECTS[Number(card.dataset.projectIndex)],
+        }))
+        .filter(({ card, project }) => {
+          const categories = card.dataset.categories.split(',');
+          const show = activeId === 'all' || categories.includes(activeId);
+          card.classList.toggle('is-hidden', !show);
+          return show;
+        })
+        .sort((a, b) => {
+          if (activeId === 'all') {
+            return (a.project.featuredRank || 999) - (b.project.featuredRank || 999);
+          }
+          const rankA = a.project.categoryRanks?.[activeId] || 999;
+          const rankB = b.project.categoryRanks?.[activeId] || 999;
+          return rankA - rankB;
+        });
+
+      visibleCards.forEach(({ card }) => gridRoot.appendChild(card));
+    }
+
+    function addFilterBtn(id, label, count, isActive) {
+      const btn = el('button', 'filter-btn' + (isActive ? ' active' : ''), label + ' (' + count + ')');
+      btn.type = 'button';
+      btn.dataset.filter = id;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(isActive));
+      btn.addEventListener('click', () => setFilter(id));
+      filterRoot.appendChild(btn);
+    }
+
+    addFilterBtn('all', 'All', PROJECTS.length, true);
+    CATEGORIES.forEach(cat => {
+      const count = PROJECTS.filter(p => {
+        const categories = Array.isArray(p.category) ? p.category : [p.category];
+        return categories.includes(cat.id);
+      }).length;
+      if (count > 0) addFilterBtn(cat.id, cat.name, count, false);
+    });
+  })();
   </script>
 
 </body>

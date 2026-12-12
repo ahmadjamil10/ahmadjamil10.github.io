@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Ahmad Jamil</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-back: #f4f6f8;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f172a;
+      --accent-hover: #334155;
+      --badge-bg: #eef2ff;
+      --badge-text: #1e3a8a;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 2rem 1.25rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Navigation & Header */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-weight: 500;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--text-main);
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-left: 0 !important;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Category Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Tier Section Labels */
+    .tier-label {
+      grid-column: 1 / -1;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 1rem;
+      margin-bottom: -0.25rem;
+    }
+
+    /* 3-Column Grid */
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    /* TIER 1: Flagship Full-Width Cards */
+    .tier-1 {
+      grid-column: span 3;
+      min-height: 230px;
+    }
+
+    /* TIER 2: Standard 1x1 Square Cards */
+    .tier-2 {
+      grid-column: span 1;
+      aspect-ratio: 1 / 1;
+    }
+
+    /* TIER 3: Compact Non-Flipping Strip at Bottom */
+    .tier-3 {
+      grid-column: span 1;
+      min-height: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Flip Card Mechanics */
+    .flip-card {
+      perspective: 1200px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .flip-card:hover .flip-front {
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .flip-front {
+      background: var(--surface);
+    }
+
+    /* Subtle accent border for Flagship Tier 1 cards */
+    .tier-1 .flip-front {
+      border-left: 4px solid var(--accent);
+    }
+
+    .flip-back {
+      background: var(--surface-back);
+      transform: rotateY(180deg);
+      cursor: pointer;
+    }
+
+    /* Card Typography & Elements */
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .badge.status {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .tier-1 .card-title {
+      font-size: 1.35rem;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tier-1 .card-desc {
+      -webkit-line-clamp: 3;
+      max-width: 75ch;
+    }
+
+    .flip-hint {
+      font-size: 0.78rem;
+      color: #6b7280;
+      font-weight: 500;
+      margin-top: 0.75rem;
+    }
+
+    /* Back Side Content */
+    .back-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .results-list {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      padding-left: 1.1rem;
+      margin-bottom: 0.75rem;
+      overflow-y: auto;
+    }
+
+    .results-list li {
+      margin-bottom: 0.3rem;
+    }
+
+    .link-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .link-pills a {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .link-pills a:hover {
+      background: var(--accent-hover);
+    }
+
+    .link-pills a.secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .link-pills a.secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .ig-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tier-1 {
+        grid-column: span 2;
+      }
+      .tier-2 {
+        aspect-ratio: auto;
+        min-height: 250px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ig-grid {
+        grid-template-columns: 1fr;
+      }
+      .tier-1, .tier-2, .tier-3 {
+        grid-column: span 1;
+        aspect-ratio: auto;
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Navigation -->
+    <nav>
+      <a href="index.html" class="brand">Ahmad Jamil</a>
+      <div>
+        <a href="index.html">About</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="publications.html">Publications</a>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header>
+      <h1>Projects</h1>
+      <p>Research, engineering and teaching projects. Tap a card to flip it for results and links.</p>
+    </header>
+
+    <!-- Category Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All (14)</button>
+      <button class="filter-btn" data-filter="degree">Degree Research (3)</button>
+      <button class="filter-btn" data-filter="research">Standalone Research (5)</button>
+      <button class="filter-btn" data-filter="applied">Industry &amp; Teaching (4)</button>
+      <button class="filter-btn" data-filter="ventures">Ventures &amp; Tools (2)</button>
+    </div>
+
+    <!-- 3-Tier Grid -->
+    <main class="ig-grid">
+
+      <!-- ================= TIER 1: FLAGSHIP THESES ================= -->
+      <div class="tier-label">Tier 1 — Flagship Doctoral &amp; Master's Research</div>
+
+      <!-- #1 PhD Thesis -->
+      <article class="flip-card tier-1" data-category="degree">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">PhD Thesis • Energy Systems</span>
+                <span class="badge status">1 Paper Under Review</span>
+              </div>
+              <h2 class="card-title">Doctoral Research in Energy Systems Modeling</h2>
+              <p class="card-desc">Replace with a 2–3 sentence summary of your PhD system scope, modeling methodology, and core energy engineering contribution.</p>
+            </div>
+            <span class="flip-hint">Tap for results, code &amp; links ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes &amp; Outputs</h3>
+              <ul class="results-list">
+                <li>Highlight your primary quantitative or thermodynamic finding here.</li>
+                <li>Outputs: 1 published journal paper, 1 under review, 2 conference papers, 2 presentations.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Thesis PDF</a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="secondary">GitHub Repo</a>
+              <a href="publications.html" target="_blank" rel="noopener noreferrer" class="secondary">Related Papers</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #2 Master's Thesis -->
+      <article class="flip-card tier-1" data-category="degree">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">MSc Thesis • Thermal Engineering</span>
+                <span class="badge status">Completed</span>
+              </div>
+              <h2 class="card-title">Master's Thesis in Waste Heat Recovery &amp; Process Integration</h2>
+              <p class="card-desc">Summarize the industrial heat recovery system analyzed, thermodynamic simulation tools used, and techno-economic optimization results.</p>
+            </div>
+            <span class="flip-hint">Tap for results, code &amp; links ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes &amp; Outputs</h3>
+              <ul class="results-list">
+                <li>Quantified heat recovery potential and payback period under varying load profiles.</li>
+                <li>Outputs: MSc dissertation and peer-reviewed conference proceeding.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Dissertation</a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="secondary">Model Files</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= TIER 2: SQUARE CARDS ================= -->
+      <div class="tier-label">Tier 2 — Research, Industry &amp; Teaching Projects</div>
+
+      <!-- #3 Bachelor's Thesis -->
+      <article class="flip-card tier-2" data-category="degree">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">BSc Thesis</span>
+              </div>
+              <h2 class="card-title">Renewable Energy System Sizing &amp; Feasibility</h2>
+              <p class="card-desc">Design and performance assessment of a hybrid renewable generation setup for off-grid or industrial load matching.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Evaluated capacity factor, LCOE, and storage sizing trade-offs.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Report</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #4 Standalone Research 1 -->
+      <article class="flip-card tier-2" data-category="research">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">Research</span>
+              </div>
+              <h2 class="card-title">Industrial Waste Heat Recovery Network Optimization</h2>
+              <p class="card-desc">Pinch analysis and mathematical programming for multi-stream industrial heat exchanger networks.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Reduced external utility demand by ~18% in case-study facilities.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Paper</a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="secondary">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #5 Standalone Research 2 -->
+      <article class="flip-card tier-2" data-category="research">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">Research</span>
+              </div>
+              <h2 class="card-title">Circular Material Flows &amp; End-of-Life Management</h2>
+              <p class="card-desc">Material flow analysis (MFA) tracking resource recovery pathways and embodied energy across industrial lifecycles.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Mapped recycling bottlenecks and secondary material substitution potential.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Publication</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #6 Standalone Research 3 -->
+      <article class="flip-card tier-2" data-category="research">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">Research</span>
+              </div>
+              <h2 class="card-title">Techno-Economic Assessment of Thermal Storage</h2>
+              <p class="card-desc">Dynamic modeling of sensible and latent thermal energy storage coupled with variable renewable generation.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Benchmarked round-trip efficiency and levelized cost of storage.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Preprint</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #7 Standalone Research 4 -->
+      <article class="flip-card tier-2" data-category="research">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">Research</span>
+              </div>
+              <h2 class="card-title">District Heating Decarbonization Pathways</h2>
+              <p class="card-desc">Scenario modeling comparing heat pumps, surplus industrial heat, and seasonal storage in Nordic grids.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Identified lowest-marginal-abatement-cost transition steps.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Article</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #8 Standalone Research 5 -->
+      <article class="flip-card tier-2" data-category="research">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">Research</span>
+              </div>
+              <h2 class="card-title">Exergy Analysis of Integrated Energy Hubs</h2>
+              <p class="card-desc">Second-law thermodynamic evaluation pinpointing irreversibilities in multi-carrier energy conversion systems.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Located primary exergy destruction stages for targeted redesign.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Paper</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #9 Industry & Teaching 1 -->
+      <article class="flip-card tier-2" data-category="applied">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">Teaching • UiS</span>
+              </div>
+              <h2 class="card-title">Energy Systems Engineering Course Labs &amp; Supervision</h2>
+              <p class="card-desc">Applied project supervision focusing on scope definition, real-world modeling, and student career mentorship.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Guided student cohorts through industry-grade simulation workflows.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Course Info</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #10 Industry & Teaching 2 -->
+      <article class="flip-card tier-2" data-category="applied">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">Industry</span>
+              </div>
+              <h2 class="card-title">Industrial Energy Audit &amp; Efficiency Roadmap</h2>
+              <p class="card-desc">On-site thermal metering, process flow diagnostics, and retrofit prioritization for manufacturing operations.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Delivered actionable short- and medium-term energy savings packages.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Case Summary</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #11 Industry & Teaching 3 -->
+      <article class="flip-card tier-2" data-category="applied">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">Teaching</span>
+              </div>
+              <h2 class="card-title">Thermodynamics &amp; Heat Transfer Problem Workshops</h2>
+              <p class="card-desc">Structured problem-solving tutorials connecting fundamental equations to physical engineering intuition.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Created worked calculation templates and diagnostic exercises.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Materials</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- #12 Industry & Teaching 4 -->
+      <article class="flip-card tier-2" data-category="applied">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div>
+              <div class="card-top">
+                <span class="badge">Industry</span>
+              </div>
+              <h2 class="card-title">Lifecycle &amp; Carbon Footprint Benchmarking</h2>
+              <p class="card-desc">Scope 1–3 emissions accounting and decarbonization lever evaluation for regional energy assets.</p>
+            </div>
+            <span class="flip-hint">Tap to flip ↻</span>
+          </div>
+          <div class="flip-back">
+            <div>
+              <h3 class="back-title">Key Outcomes</h3>
+              <ul class="results-list">
+                <li>Established baseline inventories and KPI tracking dashboards.</li>
+              </ul>
+            </div>
+            <div class="link-pills">
+              <a href="#" target="_blank" rel="noopener noreferrer">Overview</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= TIER 3: COMPACT STRIP ================= -->
+      <div class="tier-label">Tier 3 — Open-Source Tools &amp; Ventures</div>
+
+      <!-- #13 Venture / Tool 1 -->
+      <article class="tier-3" data-category="ventures">
+        <div>
+          <div class="card-top">
+            <span class="badge">Open-Source Tool</span>
+          </div>
+          <h2 class="card-title">Automated Google Scholar Stats Pipeline</h2>
+          <p class="card-desc">GitHub Actions workflow syncing publication metrics, citation counts, and h-index to static JSON.</p>
+        </div>
+        <div class="link-pills" style="margin-top: 1rem;">
+          <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </article>
+
+      <!-- #14 Venture / Tool 2 -->
+      <article class="tier-3" data-category="ventures">
+        <div>
+          <div class="card-top">
+            <span class="badge">Venture / Utility</span>
+          </div>
+          <h2 class="card-title">Thermodynamic Property &amp; Cycle Calculator</h2>
+          <p class="card-desc">Lightweight Python/web utility for rapid Rankine and heat-pump cycle preliminary sizing.</p>
+        </div>
+        <div class="link-pills" style="margin-top: 1rem;">
+          <a href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="secondary">Source</a>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      &copy; 2026 Ahmad Jamil &middot; Built as a standalone HTML/CSS/JS template
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Card Flip Logic (ignores clicks on links so external pills work cleanly)
+      const flipCards = document.querySelectorAll('.flip-card');
+      flipCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          card.classList.toggle('is-flipped');
+        });
+      });
+
+      // 2. Category Filtering Logic
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('[data-category]');
+      const tierLabels = document.querySelectorAll('.tier-label');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.getAttribute('data-filter');
+
+          cards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          // Show tier section headers only when viewing "All"
+          tierLabels.forEach(label => {
+            if (filter === 'all') {
+              label.classList.remove('hidden');
+            } else {
+              label.classList.add('hidden');
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
