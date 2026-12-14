@@ -24,7 +24,7 @@ const canvas = document.getElementById('home-bg');
 const ctx = canvas.getContext('2d');
 const colorFieldCanvas = document.createElement('canvas');
 const colorFieldCtx = colorFieldCanvas.getContext('2d');
-const FLOW_BACKGROUND = '#EEF2F5';
+const FLOW_BACKGROUND = '#eef2f5'; //Default #EEF2F5
 
 function hex2rgb(h){
   h = h.replace('#','');

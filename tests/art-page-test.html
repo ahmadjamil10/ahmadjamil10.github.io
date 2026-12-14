@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Works — Art & Photography</title>
+  <style>
+    /* Scoped to your art-page class */
+    body.art-page {
+      --bg-page: #f6f5f2;
+      --bg-mat: #ffffff;
+      --text-primary: #1c1c1a;
+      --text-muted: #666560;
+      --border-subtle: #e4e2dc;
+
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    .art-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 6rem;
+    }
+
+    .art-header {
+      max-width: 540px;
+      margin-bottom: 3.5rem;
+    }
+
+    .art-header h1 {
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+    }
+
+    .art-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Filter Bar (Minimalist plain-text tabs) */
+    .filter-bar {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn[aria-pressed="true"] {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    /* Asymmetrical Museum Wall Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 3.5rem 2.25rem;
+      align-items: start;
+    }
+
+    /* Editorial Rhythm: Varying spans & vertical offsets */
+    .art-piece {
+      margin: 0;
+      grid-column: span 6;
+    }
+
+    .art-piece.featured {
+      grid-column: span 7;
+    }
+
+    .art-piece.offset-down {
+      grid-column: span 5;
+      margin-top: 3.5rem;
+    }
+
+    .art-piece.wide {
+      grid-column: span 8;
+      grid-column-start: 3;
+    }
+
+    .art-piece.hidden {
+      display: none;
+    }
+
+    /* Matted Frame Button */
+    .frame-trigger {
+      display: block;
+      width: 100%;
+      padding: 1.35rem;
+      background-color: var(--bg-mat);
+      border: 1px solid var(--border-subtle);
+      cursor: zoom-in;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .frame-trigger:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+    }
+
+    .frame-trigger:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 3px;
+    }
+
+    .frame-trigger img,
+    .frame-trigger canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background-color: #eceae4;
+    }
+
+    .art-piece.offset-down .frame-trigger img {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* Quiet Caption & Micro-Metadata */
+    .art-caption {
+      margin-top: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .art-title {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .art-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Native Accessible Lightbox Dialog */
+    dialog.lightbox {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-mat);
+      color: var(--text-primary);
+      max-width: min(92vw, 960px);
+      max-height: 90dvh;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(246, 245, 242, 0.92);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .lightbox-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .lightbox-close {
+      background: none;
+      border: 1px solid var(--border-subtle);
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--bg-page);
+    }
+
+    .lightbox-body img {
+      display: block;
+      max-width: 100%;
+      max-height: 68dvh;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .lightbox-footer {
+      margin-top: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-notes h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0 0 0.2rem;
+    }
+
+    .lightbox-notes p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .lightbox-nav button {
+      background: none;
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .art-piece,
+      .art-piece.featured,
+      .art-piece.offset-down,
+      .art-piece.wide {
+        grid-column: 1 / -1;
+        margin-top: 0;
+      }
+
+      .art-piece.offset-down .frame-trigger img {
+        aspect-ratio: 4 / 3;
+      }
+    }
+  </style>
+</head>
+<body class="sub-page art-page">
+
+  <main class="art-container">
+    <header class="art-header">
+      <h1>Selected Works</h1>
+      <p>Field photographs and generative studies exploring light, geometry, and natural systems.</p>
+    </header>
+
+    <!-- Minimalist Category Filter -->
+    <nav class="filter-bar" aria-label="Filter works">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">All (04)</button>
+      <button class="filter-btn" data-filter="photography" aria-pressed="false">Photography</button>
+      <button class="filter-btn" data-filter="generative" aria-pressed="false">Generative</button>
+    </nav>
+
+    <!-- Asymmetrical Gallery Grid -->
+    <section class="gallery-grid" id="gallery">
+
+      <figure class="art-piece featured" data-category="photography">
+        <button class="frame-trigger" type="button"
+          data-title="Morning Fog over Fjord"
+          data-meta="35mm · f/4 · 1/250s · ISO 100"
+          data-note="Shot shortly after dawn along the western coast."
+          data-full="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+               alt="Misty mountain valley reflected in still water at dawn" loading="lazy" />
+        </button>
+        <figcaption class="art-caption">
+          <span class="art-title">Morning Fog over Fjord</span>
+          <span class="art-meta">35mm · f/4 · 1/250s</span>
+        </figcaption>
+      </figure>
+
+      <figure class="art-piece offset-down" data-category="generative">
+        <button class="frame-trigger" type="button"
+          data-title="Perlin Flow Study IV"
+          data-meta="HTML5 Canvas · N = 3,200 · dt = 0.01"
+          data-note="Curl-noise particle trajectories rendered on warm archival paper tone."
+          data-full="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80"
+               alt="Abstract flowing ink and pigment textures" loading="lazy" />
+        </button>
+        <figcaption class="art-caption">
+          <span class="art-title">Perlin Flow Study IV</span>
+          <span class="art-meta">Canvas · N = 3,200</span>
+        </figcaption>
+      </figure>
+
+      <figure class="art-piece wide" data-category="photography">
+        <button class="frame-trigger" type="button"
+          data-title="Winter Geometry"
+          data-meta="50mm · f/5.6 · 1/1000s · ISO 200"
+          data-note="Low winter sun casting long shadows across snow ridges."
+          data-full="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=80"
+               alt="Sharp snow-covered mountain peaks under clear sky" loading="lazy" />
+        </button>
+        <figcaption class="art-caption">
+          <span class="art-title">Winter Geometry</span>
+          <span class="art-meta">50mm · f/5.6 · 1/1000s</span>
+        </figcaption>
+      </figure>
+
+      <figure class="art-piece" data-category="generative">
+        <button class="frame-trigger" type="button"
+          data-title="Strange Attractor Projection"
+          data-meta="RK4 Integrator · σ = 10, ρ = 28, β = 8/3"
+          data-note="2D phase-space projection with velocity-mapped opacity."
+          data-full="https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=1400&q=85">
+          <img src="https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=900&q=80"
+               alt="Minimalist geometric light streaks" loading="lazy" />
+        </button>
+        <figcaption class="art-caption">
+          <span class="art-title">Strange Attractor Projection</span>
+          <span class="art-meta">RK4 · Phase Space</span>
+        </figcaption>
+      </figure>
+
+    </section>
+  </main>
+
+  <!-- Native Accessible Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+    <div class="lightbox-top">
+      <span class="lightbox-counter" id="lb-counter">01 / 04</span>
+      <button class="lightbox-close" id="lb-close" type="button">Close (Esc)</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lb-img" src="" alt="" />
+    </div>
+    <div class="lightbox-footer">
+      <div class="lightbox-notes">
+        <h2 id="lb-title"></h2>
+        <p id="lb-desc"></p>
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" id="lb-prev" aria-label="Previous work">← Prev</button>
+        <button type="button" id="lb-next" aria-label="Next work">Next →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const pieces = Array.from(document.querySelectorAll('.art-piece'));
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const dialog = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbCounter = document.getElementById('lb-counter');
+
+    let visibleTriggers = [];
+    let currentIndex = 0;
+
+    function updateVisibleTriggers() {
+      visibleTriggers = pieces
+        .filter(p => !p.classList.contains('hidden'))
+        .map(p => p.querySelector('.frame-trigger'));
+    }
+
+    function openLightbox(index) {
+      currentIndex = (index + visibleTriggers.length) % visibleTriggers.length;
+      const trigger = visibleTriggers[currentIndex];
+      const thumbImg = trigger.querySelector('img');
+
+      lbImg.src = trigger.dataset.full;
+      lbImg.alt = thumbImg.alt;
+      lbTitle.textContent = trigger.dataset.title;
+      lbDesc.textContent = `${trigger.dataset.note} — ${trigger.dataset.meta}`;
+      lbCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(visibleTriggers.length).padStart(2, '0')}`;
+
+      if (!dialog.open) dialog.showModal();
+    }
+
+    // Filter handling
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const filter = btn.dataset.filter;
+
+        pieces.forEach(piece => {
+          const match = filter === 'all' || piece.dataset.category === filter;
+          piece.classList.toggle('hidden', !match);
+        });
+        updateVisibleTriggers();
+      });
+    });
+
+    // Trigger click handling
+    updateVisibleTriggers();
+    pieces.forEach(piece => {
+      const btn = piece.querySelector('.frame-trigger');
+      btn.addEventListener('click', () => {
+        const idx = visibleTriggers.indexOf(btn);
+        if (idx !== -1) openLightbox(idx);
+      });
+    });
+
+    // Lightbox controls & keyboard navigation
+    document.getElementById('lb-prev').addEventListener('click', () => openLightbox(currentIndex - 1));
+    document.getElementById('lb-next').addEventListener('click', () => openLightbox(currentIndex + 1));
+    document.getElementById('lb-close').addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close(); // Click backdrop to dismiss
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!dialog.open) return;
+      if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+    });
+  </script>
+</body>
+</html>
